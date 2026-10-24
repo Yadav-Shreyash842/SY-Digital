@@ -4,9 +4,10 @@ const auth = require("../middlewares/auth");
 const authorize = require("../middlewares/authorize");
 const ROLES = require("../constants/roles");
 const { createPublic, getAll, getById, updateStatus } = require("../controllers/projectRequest.controller");
+const { publicFormLimiter } = require("../middlewares/rateLimiter");
 
-// Public route (no auth required)
-router.post("/public", createPublic);
+// Public route (rate limited to prevent spam)
+router.post("/public", publicFormLimiter, createPublic);
 
 // Admin routes
 router.get("/", auth, authorize(ROLES.ADMIN), getAll);

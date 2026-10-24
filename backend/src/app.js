@@ -7,6 +7,7 @@ const rateLimiter = require("./middlewares/rateLimiter");
 const { adminLimiter } = require("./middlewares/rateLimiter");
 const hpp = require("hpp");
 const cookieParser = require("cookie-parser");
+const mongoSanitize = require("express-mongo-sanitize");
 const errorHandler = require("./middlewares/errorHandler");
 const authRoutes = require("./routes/auth.routes");
 const uploadRoutes = require("./routes/upload.routes");
@@ -34,9 +35,10 @@ const swaggerSpec = require("./docs/swagger");
 
 const app = express();
 
-// Security
+// Security Headers
 app.use(
     helmet({
+        crossOriginResourcePolicy: { policy: "cross-origin" },
         crossOriginEmbedderPolicy: false,
         contentSecurityPolicy: false,
     })
@@ -45,38 +47,60 @@ app.use(
 // Compression
 app.use(compression());
 
-// CORS
+// Cookie Parser
 app.use(cookieParser());
 
+// CORS Configuration
 const allowedOrigins = (process.env.CLIENT_URL || "")
     .split(",")
     .map((o) => o.trim())
     .filter(Boolean);
+
 if (process.env.NODE_ENV !== "production") {
-    allowedOrigins.push("http://localhost:5173", "http://localhost:3000");
+    allowedOrigins.push(
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:3000"
+    );
 }
 
+const isOriginAllowed = (origin) => {
+    if (!origin) return true;
+    if (allowedOrigins.includes(origin)) return true;
+    // Allow project-specific Vercel preview & production deployments
+    if (/^https:\/\/([a-z0-9-]+\.)?sy-digital[a-z0-9-]*\.vercel\.app$/.test(origin)) {
+        return true;
+    }
+    // Allow local LAN IPs in development mode
+    if (process.env.NODE_ENV !== "production" && /^https?:\/\/(\d{1,3}\.){3}\d{1,3}(:\d+)?$/.test(origin)) {
+        return true;
+    }
+    return false;
+};
 
 app.use(cors({
     origin: (origin, callback) => {
-        if (!origin) return callback(null, true);
-        if (allowedOrigins.includes(origin)) return callback(null, true);
-        if (/\.vercel\.app$/.test(origin)) return callback(null, true);
-        if (process.env.NODE_ENV !== "production" && /^https?:\/\/(\d{1,3}\.){3}\d{1,3}(:\d+)?$/.test(origin)) {
+        if (isOriginAllowed(origin)) {
             return callback(null, true);
         }
-        callback(new Error("Not allowed by CORS"));
+        callback(null, false);
     },
     credentials: true,
 }));
 
-
-app.use(hpp());
+// Global Rate Limiter
 app.use(rateLimiter);
 
-// Body Parser
+// Body Parsers
 app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: true, limit: "10kb" }));
+
+// NoSQL Query Injection Sanitization (must run after body parsers)
+app.use(mongoSanitize());
+
+// HTTP Parameter Pollution Protection (must run after body parsers)
+app.use(hpp());
 
 // Logging
 app.use(morgan("dev"));
@@ -109,12 +133,12 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/blogs", blogRoutes);
 app.use("/api/admin/dashboard", adminLimiter, dashboardRoutes);
 app.use("/api/admin/analytics", adminLimiter, analyticsRoutes);
-app.use("/api/meetings", adminLimiter, meetingRoutes);
+app.use("/api/meetings", meetingRoutes);
 app.use("/api/payments", adminLimiter, paymentRoutes);
-app.use("/api/messages", adminLimiter, messageRoutes);
+app.use("/api/messages", messageRoutes);
 app.use("/api/notifications", adminLimiter, notificationRoutes);
 app.use("/api/users", adminLimiter, userRoutes);
-app.use("/api/project-requests", adminLimiter, projectRequestRoutes);
+app.use("/api/project-requests", projectRequestRoutes);
 app.use("/api/reviews", adminLimiter, reviewRoutes);
 app.use("/api/settings", adminLimiter, settingRoutes);
 app.use("/api/media", adminLimiter, mediaRoutes);

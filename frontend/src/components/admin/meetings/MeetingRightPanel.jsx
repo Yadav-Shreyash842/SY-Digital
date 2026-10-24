@@ -2,7 +2,6 @@ import { motion } from 'framer-motion'
 import {
   BarChart3, User, Mail, Phone, Calendar, Clock, MapPin, Video, IndianRupee,
 } from 'lucide-react'
-import { cn } from '../../../utils/cn'
 import Badge from '../../ui/Badge'
 
 const statusVariant = {

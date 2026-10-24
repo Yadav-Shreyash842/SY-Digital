@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Star, Inbox } from 'lucide-react'
+import { Inbox } from 'lucide-react'
 import { cn } from '../../../utils/cn'
 import Badge from '../../ui/Badge'
 import Pagination from '../../ui/Pagination'

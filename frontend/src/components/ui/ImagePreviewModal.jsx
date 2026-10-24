@@ -11,7 +11,6 @@ export default function ImagePreviewModal({
 }) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
-  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (isOpen) setCurrentIndex(initialIndex);
   }, [isOpen, initialIndex]);

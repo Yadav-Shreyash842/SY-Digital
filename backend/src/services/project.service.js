@@ -36,7 +36,7 @@ const FEATURED_SELECT = [
     "images",
 ].join(" ");
 
-const FEATURED_CACHE_TTL_MS = 60 * 1000;
+const FEATURED_CACHE_TTL_MS = 15 * 1000; // 15 seconds for snappy updates
 
 let featuredCache = {
     data: null,
@@ -358,26 +358,26 @@ const getFeaturedProjects = async () => {
     }
 
     const projects = await Project.find({
-
         isFeatured: true,
-
         status: "published",
-
     })
         .select(FEATURED_SELECT)
-        .sort({
-
-            createdAt: -1,
-
-        })
+        .sort({ createdAt: -1 })
+        .hint({ isFeatured: 1, status: 1, createdAt: -1 })
         .lean();
 
+    // Only return the first image (thumbnail) per project
+    const trimmed = projects.map((p) => ({
+        ...p,
+        images: p.images?.slice(0, 1) ?? [],
+    }));
+
     featuredCache = {
-        data: projects,
+        data: trimmed,
         expiresAt: Date.now() + FEATURED_CACHE_TTL_MS,
     };
 
-    return projects;
+    return trimmed;
 
 };
 

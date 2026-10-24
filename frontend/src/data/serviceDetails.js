@@ -1,4 +1,4 @@
-import { Code2, Palette, Megaphone, Zap, Building2, Wrench, Lightbulb, Rocket, Shield, Layers, PenTool, Monitor, Smartphone, Globe, BarChart3, Target, Mail, TrendingUp, Search, Share2, Megaphone as Ads, Users, FileText } from 'lucide-react'
+import { Zap, Building2, Wrench, Lightbulb, Rocket, Shield, Layers, PenTool, Monitor, Smartphone, BarChart3, Target, Mail, Search, Share2, Users, FileText } from 'lucide-react'
 
 const serviceDetails = {
   'web-development': {

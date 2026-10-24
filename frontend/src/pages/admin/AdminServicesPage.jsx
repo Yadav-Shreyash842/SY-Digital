@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { Plus, Download } from 'lucide-react'
+import { Plus, Download, Star } from 'lucide-react'
 import toast from 'react-hot-toast'
 import Breadcrumb from '../../components/ui/Breadcrumb'
 import Button from '../../components/ui/Button'

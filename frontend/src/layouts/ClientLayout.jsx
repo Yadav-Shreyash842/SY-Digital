@@ -4,12 +4,6 @@ import {
   Search,
   Menu,
   LogOut,
-  Settings,
-  User,
-  Calendar,
-  FolderKanban,
-  MessageSquare,
-  Receipt,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Logo from '../components/ui/Logo'
@@ -23,15 +17,8 @@ const sections = [
   { title: 'Account', items: clientNavLinks.slice(5) },
 ]
 
-export default function ClientLayout() {
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
-
-  const userFullName = user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : 'Client'
-  const userInitials = user ? `${user.firstName?.[0] || ''}${user.lastName?.[0] || ''}`.toUpperCase() : 'CL'
-
-  const SidebarContent = () => (
+function SidebarContent({ onClose, onLogout }) {
+  return (
     <div className="flex h-full flex-col bg-sidebar-bg shadow-[0_35px_90px_rgba(0,0,0,0.35)]">
       <div className="flex h-[90px] items-center justify-between border-b border-border px-6">
         <Logo light />
@@ -50,7 +37,7 @@ export default function ClientLayout() {
                   key={to}
                   to={to}
                   end={to === '/client'}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={onClose}
                   className={({ isActive }) =>
                     `group flex items-center gap-3 rounded-btn px-4 py-3 text-sm font-medium transition-all duration-300 ${
                       isActive
@@ -58,8 +45,8 @@ export default function ClientLayout() {
                         : 'text-text-secondary hover:bg-white/5 hover:text-white'
                     }`
                   }
-                  >
-                    <Icon strokeWidth={1.75} className="h-5 w-5 text-text-secondary transition-colors duration-300 group-hover:text-white" />
+                >
+                  <Icon strokeWidth={1.75} className="h-5 w-5 text-text-secondary transition-colors duration-300 group-hover:text-white" />
                   <span>{label}</span>
                 </NavLink>
               ))}
@@ -71,14 +58,15 @@ export default function ClientLayout() {
       <div className="border-t border-border px-4 py-5 space-y-2">
         <Link
           to="/"
+          onClick={onClose}
           className="flex items-center gap-3 rounded-btn bg-white/5 px-4 py-3 text-sm font-medium text-text-secondary transition hover:bg-white/10 hover:text-white"
         >
           <LogOut strokeWidth={1.75} className="h-5 w-5" />
           <span>Back to Site</span>
         </Link>
         <button
-          onClick={() => { logout(); navigate('/login') }}
-          className="flex w-full items-center gap-3 rounded-btn bg-danger/10 px-4 py-3 text-sm font-medium text-danger transition hover:bg-danger/20"
+          onClick={onLogout}
+          className="flex w-full items-center gap-3 rounded-btn bg-danger/10 px-4 py-3 text-sm font-medium text-danger transition hover:bg-danger/20 cursor-pointer"
         >
           <LogOut strokeWidth={1.75} className="h-5 w-5" />
           <span>Logout</span>
@@ -86,11 +74,24 @@ export default function ClientLayout() {
       </div>
     </div>
   )
+}
+
+export default function ClientLayout() {
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const userFullName = user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : 'Client'
+
+  const handleLogout = () => {
+    logout()
+    navigate('/login')
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/8 via-accent-blue/5 to-primary-bg text-white">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[300px] lg:block">
-        <SidebarContent />
+        <SidebarContent onLogout={handleLogout} />
       </aside>
 
       <AnimatePresence>
@@ -110,7 +111,7 @@ export default function ClientLayout() {
               transition={{ duration: 0.35, ease: 'easeInOut' }}
               className="fixed inset-y-0 left-0 z-50 w-[300px] lg:hidden"
             >
-              <SidebarContent />
+              <SidebarContent onClose={() => setMobileOpen(false)} onLogout={handleLogout} />
             </motion.aside>
           </>
         )}
@@ -122,7 +123,7 @@ export default function ClientLayout() {
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                className="inline-flex h-12 w-12 items-center justify-center rounded-btn border border-border bg-white/5 text-white transition hover:bg-white/10 lg:hidden"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-btn border border-border bg-white/5 text-white transition hover:bg-white/10 lg:hidden cursor-pointer"
                 onClick={() => setMobileOpen(true)}
               >
                 <Menu strokeWidth={1.75} className="h-5 w-5" />

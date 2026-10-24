@@ -131,7 +131,7 @@ export default function ReviewFormModal({
       if (imageData) payload.profileImage = imageData
       await onSubmit(payload)
       onClose()
-    } catch (err) {
+    } catch {
       // error is handled by parent via toast
     } finally {
       setLoading(false)

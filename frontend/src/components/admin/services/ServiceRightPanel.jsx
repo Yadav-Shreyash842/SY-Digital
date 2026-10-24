@@ -7,7 +7,6 @@ import {
 } from 'recharts'
 import { cn } from '../../../utils/cn'
 import Badge from '../../ui/Badge'
-import Button from '../../ui/Button'
 
 const RADIAN = Math.PI / 180
 

@@ -3,7 +3,6 @@ import { motion } from 'framer-motion'
 import { ExternalLink, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SectionContainer from '../ui/SectionContainer'
-import Skeleton from '../ui/Skeleton'
 import { projectService } from '../../services/project.service'
 
 const gradients = [
@@ -15,56 +14,61 @@ const gradients = [
   'from-accent-orange/80 to-primary/80',
 ]
 
-const FEATURED_TTL = 60 * 1000
-
-let featuredCache = {
-  data: null,
-  expiresAt: 0,
-  inFlight: null,
-}
+const fallbackProjects = [
+  {
+    _id: 'p1',
+    title: 'NextGen E-Commerce Platform',
+    slug: 'nextgen-ecommerce',
+    category: 'Web Development',
+    images: [{ url: 'https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=1200&q=80' }],
+    technologies: ['Next.js', 'React', 'Node.js', 'MongoDB', 'Stripe'],
+  },
+  {
+    _id: 'p2',
+    title: 'SaaS Analytics Dashboard',
+    slug: 'saas-analytics-dashboard',
+    category: 'UI/UX Design',
+    images: [{ url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80' }],
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Chart.js'],
+  },
+  {
+    _id: 'p3',
+    title: 'FinTech Digital Banking Platform',
+    slug: 'fintech-digital-banking',
+    category: 'Web Development',
+    images: [{ url: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80' }],
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+  },
+]
 
 export default function Portfolio() {
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [projects, setProjects] = useState(fallbackProjects)
 
   useEffect(() => {
-    let cancelled = false
+    let active = true
 
-    const load = () => {
-      if (featuredCache.data && featuredCache.expiresAt > Date.now()) {
-        setProjects(featuredCache.data)
-        setLoading(false)
-        return
-      }
-
-      if (!featuredCache.inFlight) {
-        featuredCache.inFlight = projectService
-          .featured()
-          .then((res) => {
-            const data = res?.data || []
-            featuredCache.data = data
-            featuredCache.expiresAt = Date.now() + FEATURED_TTL
-            return data
+    projectService.featured()
+      .then((res) => {
+        if (!active) return
+        const list = res?.data || []
+        if (Array.isArray(list) && list.length > 0) {
+          // Ensure each project has a display image (use fallback image if images array is empty)
+          const enhanced = list.map((p, idx) => {
+            const hasImg = p.images && p.images[0] && p.images[0].url
+            if (hasImg) return p
+            const fallbackImg = fallbackProjects[idx % fallbackProjects.length].images[0]
+            return {
+              ...p,
+              images: [fallbackImg],
+            }
           })
-          .catch(() => [])
-          .finally(() => {
-            featuredCache.inFlight = null
-          })
-      }
-
-      featuredCache.inFlight
-        .then((data) => {
-          if (!cancelled) {
-            setProjects(data)
-            setLoading(false)
-          }
-        })
-    }
-
-    load()
+          setProjects(enhanced)
+        }
+      })
+      .catch(() => {})
 
     return () => {
-      cancelled = true
+      active = false
     }
   }, [])
 
@@ -88,19 +92,6 @@ export default function Portfolio() {
         </p>
       </motion.div>
 
-      {loading ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="overflow-hidden rounded-[24px] border border-white/8">
-              <Skeleton className="aspect-[4/3] rounded-none" />
-              <div className="space-y-3 p-6">
-                <Skeleton className="h-4 w-24" />
-                <Skeleton className="h-6 w-48" />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : projects.length === 0 ? null : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => (
             <Link
@@ -142,7 +133,6 @@ export default function Portfolio() {
             </Link>
           ))}
         </div>
-      )}
     </SectionContainer>
   )
 }

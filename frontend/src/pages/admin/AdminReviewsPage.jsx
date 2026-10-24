@@ -21,6 +21,23 @@ function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 }
 
+function StarRating({ value = 0 }) {
+  return (
+    <div className="flex gap-0.5">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <Star
+          key={star}
+          strokeWidth={1.75}
+          className={cn(
+            'h-4 w-4',
+            star <= value ? 'fill-warning text-warning' : 'text-text-muted',
+          )}
+        />
+      ))}
+    </div>
+  )
+}
+
 export default function AdminReviewsPage() {
   const { connect } = useSocket()
 
@@ -263,22 +280,6 @@ export default function AdminReviewsPage() {
     rejected: 'danger',
   }
 
-  const StarRating = ({ value = 0 }) => {
-    return (
-      <div className="flex gap-0.5">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <Star
-            key={star}
-            strokeWidth={1.75}
-            className={cn(
-              'h-4 w-4',
-              star <= value ? 'fill-warning text-warning' : 'text-text-muted',
-            )}
-          />
-        ))}
-      </div>
-    )
-  }
 
   return (
     <div className="space-y-6">

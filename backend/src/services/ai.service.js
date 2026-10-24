@@ -19,10 +19,32 @@ function getConfig() {
 async function chatWithAI(message, history = []) {
     const config = getConfig();
 
+    const cleanMessage = String(message || "").trim();
+    if (!cleanMessage) {
+        throw new ApiError(400, "Message cannot be empty");
+    }
+
+    // Sanitize conversation history:
+    // 1. Only allow 'user' and 'assistant' roles (prevents system prompt injection)
+    // 2. Limit to the last 10 turns to prevent token drainage
+    // 3. Limit message content length to 1000 chars per turn
+    const sanitizedHistory = (Array.isArray(history) ? history : [])
+        .filter((item) =>
+            item &&
+            (item.role === "user" || item.role === "assistant") &&
+            typeof item.content === "string" &&
+            item.content.trim().length > 0
+        )
+        .slice(-10)
+        .map((item) => ({
+            role: item.role,
+            content: item.content.trim().slice(0, 1000),
+        }));
+
     const messages = [
         { role: "system", content: buildSystemPrompt() },
-        ...history,
-        { role: "user", content: message },
+        ...sanitizedHistory,
+        { role: "user", content: cleanMessage },
     ];
 
     const controller = new AbortController();
@@ -67,4 +89,4 @@ async function chatWithAI(message, history = []) {
     }
 }
 
-module.exports = { chatWithAI }
+module.exports = { chatWithAI };

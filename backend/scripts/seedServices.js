@@ -50,12 +50,23 @@ async function seed() {
     await mongoose.connect(process.env.MONGO_URI);
     console.log("Connected to MongoDB");
 
-    const admin = await User.findOne({ role: "admin" }).select("_id");
+    let admin = await User.findOne({ role: "admin" });
     if (!admin) {
-      console.error("No admin user found. Please create an admin user first.");
-      process.exit(1);
+      console.log("No admin found. Creating default admin...");
+      const hashPassword = require("../src/utils/hashPassword");
+      const hashedPassword = await hashPassword("Admin@123456");
+      admin = await User.create({
+        firstName: "SY",
+        lastName: "Admin",
+        email: "admin@sydigital.com",
+        password: hashedPassword,
+        role: "admin",
+        isVerified: true,
+      });
+      console.log(`Created default admin: ${admin.email} (password: Admin@123456)`);
+    } else {
+      console.log(`Using existing admin: ${admin.email} (${admin._id})`);
     }
-    console.log(`Using admin user: ${admin._id}`);
 
     for (const data of services) {
       const { slug, ...rest } = data;
@@ -66,10 +77,73 @@ async function seed() {
         { upsert: true, returnDocument: "after", runValidators: true }
       );
 
-      console.log(`Seeded: ${result.title} (${slug})`);
+      console.log(`Seeded Service: ${result.title} (${slug})`);
     }
 
-    console.log("\nDone! 3 services seeded successfully.");
+    // Also seed/update sample projects with images
+    const Project = require("../src/models/Project");
+    const sampleProjects = [
+      {
+        title: "NextGen E-Commerce Platform",
+        slug: "nextgen-ecommerce",
+        shortDescription: "High-performance headless e-commerce built with Next.js, Stripe, and microservices.",
+        description: "An enterprise-scale e-commerce platform designed for speed, global reach, and seamless checkout conversions. Built with a headless architecture integrating Next.js on the frontend and Node.js microservices.",
+        category: "Web Development",
+        clientName: "Aura Global Retail",
+        technologies: ["Next.js", "React", "Node.js", "MongoDB", "Stripe", "Tailwind CSS"],
+        images: [
+          { url: "https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=1200&q=80", publicId: "sample_ecommerce" }
+        ],
+        liveUrl: "https://example.com/ecommerce-demo",
+        isFeatured: true,
+        status: "published",
+        createdBy: admin._id,
+      },
+      {
+        title: "SaaS Analytics Dashboard",
+        slug: "saas-analytics-dashboard",
+        shortDescription: "Real-time analytics engine and executive reporting suite for cloud infrastructure.",
+        description: "A comprehensive analytics suite delivering millisecond-latency data visualizations, automated PDF reporting, and multi-tenant team management.",
+        category: "UI/UX Design",
+        clientName: "DataFlow Systems",
+        technologies: ["React", "TypeScript", "Tailwind CSS", "Chart.js", "Express"],
+        images: [
+          { url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80", publicId: "sample_dashboard" }
+        ],
+        liveUrl: "https://example.com/analytics-demo",
+        isFeatured: true,
+        status: "published",
+        createdBy: admin._id,
+      },
+      {
+        title: "FinTech Digital Banking Platform",
+        slug: "fintech-digital-banking",
+        shortDescription: "Ultra-secure digital banking experience with biometric login and instant cross-border transfers.",
+        description: "An institutional-grade financial portal engineered for high throughput, automated reconciliation, and strict regulatory compliance.",
+        category: "Web Development",
+        clientName: "Apex Capital Group",
+        technologies: ["React", "Node.js", "PostgreSQL", "Docker", "Tailwind CSS"],
+        images: [
+          { url: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80", publicId: "sample_fintech" }
+        ],
+        liveUrl: "https://example.com/fintech-demo",
+        isFeatured: true,
+        status: "published",
+        createdBy: admin._id,
+      }
+    ];
+
+    for (const p of sampleProjects) {
+      const { slug, ...rest } = p;
+      const resProj = await Project.findOneAndUpdate(
+        { slug },
+        { ...rest, slug, createdBy: admin._id },
+        { upsert: true, returnDocument: "after", runValidators: true }
+      );
+      console.log(`Seeded Project: ${resProj.title} (${slug})`);
+    }
+
+    console.log("\nDone! Services and projects seeded successfully.");
   } catch (err) {
     console.error("Seed failed:", err.message);
   } finally {

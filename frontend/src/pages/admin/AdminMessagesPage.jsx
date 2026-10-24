@@ -433,7 +433,7 @@ export default function AdminMessagesPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.05 }}
-        className="rounded-card border border-border bg-card-bg shadow-md"
+        className="hidden rounded-card border border-border bg-card-bg shadow-md md:block"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>

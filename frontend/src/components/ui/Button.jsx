@@ -49,8 +49,9 @@ export default function Button({
   )
 
   const handleClick = (e) => {
-    if (isDisabled) return
-    if (as !== 'a' && !href) return
+    if (isDisabled) {
+      e?.preventDefault()
+    }
   }
 
   if (as === 'a' || href) {

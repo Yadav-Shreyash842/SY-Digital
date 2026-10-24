@@ -18,26 +18,30 @@ const getSocketAllowedOrigins = () => {
     return allowedOrigins;
 };
 
+const isSocketOriginAllowed = (origin, allowedOrigins) => {
+    if (!origin) return true;
+    if (allowedOrigins.includes(origin)) return true;
+    if (/^https:\/\/([a-z0-9-]+\.)?sy-digital[a-z0-9-]*\.vercel\.app$/.test(origin)) {
+        return true;
+    }
+    if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+        return true;
+    }
+    if (process.env.NODE_ENV !== "production" && /^https?:\/\/(\d{1,3}\.){3}\d{1,3}(:\d+)?$/.test(origin)) {
+        return true;
+    }
+    return false;
+};
+
 const initializeSocket = (server) => {
     const allowedOrigins = getSocketAllowedOrigins();
 
     io = new Server(server, {
         cors: {
             origin: (origin, callback) => {
-                if (!origin) return callback(null, true);
-
-                if (allowedOrigins.includes(origin)) return callback(null, true);
-
-                if (/\.vercel\.app$/.test(origin)) return callback(null, true);
-
-                if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+                if (isSocketOriginAllowed(origin, allowedOrigins)) {
                     return callback(null, true);
                 }
-
-                if (process.env.NODE_ENV !== "production" && /^https?:\/\/(\d{1,3}\.){3}\d{1,3}(:\d+)?$/.test(origin)) {
-                    return callback(null, true);
-                }
-
                 callback(new Error("Not allowed by CORS"));
             },
             methods: ["GET", "POST"],

@@ -8,19 +8,20 @@ export function AuthProvider({ children }) {
     try {
       const raw = localStorage.getItem('sy_digital_user')
       return raw ? JSON.parse(raw) : null
-    } catch (e) {
+    } catch {
       return null
     }
   })
 
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('sy_digital_token') : null
+    return Boolean(token)
+  })
 
   useEffect(() => {
     const token = localStorage.getItem('sy_digital_token')
-    if (!token) {
-      setLoading(false)
-      return
-    }
+    if (!token) return
+
     authService.fetchProfile()
       .then((userData) => {
         if (userData) {
@@ -36,30 +37,22 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [])
 
-const login = async (email, password) => {
-  try {
-    setLoading(true)
-
-    const payload = await authService.login(email, password)
-
-    if (payload?.user) {
-      localStorage.setItem(
-        'sy_digital_user',
-        JSON.stringify(payload.user)
-      )
-
-      setUser(payload.user)
+  const login = async (email, password) => {
+    try {
+      setLoading(true)
+      const payload = await authService.login(email, password)
+      if (payload?.user) {
+        localStorage.setItem('sy_digital_user', JSON.stringify(payload.user))
+        setUser(payload.user)
+      }
+      return payload
+    } finally {
+      setLoading(false)
     }
-
-    return payload
-  } finally {
-    setLoading(false)
   }
-}
 
   const register = async (payload) => {
-    const res = await authService.register(payload)
-    return res
+    return await authService.register(payload)
   }
 
   const logout = () => {

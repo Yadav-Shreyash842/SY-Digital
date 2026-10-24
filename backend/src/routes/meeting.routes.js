@@ -24,9 +24,11 @@ const { meetingValidator } = require("../validators/meeting.validator");
 const { meetingStatusValidator } = require("../validators/meetingStatus.validator");
 const { rescheduleMeetingValidator} = require("../validators/rescheduleMeeting.validator");
 const { cancelMeetingValidator } = require("../validators/cancelMeeting.validator");
+const { publicFormLimiter } = require("../middlewares/rateLimiter");
 
 router.post(
     "/",
+    publicFormLimiter,
     meetingValidator,
     validate,
     create

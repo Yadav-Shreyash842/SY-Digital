@@ -32,6 +32,7 @@ const {
     createMessageValidator,
     replyMessageValidator,
 } = require("../validators/message.validator");
+const { publicFormLimiter } = require("../middlewares/rateLimiter");
 
 // Static routes first — must come before /:id
 router.get(
@@ -73,6 +74,8 @@ router.get(
 router.post(
 
     "/",
+
+    publicFormLimiter,
 
     createMessageValidator,
 

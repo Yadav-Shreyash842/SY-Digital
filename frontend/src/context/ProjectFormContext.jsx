@@ -1,6 +1,6 @@
-import { createContext, useContext } from 'react'
+import { createContext } from 'react'
 
-const ProjectFormContext = createContext(() => {})
+export const ProjectFormContext = createContext(() => {})
 
 export function ProjectFormProvider({ children, value }) {
   return (
@@ -10,6 +10,4 @@ export function ProjectFormProvider({ children, value }) {
   )
 }
 
-export function useOpenProjectForm() {
-  return useContext(ProjectFormContext)
-}
+export { useOpenProjectForm } from '../hooks/useOpenProjectForm'

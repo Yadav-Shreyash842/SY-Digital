@@ -85,11 +85,12 @@ export default function ClientDashboard() {
     }
   }, [connect])
 
-  const now = new Date()
-  const upcomingMeetings = useMemo(
-    () => meetings.filter((m) => new Date(m.meetingDate) >= now && m.status !== 'cancelled').sort((a, b) => new Date(a.meetingDate) - new Date(b.meetingDate)),
-    [meetings]
-  )
+  const upcomingMeetings = useMemo(() => {
+    const now = new Date()
+    return meetings
+      .filter((m) => new Date(m.meetingDate) >= now && m.status !== 'cancelled')
+      .sort((a, b) => new Date(a.meetingDate) - new Date(b.meetingDate))
+  }, [meetings])
   const unpaidInvoices = useMemo(() => payments.filter((p) => p.paymentStatus === 'pending'), [payments])
   const unreadMessages = useMemo(() => messages.filter((m) => m.status === 'unread'), [messages])
 

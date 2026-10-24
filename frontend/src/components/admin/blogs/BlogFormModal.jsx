@@ -114,7 +114,7 @@ export default function BlogFormModal({
       if (imageData) payload.featuredImage = imageData
       await onSubmit(payload)
       onClose()
-    } catch (err) {
+    } catch {
       // error is handled by the parent via toast
     } finally {
       setLoading(false)

@@ -1,4 +1,4 @@
-const hashPassword = require("./src/utils/hashPassword");
+const hashPassword = require("../src/utils/hashPassword");
 
 (async () => {
     const hashed = await hashPassword("password123");

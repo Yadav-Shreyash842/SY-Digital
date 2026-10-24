@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { DollarSign, CreditCard, Clock, CheckCircle, Eye, Pencil, Ban, RefreshCw, Loader2 } from 'lucide-react'
+import { DollarSign, CreditCard, Clock, CheckCircle, Eye, RefreshCw, Loader2 } from 'lucide-react'
 import {
   PieChart,
   Pie,
@@ -17,7 +17,6 @@ import toast from 'react-hot-toast'
 import AdminListPage from '../../components/dashboard/AdminListPage'
 import Badge from '../../components/ui/Badge'
 import Modal from '../../components/ui/Modal'
-import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
 import Textarea from '../../components/ui/Textarea'
@@ -184,7 +183,6 @@ export default function AdminPaymentsPage() {
   const [totalPages, setTotalPages] = useState(1)
   const [total, setTotal] = useState(0)
   const [stats, setStats] = useState(null)
-  const [meetings, setMeetings] = useState([])
   const [statusData, setStatusData] = useState([])
   const [monthlyData, setMonthlyData] = useState([])
   const [chartsLoading, setChartsLoading] = useState(true)
@@ -210,7 +208,7 @@ export default function AdminPaymentsPage() {
       setData(payload?.payments || [])
       setTotalPages(payload?.totalPages || 1)
       setTotal(payload?.total || 0)
-    } catch (err) {
+    } catch {
       toast.error('Failed to load payments')
     } finally {
       setLoading(false)

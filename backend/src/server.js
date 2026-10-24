@@ -20,6 +20,11 @@ const startServer = async () => {
 
         await connectDB();
 
+        // Pre-warm featured projects cache so first real request is instant
+        require("./services/project.service").getFeaturedProjects().catch((err) => {
+            logger.warn(`Cache pre-warm failed: ${err.message}`);
+        });
+
         server.listen(PORT, () => {
             logger.info(`🚀 Server running on http://localhost:${PORT}`);
             logger.info("⚡ Socket.IO initialized");

@@ -114,7 +114,7 @@ export default function ServiceFormModal({
       if (imageData) payload.image = imageData
       await onSubmit(payload)
       onClose()
-    } catch (err) {
+    } catch {
       // error is handled by the parent via toast
     } finally {
       setLoading(false)

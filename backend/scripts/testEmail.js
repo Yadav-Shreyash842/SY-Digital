@@ -1,6 +1,6 @@
-require("dotenv").config();
+require("dotenv").config({ path: require("path").resolve(__dirname, "../.env") });
 
-const transporter = require("./src/config/email");
+const transporter = require("../src/config/email");
 
 async function testEmail() {
     try {

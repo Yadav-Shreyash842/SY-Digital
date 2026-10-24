@@ -4,7 +4,6 @@ import { motion } from 'framer-motion'
 import {
   ArrowUpRight, ExternalLink, ArrowLeft, Layers, Target, Lightbulb,
   Rocket, ChevronRight, ChevronLeft, CheckCircle2, X, GitBranch,
-  ImageIcon,
 } from 'lucide-react'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'

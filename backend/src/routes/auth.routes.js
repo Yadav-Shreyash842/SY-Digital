@@ -2,6 +2,7 @@ const express = require("express");
 const auth = require("../middlewares/auth");
 const authorize = require("../middlewares/authorize");
 const ROLES = require("../constants/roles");
+const { authLimiter } = require("../middlewares/rateLimiter");
 
 const router = express.Router();
 
@@ -30,17 +31,19 @@ const {
 
 const validate = require("../middlewares/validate");
 
-// Register
+// Register (rate limited to prevent mass account creation)
 router.post(
     "/register",
+    authLimiter,
     registerValidator,
     validate,
     register
 );
 
-// Login
+// Login (rate limited to prevent brute force & credential stuffing)
 router.post(
     "/login",
+    authLimiter,
     loginValidator,
     validate,
     login
@@ -71,9 +74,10 @@ router.patch(
     changePassword
 );
 
-// Forgot password
+// Forgot password (rate limited to prevent email bombing)
 router.post(
     "/forgot-password",
+    authLimiter,
     forgotPasswordValidator,
     validate,
     forgotPassword
@@ -82,6 +86,7 @@ router.post(
 // Reset password
 router.post(
     "/reset-password",
+    authLimiter,
     resetPasswordValidator,
     validate,
     resetPassword
@@ -90,6 +95,7 @@ router.post(
 // Send verification email
 router.post(
     "/send-verification",
+    authLimiter,
     sendVerificationValidator,
     validate,
     sendVerification
@@ -103,7 +109,7 @@ router.post(
     verifyEmail
 );
 
-//admin
+// Admin verification test
 router.get(
     "/admin-test",
     auth,

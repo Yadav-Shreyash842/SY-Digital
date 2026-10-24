@@ -45,8 +45,6 @@ export default function AdminProjectsPage() {
   const [showEdit, setShowEdit] = useState(false)
   const [showView, setShowView] = useState(false)
   const [showDelete, setShowDelete] = useState(false)
-  const [showBulkDelete, setShowBulkDelete] = useState(false)
-  const [showBulkStatus, setShowBulkStatus] = useState(false)
   const [bulkActionType, setBulkActionType] = useState(null)
   const [editData, setEditData] = useState(null)
   const [deleteTarget, setDeleteTarget] = useState(null)
@@ -215,15 +213,6 @@ export default function AdminProjectsPage() {
     } catch {
       toast.error('Export failed.')
     }
-  }
-
-  const handleSelectOne = (id) => {
-    setSelectedIds((prev) => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
   }
 
   const handleBulkAction = (action) => {

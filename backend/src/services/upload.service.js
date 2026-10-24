@@ -2,19 +2,25 @@ const cloudinary = require("../config/cloudinary");
 const Media = require("../models/Media");
 const ApiError = require("../utils/ApiError");
 const logger = require("../middlewares/logger");
+const streamifier = require("streamifier");
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 /**
- * Converts a Multer memory-storage file to a base64 data URI.
- * Validates that buffer and mimetype are present before conversion.
+ * Uploads a buffer to Cloudinary using streamifier and upload_stream
+ * to prevent Out-Of-Memory (OOM) heap crashes from base64 string allocations.
  */
-const toDataUri = (file) => {
-    if (!file.buffer || !file.mimetype) {
-        throw new ApiError(400, "Invalid file: missing buffer or mimetype.");
-    }
+const uploadStreamToCloudinary = (buffer, options = {}) => {
+    return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(options, (error, result) => {
+            if (error) {
+                return reject(error);
+            }
+            resolve(result);
+        });
 
-    return `data:${file.mimetype};base64,${file.buffer.toString("base64")}`;
+        streamifier.createReadStream(buffer).pipe(stream);
+    });
 };
 
 const saveMediaRecord = async ({ result, type, originalName, createdBy }) => {
@@ -44,12 +50,12 @@ const saveMediaRecord = async ({ result, type, originalName, createdBy }) => {
 // ─── Service Functions ────────────────────────────────────────────────────────
 
 const uploadImageService = async (file, meta = {}) => {
-    if (!file) {
+    if (!file || !file.buffer) {
         throw new ApiError(400, "Image file is required.");
     }
 
     try {
-        const result = await cloudinary.uploader.upload(toDataUri(file), {
+        const result = await uploadStreamToCloudinary(file.buffer, {
             folder: "sy-digital/images",
             resource_type: "image",
         });
@@ -71,7 +77,6 @@ const uploadImageService = async (file, meta = {}) => {
         });
 
     } catch (error) {
-        // Re-throw ApiError from toDataUri as-is
         if (error instanceof ApiError) throw error;
 
         logger.error(`[Upload] Image upload failed: ${error.message}`);
@@ -83,12 +88,12 @@ const uploadVideoService = async (
     file,
     meta = {}
 ) => {
-    if (!file) {
+    if (!file || !file.buffer) {
         throw new ApiError(400, "Video file is required.");
     }
 
     try {
-        const result = await cloudinary.uploader.upload(toDataUri(file), {
+        const result = await uploadStreamToCloudinary(file.buffer, {
             folder: "sy-digital/videos",
             resource_type: "video",
         });
@@ -109,7 +114,6 @@ const uploadVideoService = async (
         });
 
     } catch (error) {
-        // Re-throw ApiError from toDataUri as-is
         if (error instanceof ApiError) throw error;
 
         logger.error(`[Upload] Video upload failed: ${error.message}`);

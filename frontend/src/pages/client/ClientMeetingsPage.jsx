@@ -46,23 +46,19 @@ export default function ClientMeetingsPage() {
     }
   }, [connect])
 
-  const now = new Date()
+  const upcoming = useMemo(() => {
+    const now = new Date()
+    return meetings
+      .filter((m) => new Date(m.meetingDate) >= now && m.status !== 'cancelled' && m.status !== 'rejected')
+      .sort((a, b) => new Date(a.meetingDate) - new Date(b.meetingDate))
+  }, [meetings])
 
-  const upcoming = useMemo(
-    () =>
-      meetings
-        .filter((m) => new Date(m.meetingDate) >= now && m.status !== 'cancelled' && m.status !== 'rejected')
-        .sort((a, b) => new Date(a.meetingDate) - new Date(b.meetingDate)),
-    [meetings]
-  )
-
-  const past = useMemo(
-    () =>
-      meetings
-        .filter((m) => new Date(m.meetingDate) < now || m.status === 'completed' || m.status === 'cancelled' || m.status === 'rejected')
-        .sort((a, b) => new Date(b.meetingDate) - new Date(a.meetingDate)),
-    [meetings]
-  )
+  const past = useMemo(() => {
+    const now = new Date()
+    return meetings
+      .filter((m) => new Date(m.meetingDate) < now || m.status === 'completed' || m.status === 'cancelled' || m.status === 'rejected')
+      .sort((a, b) => new Date(b.meetingDate) - new Date(a.meetingDate))
+  }, [meetings])
 
   const statusVariant = {
     pending: 'warning',
