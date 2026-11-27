@@ -1,48 +1,15 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { ExternalLink, Star } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Sparkles, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SectionContainer from '../ui/SectionContainer'
+import Skeleton from '../ui/Skeleton'
+import ProjectPreviewVisual from '../portfolio/ProjectPreviewVisual'
 import { projectService } from '../../services/project.service'
 
-const gradients = [
-  'from-primary/80 to-primary/80',
-  'from-accent-blue/80 to-accent-cyan/80',
-  'from-accent-purple/80 to-accent-orange/80',
-  'from-accent-cyan/80 to-accent-blue/80',
-  'from-primary/80 to-accent-purple/80',
-  'from-accent-orange/80 to-primary/80',
-]
-
-const fallbackProjects = [
-  {
-    _id: 'p1',
-    title: 'NextGen E-Commerce Platform',
-    slug: 'nextgen-ecommerce',
-    category: 'Web Development',
-    images: [{ url: 'https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=1200&q=80' }],
-    technologies: ['Next.js', 'React', 'Node.js', 'MongoDB', 'Stripe'],
-  },
-  {
-    _id: 'p2',
-    title: 'SaaS Analytics Dashboard',
-    slug: 'saas-analytics-dashboard',
-    category: 'UI/UX Design',
-    images: [{ url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80' }],
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Chart.js'],
-  },
-  {
-    _id: 'p3',
-    title: 'FinTech Digital Banking Platform',
-    slug: 'fintech-digital-banking',
-    category: 'Web Development',
-    images: [{ url: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80' }],
-    technologies: ['React', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-  },
-]
-
 export default function Portfolio() {
-  const [projects, setProjects] = useState(fallbackProjects)
+  const [projects, setProjects] = useState([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     let active = true
@@ -50,22 +17,15 @@ export default function Portfolio() {
     projectService.featured()
       .then((res) => {
         if (!active) return
-        const list = res?.data || []
-        if (Array.isArray(list) && list.length > 0) {
-          // Ensure each project has a display image (use fallback image if images array is empty)
-          const enhanced = list.map((p, idx) => {
-            const hasImg = p.images && p.images[0] && p.images[0].url
-            if (hasImg) return p
-            const fallbackImg = fallbackProjects[idx % fallbackProjects.length].images[0]
-            return {
-              ...p,
-              images: [fallbackImg],
-            }
-          })
-          setProjects(enhanced)
-        }
+        const list = Array.isArray(res?.data) ? res.data : []
+        setProjects(list)
       })
-      .catch(() => {})
+      .catch(() => {
+        if (active) setProjects([])
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
 
     return () => {
       active = false
@@ -79,60 +39,142 @@ export default function Portfolio() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, ease: 'easeInOut' }}
-        className="mb-16 text-center"
+        className="mb-14 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end"
       >
-        <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-wider text-accent-purple">
-          Portfolio
-        </span>
-        <h2 className="mb-6 text-2xl font-bold sm:text-[32px] lg:text-[40px]">
-          Featured <span className="text-gradient">Projects</span>
-        </h2>
-        <p className="mx-auto max-w-2xl text-base leading-[160%] text-text-secondary sm:text-lg">
-          A curated selection of our finest work across industries and disciplines.
-        </p>
+        <div className="max-w-2xl">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-accent-purple/25 bg-accent-purple/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-accent-purple">
+            <Sparkles className="h-3.5 w-3.5" />
+            Featured Work
+          </span>
+          <h2 className="mb-4 text-2xl font-bold sm:text-[32px] lg:text-[42px] leading-tight">
+            Production Platforms &{' '}
+            <span className="text-gradient">Featured Projects</span>
+          </h2>
+          <p className="text-base leading-[160%] text-text-secondary sm:text-lg">
+            Real-world systems engineered for scale, real-time performance, and modern user experiences.
+          </p>
+        </div>
+
+        <Link
+          to="/portfolio"
+          className="inline-flex shrink-0 items-center gap-2 rounded-[14px] border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:border-accent-purple/40 hover:bg-white/[0.08]"
+        >
+          Explore All Projects
+          <ArrowUpRight strokeWidth={1.75} className="h-4 w-4 text-accent-purple" />
+        </Link>
       </motion.div>
 
+      {loading ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <Link
-              key={project._id || project.slug}
-              to={`/portfolio/${project.slug}`}
-              className="group relative overflow-hidden rounded-[24px] border border-white/[0.06] bg-white/[0.02] transition-all duration-400 hover:border-accent-purple/30 hover:shadow-[0_0_30px_rgba(139,92,246,0.1)]"
-            >
-              {project.images?.[0]?.url ? (
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img
-                    src={project.images[0].url}
-                    alt={project.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-600 ease-in-out group-hover:scale-110"
-                  />
-                </div>
-              ) : (
-                <div className={`aspect-[4/3] bg-gradient-to-br ${gradients[i % gradients.length]} transition-transform duration-600 ease-in-out group-hover:scale-110`}>
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.15),transparent_60%)]" />
-                  <div className="absolute inset-0 grid-pattern opacity-30" />
-                </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-bg via-primary-bg/40 to-transparent opacity-80 transition-opacity duration-400 group-hover:opacity-90" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="inline-block rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs font-medium backdrop-blur-xl">
-                    {project.category}
-                  </span>
-                  <Star strokeWidth={1.75} className="h-4 w-4 text-accent-blue" />
-                </div>
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold">{project.title}</h3>
-                  <ExternalLink
-                    strokeWidth={1.75}
-                    className="h-5 w-5 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
-                  />
-                </div>
-              </div>
-            </Link>
+          {Array.from({ length: 3 }).map((_, i) => (
+            <Skeleton key={i} className="h-[460px] rounded-[24px]" />
           ))}
         </div>
+      ) : projects.length === 0 ? (
+        <div className="rounded-[24px] border border-white/[0.06] bg-white/[0.02] p-12 text-center">
+          <p className="text-text-secondary">Featured projects will appear here once published.</p>
+        </div>
+      ) : (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, i) => {
+            const isMain = Boolean(project.isMainFeatured)
+            return (
+              <motion.article
+                key={project._id || project.slug}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: i * 0.08, ease: 'easeInOut' }}
+                className={`group flex h-full flex-col overflow-hidden rounded-[24px] border backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 ${
+                  isMain
+                    ? 'border-accent-orange/40 bg-gradient-to-b from-accent-orange/[0.06] via-white/[0.03] to-white/[0.02] shadow-[0_20px_50px_rgba(0,0,0,0.45),0_0_30px_rgba(249,115,22,0.12)] hover:border-accent-orange/60'
+                    : 'border-white/[0.08] bg-white/[0.025] hover:border-accent-purple/40 hover:shadow-[0_20px_45px_rgba(0,0,0,0.45),0_0_25px_rgba(139,92,246,0.12)]'
+                }`}
+              >
+                <Link
+                  to={`/portfolio/${project.slug}`}
+                  className="block aspect-[16/10] overflow-hidden border-b border-white/[0.06] bg-[#0a0d1a]"
+                >
+                  <ProjectPreviewVisual project={project} compact />
+                </Link>
+
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {isMain && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-accent-orange/35 bg-accent-orange/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-accent-orange">
+                          <Star className="h-3 w-3 fill-accent-orange text-accent-orange" />
+                          Main Featured
+                        </span>
+                      )}
+                      <span className="rounded-full border border-accent-purple/30 bg-accent-purple/10 px-3 py-0.5 text-xs font-semibold text-accent-purple">
+                        {project.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <h3 className="mb-1.5 text-xl font-bold text-white transition-colors group-hover:text-accent-purple">
+                    <Link to={`/portfolio/${project.slug}`}>{project.title}</Link>
+                  </h3>
+
+                  {project.tagline && (
+                    <p className="mb-2 text-xs font-medium text-accent-cyan line-clamp-1">
+                      {project.tagline}
+                    </p>
+                  )}
+
+                  <p className="mb-5 text-sm leading-relaxed text-text-secondary line-clamp-3">
+                    {project.shortDescription}
+                  </p>
+
+                  {project.technologies?.length > 0 && (
+                    <div className="mb-6 flex flex-wrap gap-1.5">
+                      {project.technologies.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-lg border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-gray-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {project.technologies.length > 4 && (
+                        <span className="rounded-lg border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-text-muted">
+                          +{project.technologies.length - 4}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="mt-auto grid grid-cols-2 gap-3">
+                    <Link
+                      to={`/portfolio/${project.slug}`}
+                      className="flex h-11 items-center justify-center gap-1.5 rounded-[12px] bg-primary text-[13px] font-semibold text-white transition-colors duration-200 hover:bg-primary-hover"
+                    >
+                      Details
+                      <ArrowUpRight strokeWidth={1.75} className="h-3.5 w-3.5" />
+                    </Link>
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex h-11 items-center justify-center gap-1.5 rounded-[12px] border border-white/15 bg-white/[0.04] text-[13px] font-semibold text-white transition-all duration-200 hover:border-accent-cyan/40 hover:bg-white/[0.08]"
+                      >
+                        Live Demo
+                        <ExternalLink strokeWidth={1.75} className="h-3.5 w-3.5 text-accent-cyan" />
+                      </a>
+                    ) : (
+                      <div className="flex h-11 items-center justify-center rounded-[12px] border border-border bg-input-bg text-[13px] font-semibold text-text-disabled">
+                        Coming Soon
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
+            )
+          })}
+        </div>
+      )}
     </SectionContainer>
   )
 }

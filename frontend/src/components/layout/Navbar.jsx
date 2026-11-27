@@ -27,11 +27,11 @@ export default function Navbar({ onOpenProjectForm }) {
       <header
         className={`fixed top-0 left-0 right-0 z-50 h-20 transition-all duration-300 ${
           scrolled
-            ? 'mx-4 mt-3 max-w-[calc(100%-32px)] sm:mx-6 sm:max-w-[calc(100%-48px)] lg:mx-auto lg:left-0 lg:right-0 lg:max-w-[1320px] bg-white/[0.03] border border-white/[0.08] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.3)] rounded-[20px]'
+            ? 'mx-4 mt-3 max-w-[calc(100%-32px)] sm:mx-6 sm:max-w-[calc(100%-48px)] lg:mx-auto lg:left-0 lg:right-0 lg:max-w-[1360px] bg-white/[0.03] border border-white/[0.08] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.3)] rounded-[20px]'
             : 'bg-transparent'
         }`}
       >
-        <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="shrink-0">
             <Logo />
           </Link>

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ExternalLink, Star } from 'lucide-react'
+import ProjectPreviewVisual from './ProjectPreviewVisual'
 
 function formatYear(dateStr) {
   if (!dateStr) return ''
@@ -8,8 +9,8 @@ function formatYear(dateStr) {
 }
 
 export default function PortfolioCard({ project, index = 0 }) {
-  const hasImage = project.images?.[0]?.url
-  const hasLiveUrl = project.liveUrl && project.liveUrl.trim()
+  const hasImage = Boolean(project.images?.[0]?.url)
+  const hasLiveUrl = Boolean(project.liveUrl && project.liveUrl.trim())
 
   return (
     <motion.article
@@ -17,43 +18,50 @@ export default function PortfolioCard({ project, index = 0 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: index * 0.08, ease: 'easeInOut' }}
-      className="group flex flex-col overflow-hidden rounded-[24px] border border-white/8 bg-card-bg/75 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-primary/40 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(239,68,68,0.1)]"
+      className="group flex flex-col overflow-hidden rounded-[24px] border border-white/8 bg-card-bg/75 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-primary/40 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5),0_0_24px_rgba(139,92,246,0.15)]"
     >
-      {/* Image */}
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#12141d]">
-        {hasImage ? (
-          <img
-            src={project.images[0].url}
-            alt={project.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/80 to-primary/40">
-            <span className="text-4xl font-black text-white/20">SY</span>
+      {/* Visual Preview */}
+      <Link to={`/portfolio/${project.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-[#0a0d1a]">
+        <ProjectPreviewVisual
+          project={project}
+          compact
+          className={hasImage ? 'transition-transform duration-500 ease-in-out group-hover:scale-105' : ''}
+        />
+        {hasImage && (
+          <div className="absolute right-4 top-4 flex items-center gap-2">
+            {project.isMainFeatured ? (
+              <span className="flex items-center gap-1 rounded-full border border-accent-orange/35 bg-accent-orange/20 px-3 py-1 text-xs font-semibold text-accent-orange backdrop-blur-md">
+                <Star strokeWidth={2} className="h-3 w-3 fill-accent-orange" />
+                Main Featured
+              </span>
+            ) : project.isFeatured ? (
+              <span className="flex items-center gap-1 rounded-full border border-accent-blue/30 bg-accent-blue/20 px-3 py-1 text-xs font-semibold text-accent-blue backdrop-blur-md">
+                <Star strokeWidth={2} className="h-3 w-3" />
+                Featured
+              </span>
+            ) : null}
+            <span className="rounded-full border border-white/10 bg-[rgba(15,17,23,0.85)] px-3.5 py-1.5 text-xs font-semibold text-primary backdrop-blur-md">
+              {project.category}
+            </span>
           </div>
         )}
-        <div className="absolute right-4 top-4 flex items-center gap-2">
-          {project.isFeatured && (
-            <span className="flex items-center gap-1 rounded-full border border-accent-blue/30 bg-accent-blue/20 px-3 py-1 text-xs font-semibold text-accent-blue backdrop-blur-md">
-              <Star strokeWidth={2} className="h-3 w-3" />
-              Featured
-            </span>
-          )}
-          <span className="rounded-full border border-white/10 bg-[rgba(15,17,23,0.85)] px-3.5 py-1.5 text-xs font-semibold text-primary backdrop-blur-md">
-            {project.category}
-          </span>
-        </div>
-      </div>
+      </Link>
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-2 flex items-center justify-between text-xs text-text-muted">
-          <span>{project.clientName || 'Confidential'}</span>
-          <span>{formatYear(project.completionDate)}</span>
+        <div className="mb-2 flex items-center justify-between gap-2 text-xs text-text-muted">
+          <span>{project.role || project.clientName || project.category}</span>
+          <span>{formatYear(project.completionDate) || (project.isMainFeatured ? 'Main Featured' : '')}</span>
         </div>
 
-        <h3 className="mb-2 text-xl font-bold text-white">{project.title}</h3>
+        <h3 className="mb-1.5 text-xl font-bold text-white">
+          <Link to={`/portfolio/${project.slug}`} className="transition-colors hover:text-accent-purple">
+            {project.title}
+          </Link>
+        </h3>
+        {project.tagline && (
+          <p className="mb-2 text-xs font-medium text-accent-cyan line-clamp-1">{project.tagline}</p>
+        )}
         <p className="mb-5 text-sm leading-relaxed text-text-muted line-clamp-2">{project.shortDescription}</p>
 
         {/* Tech chips */}

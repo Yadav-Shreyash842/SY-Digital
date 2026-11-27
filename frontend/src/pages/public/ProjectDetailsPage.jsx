@@ -2,8 +2,23 @@ import { useState, useEffect, useCallback } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  ArrowUpRight, ExternalLink, ArrowLeft, Layers, Target, Lightbulb,
-  Rocket, ChevronRight, ChevronLeft, CheckCircle2, X, GitBranch,
+  ArrowUpRight,
+  ExternalLink,
+  ArrowLeft,
+  Layers,
+  Target,
+  Lightbulb,
+  Rocket,
+  ChevronRight,
+  ChevronLeft,
+  CheckCircle2,
+  X,
+  GitBranch,
+  Sparkles,
+  Server,
+  Code2,
+  Terminal,
+  Star,
 } from 'lucide-react'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
@@ -11,6 +26,7 @@ import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
 import Skeleton from '../../components/ui/Skeleton'
 import NotFoundPage from './NotFoundPage'
+import ProjectPreviewVisual from '../../components/portfolio/ProjectPreviewVisual'
 import ProjectRequestOverlay from '../../components/forms/ProjectRequestOverlay'
 import { useDisclosure } from '../../hooks/useDisclosure'
 import { projectService } from '../../services/project.service'
@@ -24,26 +40,6 @@ const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeInOut' } },
 }
-
-const featureCards = [
-  { icon: '🔒', name: 'JWT Authentication', desc: 'Secure token-based authentication system' },
-  { icon: '👤', name: 'Visitor Registration', desc: 'Easy self-registration for visitors' },
-  { icon: '📱', name: 'QR Code Pass', desc: 'Digital passes with unique QR codes' },
-  { icon: '🔍', name: 'QR Scanner', desc: 'Real-time QR code scanning and validation' },
-  { icon: '📊', name: 'Dashboard Analytics', desc: 'Comprehensive visitor analytics dashboard' },
-  { icon: '📋', name: 'Visitor Logs', desc: 'Detailed visitor entry and exit logs' },
-  { icon: '👥', name: 'Role Based Access', desc: 'Granular role and permission control' },
-  { icon: '📱', name: 'Responsive Design', desc: 'Fully responsive across all devices' },
-]
-
-const mockStats = [
-  { label: 'Today', value: '847' },
-  { label: 'Active', value: '128' },
-  { label: 'Pending', value: '43' },
-  { label: 'Avg Time', value: '12m' },
-]
-
-const mockVisitors = ['John Doe', 'Jane Smith', 'Mike Johnson']
 
 export default function ProjectDetailsPage() {
   const { slug } = useParams()
@@ -75,7 +71,15 @@ export default function ProjectDetailsPage() {
   }, [slug])
 
   const galleryImages = project?.images?.slice(1) || []
-  const heroImage = project?.images?.[0]?.url || null
+  const sourceUrl = project?.githubUrl || project?.sourceUrl || ''
+  const features = Array.isArray(project?.features) ? project.features : []
+  const highlights = Array.isArray(project?.highlights) ? project.highlights : []
+  const metrics = Array.isArray(project?.metrics) ? project.metrics : []
+  const arch = project?.architecture || {}
+  const hasArchitecture =
+    (arch.frontend?.length || 0) > 0 ||
+    (arch.backend?.length || 0) > 0 ||
+    (arch.modules?.length || 0) > 0
 
   const openLightbox = useCallback((index) => {
     setLightboxIndex(index)
@@ -154,42 +158,64 @@ export default function ProjectDetailsPage() {
   return (
     <>
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden pt-16 md:pt-20 lg:pt-[120px] pb-12 md:pb-16 lg:pb-20">
-        <div className="absolute -top-40 -left-40 h-80 w-80 rounded-full bg-accent-purple/20 blur-[120px]" />
-        <div className="absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-accent-purple/10 blur-[120px]" />
+      <section className="relative overflow-hidden pt-24 md:pt-28 lg:pt-[120px] pb-12 md:pb-16 lg:pb-20">
+        <div className="pointer-events-none absolute -top-40 -left-40 h-80 w-80 rounded-full bg-accent-purple/20 blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-accent-orange/10 blur-[120px]" />
 
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-[1200px]">
-            <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] items-center">
+            <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
               {/* Left column */}
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <nav className="mb-6 flex items-center gap-2 text-sm text-text-muted">
+                <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-text-muted">
                   <Link to="/" className="transition-colors hover:text-white">Home</Link>
                   <ChevronRight className="h-3.5 w-3.5" />
                   <Link to="/portfolio" className="transition-colors hover:text-white">Portfolio</Link>
                   <ChevronRight className="h-3.5 w-3.5" />
-                  <span className="text-white/60">{project.title}</span>
+                  <span className="text-white/70">{project.title}</span>
                 </nav>
 
-                <Badge variant="primary" className="mb-5">{project.category}</Badge>
+                <div className="mb-5 flex flex-wrap items-center gap-2.5">
+                  {project.isMainFeatured && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-orange/35 bg-accent-orange/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent-orange">
+                      <Star className="h-3.5 w-3.5 fill-accent-orange" />
+                      Main Featured
+                    </span>
+                  )}
+                  <Badge variant="primary">{project.category}</Badge>
+                  {project.role && (
+                    <span className="rounded-full border border-accent-cyan/25 bg-accent-cyan/10 px-3 py-1 text-xs font-medium text-accent-cyan">
+                      {project.role}
+                    </span>
+                  )}
+                </div>
 
-                <h1 className="mb-5 text-4xl font-bold sm:text-5xl lg:text-6xl leading-tight">
+                <h1 className="mb-3 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
                   {project.title}
                 </h1>
 
-                <p className="mb-8 max-w-xl text-lg leading-relaxed text-text-secondary">
+                {project.tagline && (
+                  <p className="mb-4 text-base font-semibold text-accent-purple sm:text-lg">
+                    {project.tagline}
+                  </p>
+                )}
+
+                <p className="mb-7 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
                   {project.shortDescription}
                 </p>
 
                 {project.technologies?.length > 0 && (
-                  <div className="mb-8 grid grid-cols-2 gap-3">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <div key={tech} className="flex items-center gap-2 text-sm text-text-secondary">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-accent-purple" />
+                  <div className="mb-8 flex flex-wrap gap-2.5">
+                    {project.technologies.slice(0, 6).map((tech) => (
+                      <div
+                        key={tech}
+                        className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-text-secondary"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-accent-purple" />
                         {tech}
                       </div>
                     ))}
@@ -205,8 +231,8 @@ export default function ProjectDetailsPage() {
                       </Button>
                     </a>
                   )}
-                  {project.sourceUrl && (
-                    <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {sourceUrl && (
+                    <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
                       <Button variant="outline" size="lg">
                         Source Code
                         <GitBranch strokeWidth={1.75} className="h-5 w-5" />
@@ -216,82 +242,37 @@ export default function ProjectDetailsPage() {
                 </div>
               </motion.div>
 
-              {/* Right column — browser mockup */}
+              {/* Right column — visual browser preview */}
               <motion.div
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.15 }}
                 className="relative"
               >
-                <div className="overflow-hidden rounded-2xl border border-accent-purple/30 bg-card-bg shadow-[0_30px_80px_rgba(0,0,0,0.8)]">
-                  <div className="flex items-center gap-1.5 border-b border-white/[0.06] px-4 py-2.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-green-500/80" />
-                  </div>
-                  {heroImage ? (
-                    <img
-                      src={heroImage}
-                      alt={project.title}
-                      className="w-full object-cover"
-                      style={{ aspectRatio: '16/10' }}
-                    />
-                  ) : (
-                    <div className="grid min-h-[320px] grid-cols-[140px_1fr]">
-                      <div className="space-y-1 border-r border-white/[0.06] bg-white/[0.02] p-3">
-                        {['Dashboard', 'Visitors', 'Passes', 'QR Scanner'].map((item) => (
-                          <div
-                            key={item}
-                            className="cursor-default rounded-lg px-3 py-2 text-xs font-medium text-text-muted transition-colors hover:bg-white/[0.04] hover:text-white"
-                          >
-                            {item}
-                          </div>
-                        ))}
-                      </div>
-                      <div className="space-y-3 p-4">
-                        <div className="grid grid-cols-4 gap-2">
-                          {mockStats.map((s) => (
-                            <div
-                              key={s.label}
-                              className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-2.5 text-center"
-                            >
-                              <div className="text-sm font-bold text-white">{s.value}</div>
-                              <div className="text-[10px] text-text-muted">{s.label}</div>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-4">
-                          <div className="flex h-24 items-end justify-between gap-2">
-                            {[65, 40, 80, 55, 90, 70, 45, 75].map((h, i) => (
-                              <div
-                                key={i}
-                                className="flex-1 rounded-t-md bg-gradient-to-t from-accent-purple/40 to-accent-purple/20"
-                                style={{ height: `${h}%` }}
-                              />
-                            ))}
-                          </div>
-                          <div className="mt-2 flex justify-between text-[10px] text-text-muted">
-                            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>
-                            <span>Fri</span><span>Sat</span><span>Sun</span>
-                          </div>
-                        </div>
-                        <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-3">
-                          <div className="space-y-2">
-                            {mockVisitors.map((name) => (
-                              <div key={name} className="flex items-center gap-2 text-xs text-text-muted">
-                                <div className="h-5 w-5 rounded-full bg-accent-purple/20" />
-                                <span className="flex-1">{name}</span>
-                                <span className="text-[10px] text-accent-green">Checked In</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
+                <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-accent-purple/30 bg-[#0a0d1a] shadow-[0_30px_80px_rgba(0,0,0,0.8)]">
+                  <ProjectPreviewVisual project={project} />
                 </div>
               </motion.div>
             </div>
+
+            {/* Metrics Bar */}
+            {metrics.length > 0 && (
+              <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-[18px] border border-white/[0.07] bg-white/[0.03] px-5 py-4 backdrop-blur-xl"
+                  >
+                    <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+                      {metric.label}
+                    </p>
+                    <p className="mt-1 text-base font-bold text-white sm:text-lg">
+                      {metric.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -299,7 +280,7 @@ export default function ProjectDetailsPage() {
       <SectionContainer>
         <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
           {/* ===== LEFT COLUMN ===== */}
-          <div className="space-y-12">
+          <div className="space-y-10">
             {/* Overview */}
             <motion.div
               variants={fadeUp}
@@ -314,67 +295,173 @@ export default function ProjectDetailsPage() {
                 </div>
                 <h2 className="text-2xl font-bold">Project Overview</h2>
               </div>
-              <p className="text-base leading-[180%] text-text-secondary">{project.description}</p>
-            </motion.div>
-
-            {/* Challenge */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="rounded-[24px] border border-white/[0.06] bg-white/[0.02] p-8 backdrop-blur-xl md:p-10"
-            >
-              <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-orange/15">
-                  <Target strokeWidth={1.75} className="h-5 w-5 text-accent-orange" />
-                </div>
-                <h2 className="text-2xl font-bold">The Challenge</h2>
-              </div>
-              <p className="text-base leading-[180%] text-text-secondary">
-                {project.shortDescription} This project required a meticulous approach to balance innovation with reliability,
-                ensuring the solution could scale effectively while maintaining peak performance under demanding conditions.
+              <p className="whitespace-pre-line text-base leading-[180%] text-text-secondary">
+                {project.description}
               </p>
             </motion.div>
 
-            {/* Solution */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-green/15">
-                  <Lightbulb strokeWidth={1.75} className="h-5 w-5 text-accent-green" />
+            {/* Key Highlights / Resume Summary */}
+            {highlights.length > 0 && (
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="rounded-[24px] border border-accent-purple/20 bg-white/[0.025] p-8 backdrop-blur-xl md:p-10"
+              >
+                <div className="mb-5 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-purple/15">
+                    <Sparkles strokeWidth={1.75} className="h-5 w-5 text-accent-purple" />
+                  </div>
+                  <h2 className="text-2xl font-bold">Key Highlights &amp; Impact</h2>
                 </div>
-                <h2 className="text-2xl font-bold">The Solution</h2>
-              </div>
-              <p className="mb-10 text-base leading-[180%] text-text-secondary">
-                Our team delivered a tailored, high-performance solution leveraging the latest technologies and
-                industry best practices. Through close collaboration with the client, we ensured every feature aligned
-                with their strategic goals and user expectations.
-              </p>
+                <ul className="space-y-3.5">
+                  {highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-base leading-relaxed text-text-secondary">
+                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-accent-purple" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )}
 
-              {/* Key Features — 2×4 grid */}
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                {featureCards.map((f) => (
+            {/* Challenge & Solution */}
+            {(project.challenge || project.solution) && (
+              <div className="grid gap-6 md:grid-cols-2">
+                {project.challenge && (
                   <motion.div
-                    key={f.name}
-                    whileHover={{ y: -4 }}
-                    className="cursor-default rounded-[16px] border border-white/[0.06] bg-card-bg p-5 transition-colors hover:border-accent-purple/30"
+                    variants={fadeUp}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    className="rounded-[24px] border border-white/[0.06] bg-white/[0.02] p-7 backdrop-blur-xl"
                   >
-                    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-purple/10 text-lg">
-                      {f.icon}
+                    <div className="mb-4 flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-orange/15">
+                        <Target strokeWidth={1.75} className="h-5 w-5 text-accent-orange" />
+                      </div>
+                      <h2 className="text-xl font-bold">The Challenge</h2>
                     </div>
-                    <h3 className="mb-1 text-sm font-bold">{f.name}</h3>
-                    <p className="text-xs leading-relaxed text-text-secondary">{f.desc}</p>
+                    <p className="text-sm leading-[180%] text-text-secondary sm:text-base">
+                      {project.challenge}
+                    </p>
                   </motion.div>
-                ))}
-              </div>
-            </motion.div>
+                )}
 
-            {/* Technology Stack */}
+                {project.solution && (
+                  <motion.div
+                    variants={fadeUp}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    className="rounded-[24px] border border-white/[0.06] bg-white/[0.02] p-7 backdrop-blur-xl"
+                  >
+                    <div className="mb-4 flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-green/15">
+                        <Lightbulb strokeWidth={1.75} className="h-5 w-5 text-accent-green" />
+                      </div>
+                      <h2 className="text-xl font-bold">The Solution</h2>
+                    </div>
+                    <p className="text-sm leading-[180%] text-text-secondary sm:text-base">
+                      {project.solution}
+                    </p>
+                  </motion.div>
+                )}
+              </div>
+            )}
+
+            {/* Key Features */}
+            {features.length > 0 && (
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+              >
+                <div className="mb-6 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-cyan/15">
+                    <Rocket strokeWidth={1.75} className="h-5 w-5 text-accent-cyan" />
+                  </div>
+                  <h2 className="text-2xl font-bold">Core Features</h2>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {features.map((f) => (
+                    <motion.div
+                      key={f.title}
+                      whileHover={{ y: -4 }}
+                      className="rounded-[18px] border border-white/[0.07] bg-white/[0.025] p-5 transition-colors hover:border-accent-purple/35"
+                    >
+                      {f.category && (
+                        <span className="mb-2.5 inline-block rounded-full border border-accent-purple/25 bg-accent-purple/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-purple">
+                          {f.category}
+                        </span>
+                      )}
+                      <h3 className="mb-1.5 text-sm font-bold text-white">{f.title}</h3>
+                      <p className="text-xs leading-relaxed text-text-secondary">{f.description}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            {/* Architecture & API Modules */}
+            {hasArchitecture && (
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="rounded-[24px] border border-white/[0.06] bg-white/[0.02] p-8 backdrop-blur-xl"
+              >
+                <h2 className="mb-6 text-2xl font-bold">Architecture &amp; Stack Breakdown</h2>
+                <div className="grid gap-6 md:grid-cols-3">
+                  {arch.frontend?.length > 0 && (
+                    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
+                      <div className="mb-3 flex items-center gap-2 text-sm font-bold text-accent-cyan">
+                        <Code2 className="h-4 w-4" />
+                        Frontend
+                      </div>
+                      <ul className="space-y-1.5 text-xs text-text-secondary">
+                        {arch.frontend.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {arch.backend?.length > 0 && (
+                    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
+                      <div className="mb-3 flex items-center gap-2 text-sm font-bold text-accent-purple">
+                        <Server className="h-4 w-4" />
+                        Backend
+                      </div>
+                      <ul className="space-y-1.5 text-xs text-text-secondary">
+                        {arch.backend.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {arch.modules?.length > 0 && (
+                    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
+                      <div className="mb-3 flex items-center gap-2 text-sm font-bold text-accent-orange">
+                        <Terminal className="h-4 w-4" />
+                        Endpoints &amp; Modules
+                      </div>
+                      <ul className="space-y-1.5 font-mono text-[11px] text-text-secondary">
+                        {arch.modules.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            )}
+
+            {/* Full Technology Stack */}
             {project.technologies?.length > 0 && (
               <motion.div
                 variants={fadeUp}
@@ -430,13 +517,12 @@ export default function ProjectDetailsPage() {
                       </motion.button>
                     ))}
                   </div>
-                  {/* Scroll hint arrows */}
                   {galleryImages.length > 3 && (
                     <>
-                      <div className="absolute left-0 top-1/2 -translate-y-1/2 bg-gradient-to-r from-primary-bg via-primary-bg/80 to-transparent pr-6 pointer-events-none">
+                      <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 bg-gradient-to-r from-primary-bg via-primary-bg/80 to-transparent pr-6">
                         <ChevronLeft className="h-6 w-6 text-text-muted" />
                       </div>
-                      <div className="absolute right-0 top-1/2 -translate-y-1/2 bg-gradient-to-l from-primary-bg via-primary-bg/80 to-transparent pl-6 pointer-events-none">
+                      <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 bg-gradient-to-l from-primary-bg via-primary-bg/80 to-transparent pl-6">
                         <ChevronRight className="h-6 w-6 text-text-muted" />
                       </div>
                     </>
@@ -450,30 +536,52 @@ export default function ProjectDetailsPage() {
           <div className="lg:col-span-1">
             <div className="sticky top-28 rounded-[24px] border border-accent-purple/20 bg-white/[0.02] p-7 backdrop-blur-xl shadow-[0_10px_30px_rgba(139,92,246,0.1)]">
               <div>
-                <p className="text-sm text-text-muted">Client</p>
-                <p className="mt-1 font-semibold">{project.clientName || 'Confidential'}</p>
+                <p className="text-sm text-text-muted">Client / Organization</p>
+                <p className="mt-1 font-semibold">{project.clientName || 'Independent'}</p>
               </div>
+              {project.role && (
+                <div className="mt-5">
+                  <p className="text-sm text-text-muted">Role</p>
+                  <p className="mt-1 font-semibold">{project.role}</p>
+                </div>
+              )}
               <div className="mt-5">
                 <p className="text-sm text-text-muted">Category</p>
                 <div className="mt-1.5">
                   <Badge variant="primary">{project.category}</Badge>
                 </div>
               </div>
-              <div className="mt-5">
-                <p className="text-sm text-text-muted">Year</p>
-                <p className="mt-1 font-semibold">{formatYear(project.completionDate) || 'N/A'}</p>
-              </div>
+              {project.completionDate && (
+                <div className="mt-5">
+                  <p className="text-sm text-text-muted">Year</p>
+                  <p className="mt-1 font-semibold">{formatYear(project.completionDate)}</p>
+                </div>
+              )}
               {project.liveUrl && (
                 <div className="mt-5">
-                  <p className="text-sm text-text-muted">Live Site</p>
+                  <p className="text-sm text-text-muted">Live Demo</p>
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-1 inline-flex items-center gap-1.5 font-semibold text-accent-purple transition-colors hover:text-accent-orange"
                   >
-                    Visit Site
+                    Visit Live Site
                     <ExternalLink strokeWidth={1.75} className="h-4 w-4" />
+                  </a>
+                </div>
+              )}
+              {sourceUrl && (
+                <div className="mt-5">
+                  <p className="text-sm text-text-muted">Repository</p>
+                  <a
+                    href={sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1.5 font-semibold text-accent-cyan transition-colors hover:text-white"
+                  >
+                    View Source
+                    <GitBranch strokeWidth={1.75} className="h-4 w-4" />
                   </a>
                 </div>
               )}

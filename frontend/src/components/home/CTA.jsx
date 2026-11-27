@@ -5,13 +5,13 @@ import Button from '../ui/Button'
 
 export default function CTA() {
   return (
-    <section className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 pb-16 md:pb-20 lg:pb-[120px]">
+    <section className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8 pb-16 md:pb-20 lg:pb-24">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, ease: 'easeInOut' }}
-        className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[24px] border border-accent-purple/20 bg-[#080A14] p-8 sm:p-12 lg:p-16 shadow-[0_0_60px_rgba(139,92,246,0.08)]"
+        className="relative overflow-hidden rounded-[24px] border border-accent-purple/20 bg-[#080A14] p-8 sm:p-12 lg:p-16 shadow-[0_0_60px_rgba(139,92,246,0.08)]"
       >
         <div className="absolute inset-0 bg-gradient-to-r from-accent-purple/[0.08] via-transparent to-accent-orange/[0.06]" />
         <div className="absolute -top-40 -left-40 h-80 w-80 rounded-full bg-accent-purple/10 blur-[120px]" />

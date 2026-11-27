@@ -8,6 +8,12 @@ const projectSchema = new mongoose.Schema(
             trim: true,
         },
 
+        tagline: {
+            type: String,
+            default: "",
+            trim: true,
+        },
+
         slug: {
             type: String,
             required: true,
@@ -41,12 +47,58 @@ const projectSchema = new mongoose.Schema(
             trim: true,
         },
 
+        role: {
+            type: String,
+            default: "",
+            trim: true,
+        },
+
+        challenge: {
+            type: String,
+            default: "",
+            trim: true,
+        },
+
+        solution: {
+            type: String,
+            default: "",
+            trim: true,
+        },
+
         technologies: [
             {
                 type: String,
                 trim: true,
             },
         ],
+
+        highlights: [
+            {
+                type: String,
+                trim: true,
+            },
+        ],
+
+        features: [
+            {
+                title: { type: String, trim: true },
+                description: { type: String, trim: true },
+                category: { type: String, default: "Feature", trim: true },
+            },
+        ],
+
+        metrics: [
+            {
+                label: { type: String, trim: true },
+                value: { type: String, trim: true },
+            },
+        ],
+
+        architecture: {
+            frontend: [{ type: String, trim: true }],
+            backend: [{ type: String, trim: true }],
+            modules: [{ type: String, trim: true }],
+        },
 
       images: [
     {
@@ -97,6 +149,16 @@ const projectSchema = new mongoose.Schema(
         isFeatured: {
             type: Boolean,
             default: false,
+        },
+
+        isMainFeatured: {
+            type: Boolean,
+            default: false,
+        },
+
+        featuredOrder: {
+            type: Number,
+            default: 99,
         },
 
         status: {

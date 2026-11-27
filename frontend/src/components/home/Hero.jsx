@@ -13,9 +13,9 @@ import Button from '../ui/Button'
 import { useOpenProjectForm } from '../../context/ProjectFormContext'
 
 const floatingIcons = [
-  { icon: Zap, top: '15%', left: '55%', delay: 0 },
-  { icon: Globe, top: '35%', left: '75%', delay: 0.2 },
-  { icon: Layers, top: '60%', left: '65%', delay: 0.4 },
+  { icon: Zap, posClass: '-top-5 -right-4', delay: 0 },
+  { icon: Globe, posClass: 'top-1/2 -left-5 -translate-y-1/2', delay: 0.2 },
+  { icon: Layers, posClass: '-bottom-5 right-8', delay: 0.4 },
 ]
 
 const stats = [
@@ -27,16 +27,16 @@ const stats = [
 export default function Hero() {
   const onOpenProjectForm = useOpenProjectForm()
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden pt-20">
-      <div className="absolute inset-0">
+    <section className="relative flex items-center overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
+      <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-accent-purple/[0.03] via-transparent to-transparent" />
         <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-accent-purple/15 blur-[120px]" />
         <div className="absolute bottom-1/4 right-1/4 h-80 w-80 rounded-full bg-accent-orange/10 blur-[100px]" />
         <div className="absolute top-1/2 right-1/3 h-64 w-64 rounded-full bg-accent-purple/8 blur-[80px]" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-[1200px] items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="relative mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -100,15 +100,14 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.2, ease: 'easeInOut' }}
             className="relative hidden lg:block"
           >
-            {floatingIcons.map(({ icon: Icon, top, left, delay }, i) => (
+            {floatingIcons.map(({ icon: Icon, posClass, delay }, i) => (
               <motion.div
                 key={i}
-                className="absolute z-10 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.05] backdrop-blur-xl border border-white/[0.08]"
-                style={{ top, left }}
-                animate={{ y: [0, -12, 0] }}
+                className={`absolute z-20 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/[0.12] bg-[#0d1025]/90 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-xl ${posClass}`}
+                animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, delay, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <Icon strokeWidth={1.75} className="h-6 w-6 text-accent-purple" />
+                <Icon strokeWidth={1.75} className="h-5 w-5 text-accent-purple" />
               </motion.div>
             ))}
 

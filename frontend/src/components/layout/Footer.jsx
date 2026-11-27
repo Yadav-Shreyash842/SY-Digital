@@ -33,8 +33,8 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer id="contact" className="border-t border-white/[0.05] bg-white/[0.01] backdrop-blur-xl">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div>
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-6 bg-white/[0.01] rounded-[24px] p-6">
               <Logo />

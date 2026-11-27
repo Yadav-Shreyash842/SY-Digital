@@ -12,6 +12,8 @@ const env = cleanEnv(process.env, {
 
     MONGO_URI: str(),
 
+    MONGO_DNS_SERVERS: str({ default: "8.8.8.8,1.1.1.1" }),
+
     JWT_SECRET: str(),
 
     JWT_EXPIRES_IN: str(),

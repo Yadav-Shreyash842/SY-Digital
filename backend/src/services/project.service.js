@@ -10,18 +10,28 @@ const assertValidProjectId = (projectId) => {
 };
 const PROJECT_SELECT = [
     "title",
+    "tagline",
     "slug",
     "shortDescription",
     "description",
+    "challenge",
+    "solution",
     "category",
     "clientName",
+    "role",
     "technologies",
+    "highlights",
+    "features",
+    "metrics",
+    "architecture",
     "images",
     "video",
     "githubUrl",
     "liveUrl",
     "completionDate",
     "isFeatured",
+    "isMainFeatured",
+    "featuredOrder",
     "revenue",
     "status",
     "createdBy",
@@ -31,9 +41,23 @@ const PROJECT_SELECT = [
 
 const FEATURED_SELECT = [
     "title",
+    "tagline",
     "slug",
+    "shortDescription",
     "category",
+    "clientName",
+    "role",
+    "technologies",
+    "highlights",
+    "metrics",
     "images",
+    "liveUrl",
+    "githubUrl",
+    "isFeatured",
+    "isMainFeatured",
+    "featuredOrder",
+    "completionDate",
+    "createdAt",
 ].join(" ");
 
 const FEATURED_CACHE_TTL_MS = 15 * 1000; // 15 seconds for snappy updates
@@ -177,7 +201,7 @@ const buildProjectSort = (sortKey) => {
 
         case "newest":
         default:
-            return { createdAt: -1 };
+            return { isMainFeatured: -1, featuredOrder: 1, createdAt: -1 };
     }
 };
 
@@ -303,17 +327,27 @@ const updateProject = async (projectId, updateData) => {
 
     const allowedFields = [
         "title",
+        "tagline",
         "shortDescription",
         "description",
+        "challenge",
+        "solution",
         "category",
         "clientName",
+        "role",
         "technologies",
+        "highlights",
+        "features",
+        "metrics",
+        "architecture",
         "images",
         "video",
         "githubUrl",
         "liveUrl",
         "completionDate",
         "isFeatured",
+        "isMainFeatured",
+        "featuredOrder",
         "revenue",
         "status",
         "slug",
@@ -365,6 +399,19 @@ const getFeaturedProjects = async () => {
         .sort({ createdAt: -1 })
         .hint({ isFeatured: 1, status: 1, createdAt: -1 })
         .lean();
+
+    // Put main featured project first, then explicit featuredOrder, then newest
+    projects.sort((a, b) => {
+        if (Boolean(b.isMainFeatured) !== Boolean(a.isMainFeatured)) {
+            return b.isMainFeatured ? 1 : -1;
+        }
+        const orderA = Number.isFinite(a.featuredOrder) ? a.featuredOrder : 99;
+        const orderB = Number.isFinite(b.featuredOrder) ? b.featuredOrder : 99;
+        if (orderA !== orderB) {
+            return orderA - orderB;
+        }
+        return new Date(b.createdAt) - new Date(a.createdAt);
+    });
 
     // Only return the first image (thumbnail) per project
     const trimmed = projects.map((p) => ({

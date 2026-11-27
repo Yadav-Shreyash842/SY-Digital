@@ -120,7 +120,7 @@ export default function PortfolioPage() {
                   setActiveCategory('All Projects')
                   setVisibleCount(ITEMS_PER_PAGE)
                 }}
-                className="rounded-full border border-primary bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(239,68,68,0.3)] transition-all duration-200 hover:bg-primary-hover"
+                className="rounded-full border border-primary bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(139,92,246,0.35)] transition-all duration-200 hover:bg-primary-hover"
               >
                 Reset All Filters
               </button>
@@ -138,7 +138,7 @@ export default function PortfolioPage() {
                   <button
                     type="button"
                     onClick={handleLoadMore}
-                    className="rounded-full border border-border bg-card-bg/75 px-9 py-4 text-sm font-bold text-white backdrop-blur-xl transition-all duration-200 hover:border-primary hover:shadow-[0_0_20px_rgba(239,68,68,0.2)]"
+                    className="rounded-full border border-border bg-card-bg/75 px-9 py-4 text-sm font-bold text-white backdrop-blur-xl transition-all duration-200 hover:border-primary hover:shadow-[0_0_20px_rgba(139,92,246,0.25)]"
                   >
                     Load More Projects
                   </button>

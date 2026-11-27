@@ -39,7 +39,7 @@ export default function PortfolioFilters({
             className={cn(
               'flex h-12 shrink-0 items-center rounded-full border px-5.5 text-sm font-semibold transition-all duration-200',
               activeCategory === cat
-                ? 'border-primary bg-primary text-white shadow-[0_4px_14px_rgba(239,68,68,0.3)]'
+                ? 'border-primary bg-primary text-white shadow-[0_4px_14px_rgba(139,92,246,0.35)]'
                 : 'border-border bg-card-bg/75 text-text-muted hover:border-white/15 hover:text-white',
             )}
           >
