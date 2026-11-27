@@ -21,7 +21,7 @@ const registerValidator = [
         .withMessage("Email is required")
         .isEmail()
         .withMessage("Please provide a valid email address")
-        .normalizeEmail(),
+        .normalizeEmail({ gmail_remove_dots: false }),
 
     body("password")
         .notEmpty()
@@ -57,7 +57,7 @@ const forgotPasswordValidator = [
         .withMessage("Email is required")
         .isEmail()
         .withMessage("Please provide a valid email")
-        .normalizeEmail(),
+        .normalizeEmail({ gmail_remove_dots: false }),
 ];
 
 const resetPasswordValidator = [
@@ -125,7 +125,7 @@ const sendVerificationValidator = [
         .withMessage("Email is required")
         .isEmail()
         .withMessage("Please provide a valid email")
-        .normalizeEmail(),
+        .normalizeEmail({ gmail_remove_dots: false }),
 ];
 
 const verifyEmailValidator = [

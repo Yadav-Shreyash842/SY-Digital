@@ -7,7 +7,7 @@ const CONNECT_OPTIONS = {
     maxPoolSize: 50,
     minPoolSize: 5,
     socketTimeoutMS: 45000,
-    serverSelectionTimeoutMS: 5000,
+    serverSelectionTimeoutMS: 10000,
 };
 
 const isLoopbackDns = (server) => server === "::1" || server.startsWith("127.");

@@ -9,8 +9,9 @@ export default function EmailVerificationPage() {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const token = searchParams.get('token')
-  const email = searchParams.get('email') || ''
+  const initialEmail = searchParams.get('email') || ''
 
+  const [emailInput, setEmailInput] = useState(initialEmail)
   const [sending, setSending] = useState(false)
   const [verifying, setVerifying] = useState(false)
   const [verified, setVerified] = useState(false)
@@ -40,9 +41,14 @@ export default function EmailVerificationPage() {
   }, [token])
 
   const handleResend = async () => {
+    const targetEmail = emailInput.trim()
+    if (!targetEmail) {
+      toast.error('Please enter your email address')
+      return
+    }
     setSending(true)
     try {
-      await authService.sendVerification(email)
+      await authService.sendVerification(targetEmail)
       toast.success('Verification email sent. Check your inbox.')
     } catch (err) {
       toast.error(err?.response?.data?.message || 'Failed to send verification email')
@@ -97,9 +103,18 @@ export default function EmailVerificationPage() {
           <Mail strokeWidth={1.75} className="h-8 w-8 text-primary" />
         </div>
         <h1 className="mb-2 text-2xl font-bold">Verify your email</h1>
-        <p className="mb-8 text-text-secondary">
+        <p className="mb-6 text-text-secondary">
           We&apos;ve sent a verification link to your email address. Please check your inbox and click the link to verify your account.
         </p>
+        {!initialEmail && (
+          <input
+            type="email"
+            value={emailInput}
+            onChange={(e) => setEmailInput(e.target.value)}
+            placeholder="Enter your email address"
+            className="mb-4 h-11 w-full rounded-[14px] border border-white/15 bg-white/[0.04] px-4 text-sm text-white placeholder:text-text-muted focus:border-primary focus:outline-none"
+          />
+        )}
         <Button variant="secondary" className="w-full mb-4" loading={sending} onClick={handleResend}>
           Resend Verification Email
         </Button>

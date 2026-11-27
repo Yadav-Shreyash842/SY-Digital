@@ -41,13 +41,22 @@ const registerUser = async (userData) => {
     // Hash password
     const hashedPassword = await hashPassword(password);
 
+    // Generate email verification token upfront so saving the user is atomic
+    const verifyToken = crypto.randomBytes(32).toString("hex");
+    const hashedVerifyToken = crypto.createHash("sha256").update(verifyToken).digest("hex");
+
     // Create user
     const user = await User.create({
         firstName,
         lastName,
         email: normalizedEmail,
         password: hashedPassword,
+        emailVerificationToken: hashedVerifyToken,
+        emailVerificationExpires: Date.now() + 24 * 60 * 60 * 1000,
     });
+
+    const clientUrl = (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/+$/, "");
+    const verifyUrl = `${clientUrl}/verify-email?token=${verifyToken}&email=${encodeURIComponent(user.email)}`;
 
     // Send welcome email (fire-and-forget — don't block registration)
     sendEmail({
@@ -57,9 +66,11 @@ const registerUser = async (userData) => {
     }).catch((error) => logger.error(`Welcome email failed: ${error.message}`));
 
     // Send verification email (fire-and-forget)
-    sendVerificationEmail(user).catch((error) =>
-        logger.error(`Verification email failed: ${error.message}`)
-    );
+    sendEmail({
+        to: user.email,
+        subject: "Verify Your Email - SY Digital",
+        html: emailVerificationEmail(`${user.firstName} ${user.lastName}`, verifyUrl),
+    }).catch((error) => logger.error(`Verification email failed: ${error.message}`));
 
     // Notify admins (fire-and-forget)
     emitToAdmins("newUser", { user: user.toJSON() });
@@ -243,14 +254,19 @@ const sendVerificationEmail = async (user) => {
     user.emailVerificationExpires = Date.now() + 24 * 60 * 60 * 1000; // 24 hours
     await user.save({ validateModifiedOnly: true });
 
-    const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
+    const clientUrl = (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/+$/, "");
     const verifyUrl = `${clientUrl}/verify-email?token=${token}&email=${encodeURIComponent(user.email)}`;
 
-    await sendEmail({
-        to: user.email,
-        subject: "Verify Your Email - SY Digital",
-        html: emailVerificationEmail(`${user.firstName} ${user.lastName}`, verifyUrl),
-    });
+    try {
+        await sendEmail({
+            to: user.email,
+            subject: "Verify Your Email - SY Digital",
+            html: emailVerificationEmail(`${user.firstName} ${user.lastName}`, verifyUrl),
+        });
+    } catch (error) {
+        logger.error(`Verification email failed for ${user.email}: ${error.message}`);
+        throw new ApiError(502, "Failed to send verification email. Please check email server configuration.");
+    }
 
     return { message: "Verification email sent successfully" };
 };

@@ -35,6 +35,9 @@ const swaggerSpec = require("./docs/swagger");
 
 const app = express();
 
+// Trust reverse proxy (Render / Vercel / Nginx) so rate limiting uses client IP
+app.set("trust proxy", 1);
+
 // Security Headers
 app.use(
     helmet({
