@@ -151,8 +151,11 @@ const forgotPassword = async (email) => {
             html: passwordResetEmail(`${user.firstName} ${user.lastName}`, resetUrl),
         });
     } catch (error) {
+        user.passwordResetToken = undefined;
+        user.passwordResetExpires = undefined;
+        await user.save({ validateModifiedOnly: true }).catch(() => {});
         logger.error(`Password reset email failed: ${error.message}`);
-        throw new ApiError(500, "Failed to send reset email");
+        throw new ApiError(502, "Failed to send reset email. Please verify email server credentials.");
     }
 
     return { message: "If an account exists with this email, a reset link has been sent." };
