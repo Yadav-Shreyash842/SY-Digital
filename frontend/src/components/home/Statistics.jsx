@@ -44,26 +44,26 @@ const stats = [
 export default function Statistics() {
   return (
     <SectionContainer id="statistics">
-      <div className="relative overflow-hidden rounded-[28px] bg-[#143D36] p-8 sm:p-12 lg:p-16 text-white shadow-[0_24px_60px_rgba(20,61,54,0.22)]">
-        <div className="pointer-events-none absolute top-0 right-0 h-72 w-72 rounded-full bg-white/[0.06] blur-[90px]" />
-        <div className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-[#2C7A6B]/30 blur-[90px]" />
+      <div className="relative overflow-hidden rounded-2xl border border-[#DCE5DF] bg-gradient-to-br from-[#ECF6F0] via-[#F3F8F5] to-[#FFFFFF] p-4 text-[#111827] shadow-[0_18px_45px_rgba(17,24,39,0.06)] sm:rounded-[28px] sm:p-12 lg:p-16">
+        <div className="pointer-events-none absolute -top-12 -right-12 h-72 w-72 rounded-full bg-[#16A34A]/14 blur-[90px]" />
+        <div className="pointer-events-none absolute -bottom-12 -left-12 h-72 w-72 rounded-full bg-[#0D9488]/12 blur-[90px]" />
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: 'easeInOut' }}
-          className="relative mb-12 text-center"
+          className="relative mb-6 text-center sm:mb-12"
         >
-          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#86EFAC]">
+          <span className="mb-2 inline-block rounded-full border border-[#BBE5D0] bg-white/90 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-widest text-[#0F766E] sm:mb-3 sm:px-3.5 sm:py-1 sm:text-xs">
             By The Numbers
           </span>
-          <h2 className="text-2xl font-bold text-white sm:text-[32px] lg:text-[40px]">
-            Results That Speak Volumes
+          <h2 className="text-xl font-bold text-[#111827] sm:text-[32px] lg:text-[40px]">
+            Results That Speak <span className="text-[#0F766E]">Volumes</span>
           </h2>
         </motion.div>
 
-        <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="relative grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -71,15 +71,15 @@ export default function Statistics() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1, ease: 'easeInOut' }}
-              className="rounded-[24px] border border-white/15 bg-white/[0.07] p-6 text-center backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/[0.11]"
+              className="rounded-2xl border border-[#DCE5DF] bg-white/95 p-4 text-center shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0F766E]/35 hover:shadow-[0_14px_34px_rgba(15,118,110,0.09)] sm:rounded-[24px] sm:p-6"
             >
-              <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-white/15">
-                <stat.icon strokeWidth={1.75} className="h-6 w-6 text-[#86EFAC]" />
+              <div className="mx-auto mb-2.5 flex h-9 w-9 items-center justify-center rounded-full border border-[#BBE5D0] bg-[#E3F5EC] sm:mb-5 sm:h-12 sm:w-12">
+                <stat.icon strokeWidth={1.75} className="h-4 w-4 text-[#0F766E] sm:h-6 sm:w-6" />
               </div>
-              <div className="mb-1 text-4xl font-extrabold text-white lg:text-5xl">
+              <div className="mb-0.5 text-2xl font-extrabold text-[#111827] sm:mb-1 sm:text-4xl lg:text-5xl">
                 <Counter value={stat.value} suffix={stat.suffix} />
               </div>
-              <p className="text-sm text-white/75">{stat.label}</p>
+              <p className="text-xs font-medium text-[#4B5563] sm:text-sm">{stat.label}</p>
             </motion.div>
           ))}
         </div>

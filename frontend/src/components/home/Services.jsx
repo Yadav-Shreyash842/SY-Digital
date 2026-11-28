@@ -75,21 +75,21 @@ export default function Services() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, ease: 'easeInOut' }}
-        className="mb-16 text-center"
+        className="mb-8 text-center sm:mb-16"
       >
-        <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-wider text-[#15423B]">
+        <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-wider text-[#15423B] sm:mb-4 sm:text-sm">
           Our Services
         </span>
-        <h2 className="mb-6 text-2xl font-bold sm:text-[32px] lg:text-[40px]">
+        <h2 className="mb-3 text-2xl font-bold sm:mb-6 sm:text-[32px] lg:text-[40px]">
           Everything You Need to{' '}
           <span className="text-gradient">Scale Your Brand</span>
         </h2>
-        <p className="mx-auto max-w-2xl text-base leading-[160%] text-text-secondary sm:text-lg">
+        <p className="mx-auto max-w-2xl text-sm leading-[160%] text-text-secondary sm:text-lg">
           End-to-end digital solutions crafted with precision, delivered with excellence.
         </p>
       </motion.div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
         {services.map((service, i) => {
           const iconColors = [
             'bg-[#E3F5EC] text-[#15803D]',
@@ -104,16 +104,16 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1, ease: 'easeInOut' }}
-              className="group cursor-pointer rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#15423B]/35 hover:shadow-[0_18px_40px_rgba(21,66,59,0.08)]"
+              className="group cursor-pointer rounded-2xl border border-[#E4E8E6] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#15423B]/35 hover:shadow-[0_18px_40px_rgba(21,66,59,0.08)] sm:rounded-[24px] sm:p-8"
             >
               <Link to={`/services/${service.slug}`} className="block">
-                <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${iconColors[i % iconColors.length]}`}>
-                  <service.icon strokeWidth={1.75} className="h-7 w-7" />
+                <div className={`mb-3.5 flex h-11 w-11 items-center justify-center rounded-xl sm:mb-6 sm:h-14 sm:w-14 sm:rounded-2xl ${iconColors[i % iconColors.length]}`}>
+                  <service.icon strokeWidth={1.75} className="h-5 w-5 sm:h-7 sm:w-7" />
                 </div>
-                <h3 className="mb-3 text-xl font-bold text-[#111827]">{service.title}</h3>
-                <p className="mb-6 text-base leading-[160%] text-[#4B5563]">{service.description}</p>
+                <h3 className="mb-1.5 text-lg font-bold text-[#111827] sm:mb-3 sm:text-xl">{service.title}</h3>
+                <p className="mb-4 text-sm leading-[155%] text-[#4B5563] sm:mb-6 sm:text-base sm:leading-[160%]">{service.description}</p>
                 {service.tags.length > 0 && (
-                  <div className="mb-6 flex flex-wrap gap-2">
+                  <div className="mb-4 flex flex-wrap gap-1.5 sm:mb-6 sm:gap-2">
                     {service.tags.map((tag) => (
                       <span
                         key={tag}

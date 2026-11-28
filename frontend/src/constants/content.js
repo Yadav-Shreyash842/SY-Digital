@@ -38,12 +38,14 @@ export const blogPosts = [
 ]
 
 export const faqItems = [
-  { question: 'What services does SY Digital offer?', answer: 'We offer comprehensive digital services including web development, UI/UX design, brand strategy, digital marketing, and ongoing maintenance & support for businesses of all sizes.' },
-  { question: 'How long does a typical project take?', answer: 'Project timelines vary based on scope. A standard website takes 4-8 weeks, while complex web applications may take 3-6 months. We provide detailed timelines during our discovery phase.' },
-  { question: 'Do you work with startups?', answer: 'Absolutely. We work with startups, scale-ups, and enterprise clients. Our flexible pricing plans are designed to support businesses at every stage of growth.' },
-  { question: 'What is your pricing model?', answer: 'We offer monthly retainer plans, project-based pricing, and custom enterprise packages. Visit our Pricing page for detailed plan information.' },
-  { question: 'Do you provide ongoing support?', answer: 'Yes. All our plans include post-launch support. We also offer dedicated maintenance packages for long-term partnership and continuous improvement.' },
-  { question: 'How do I get started?', answer: 'Simply reach out through our Contact page or schedule a call. We\'ll discuss your goals, timeline, and budget to create a tailored proposal.' },
+  { question: 'What exactly does SY Digital build?', answer: 'We design and build custom business websites, full-stack web applications, e-commerce storefronts, UI/UX design systems, and client portals—engineered for fast load speeds, clean SEO structure, and responsive usability across every screen.' },
+  { question: 'How do engagements usually start?', answer: 'Start by clicking "Get Started" or booking a discovery call to share your goals, scope, and timeline. Within 24–48 hours we prepare a clear roadmap and pricing breakdown, then kick off with milestone tracking inside your SY Digital Client Portal.' },
+  { question: 'Can you take over or modernize an existing codebase?', answer: 'Yes. We regularly audit, redesign, and upgrade existing React, Next.js, Node.js, or legacy websites—improving UI quality, Core Web Vitals speed, security, and maintainability without needing a full rebuild unless it benefits your product.' },
+  { question: 'Which stacks do you work in?', answer: 'Our core stack includes React, Next.js, Tailwind CSS, Node.js, Express, MongoDB, and PostgreSQL, paired with Figma for UI/UX systems and modern cloud deployments on Vercel, AWS, and automated CI/CD pipelines.' },
+  { question: 'How is security handled?', answer: 'Every project is built with HTTPS encryption, hashed credentials, role-based access control, validated APIs, and strict environment-secret isolation. Upon completion, full repository and deployment ownership stays with you.' },
+  { question: 'What happens after launch?', answer: 'All projects include post-launch support for smooth rollout verification, fixes, and performance checks. You can continue tracking requests, invoices, and updates directly in your Client Portal or opt into an ongoing maintenance plan.' },
+  { question: 'How long does a typical project take?', answer: 'Project timelines vary based on scope. A custom marketing website typically takes 2–4 weeks, while full-stack web applications take 6–12 weeks. We share clear milestone dates before development begins.' },
+  { question: 'What is your pricing model?', answer: 'We offer transparent one-time project packages (Starter and Professional), custom Enterprise quotes tailored to your scope, and optional ongoing support plans—all visible upfront with no hidden fees.' },
 ]
 
 export const pricingPlans = [
