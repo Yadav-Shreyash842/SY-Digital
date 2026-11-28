@@ -9,7 +9,6 @@ import {
   XAxis,
   YAxis,
   Tooltip,
-  ResponsiveContainer,
   Legend,
   CartesianGrid,
 } from 'recharts'
@@ -21,6 +20,7 @@ import Button from '../../components/ui/Button'
 import Input from '../../components/ui/Input'
 import Textarea from '../../components/ui/Textarea'
 import Select from '../../components/ui/Select'
+import ChartContainer from '../../components/ui/ChartContainer'
 import paymentService from '../../services/payment.service'
 import useSocket from '../../hooks/useSocket'
 
@@ -405,7 +405,7 @@ export default function AdminPaymentsPage() {
             {!chartsLoading && statusData.length === 0 ? (
               <div className="flex h-full items-center justify-center text-sm text-text-muted">No data yet</div>
             ) : (
-              <ResponsiveContainer width="100%" height="100%">
+              <ChartContainer>
                 <PieChart>
                   <Pie data={statusData} dataKey="value" nameKey="name" innerRadius={60} outerRadius={90} paddingAngle={4} stroke="none">
                     {statusData.map((entry) => (
@@ -418,7 +418,7 @@ export default function AdminPaymentsPage() {
                   />
                   <Legend wrapperStyle={{ fontSize: 12, color: '#4B5563' }} />
                 </PieChart>
-              </ResponsiveContainer>
+              </ChartContainer>
             )}
           </div>
         </div>
@@ -435,7 +435,7 @@ export default function AdminPaymentsPage() {
             {!chartsLoading && monthlyData.length === 0 ? (
               <div className="flex h-full items-center justify-center text-sm text-text-muted">No data yet</div>
             ) : (
-              <ResponsiveContainer width="100%" height="100%">
+              <ChartContainer>
                 <BarChart data={monthlyData} margin={{ top: 12, right: 12, left: -8, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E4E8E6" />
                   <XAxis dataKey="month" tick={{ fill: '#6B7280', fontSize: 11 }} stroke="#E4E8E6" />
@@ -448,7 +448,7 @@ export default function AdminPaymentsPage() {
                   <Bar dataKey="revenue" name="Revenue" fill="#15423B" radius={[6, 6, 0, 0]} />
                   <Bar dataKey="payments" name="Payments" fill="#EA580C" radius={[6, 6, 0, 0]} />
                 </BarChart>
-              </ResponsiveContainer>
+              </ChartContainer>
             )}
           </div>
         </div>

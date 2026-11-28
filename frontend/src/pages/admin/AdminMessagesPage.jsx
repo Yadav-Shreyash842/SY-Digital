@@ -17,13 +17,13 @@ import {
   XAxis,
   YAxis,
   Tooltip,
-  ResponsiveContainer,
   CartesianGrid,
 } from 'recharts'
 import toast from 'react-hot-toast'
 import Avatar from '../../components/ui/Avatar'
 import Badge from '../../components/ui/Badge'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
+import ChartContainer from '../../components/ui/ChartContainer'
 import useSocket from '../../hooks/useSocket'
 import messageService from '../../services/message.service'
 import serviceService from '../../services/service.service'
@@ -446,7 +446,7 @@ export default function AdminMessagesPage() {
           {!monthlyLoading && monthlyData.length === 0 ? (
             <div className="flex h-full items-center justify-center text-sm text-text-muted">No data yet</div>
           ) : (
-            <ResponsiveContainer width="100%" height="100%">
+            <ChartContainer>
               <BarChart data={monthlyData} margin={{ top: 12, right: 12, left: -18, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E4E8E6" />
                 <XAxis dataKey="month" tick={{ fill: '#6B7280', fontSize: 11 }} stroke="#E4E8E6" />
@@ -458,7 +458,7 @@ export default function AdminMessagesPage() {
                 />
                 <Bar dataKey="messages" name="Messages" fill="#15423B" radius={[6, 6, 0, 0]} />
               </BarChart>
-            </ResponsiveContainer>
+            </ChartContainer>
           )}
         </div>
       </motion.div>
