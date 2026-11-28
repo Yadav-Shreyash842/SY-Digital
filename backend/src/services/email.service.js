@@ -3,7 +3,7 @@ const logger = require("../middlewares/logger");
 
 const sendEmail = async ({ to, subject, html, text }) => {
     const emailUser = (process.env.EMAIL_USER || "").trim();
-    const emailPass = (process.env.EMAIL_PASS || "").trim();
+    const emailPass = (process.env.EMAIL_PASS || "").replace(/\s+/g, "").trim();
 
     if (!emailUser || !emailPass) {
         const err = new Error("Email credentials (EMAIL_USER / EMAIL_PASS) are not configured");

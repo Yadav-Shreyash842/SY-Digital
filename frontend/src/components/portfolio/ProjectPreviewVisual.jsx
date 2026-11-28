@@ -10,8 +10,19 @@ function getHostLabel(liveUrl = '') {
   }
 }
 
+function optimizeCloudinaryUrl(url = '', width = 800) {
+  if (!url || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
+    return url
+  }
+  if (url.includes('/image/upload/f_auto') || url.includes('/image/upload/q_auto')) {
+    return url
+  }
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${width},c_limit/`)
+}
+
 export default function ProjectPreviewVisual({ project, compact = false, className = '' }) {
-  const imageUrl = project?.images?.[0]?.url
+  const rawImageUrl = project?.images?.[0]?.url
+  const imageUrl = optimizeCloudinaryUrl(rawImageUrl, compact ? 800 : 1200)
   const host = getHostLabel(project?.liveUrl)
   const techs = Array.isArray(project?.technologies) ? project.technologies : []
   const metrics = Array.isArray(project?.metrics) ? project.metrics : []
@@ -23,6 +34,7 @@ export default function ProjectPreviewVisual({ project, compact = false, classNa
         src={imageUrl}
         alt={project?.title || 'Project preview'}
         loading="lazy"
+        decoding="async"
         className={cn('h-full w-full object-cover', className)}
       />
     )

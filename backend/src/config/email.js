@@ -4,10 +4,8 @@ const emailUser = (process.env.EMAIL_USER || "").trim();
 const emailPass = (process.env.EMAIL_PASS || "").replace(/\s+/g, "").trim();
 const smtpHost = (process.env.SMTP_HOST || "smtp.gmail.com").trim();
 const smtpPort = Number(process.env.SMTP_PORT) || 465;
-const smtpSecure =
-    process.env.SMTP_SECURE !== undefined
-        ? process.env.SMTP_SECURE === "true"
-        : smtpPort === 465;
+const rawSecure = (process.env.SMTP_SECURE || "").trim().toLowerCase();
+const smtpSecure = rawSecure ? rawSecure === "true" : smtpPort === 465;
 
 const transporter = nodemailer.createTransport({
     host: smtpHost,

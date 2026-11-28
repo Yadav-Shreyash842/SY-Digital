@@ -19,7 +19,11 @@ export default function ForgotPasswordPage() {
       setSent(true)
       toast.success('Reset link sent!')
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Failed to send reset link')
+      toast.error(
+        err?.response?.data?.errors?.[0]?.message ||
+          err?.response?.data?.message ||
+          'Failed to send reset link'
+      )
     } finally {
       setLoading(false)
     }

@@ -153,7 +153,7 @@ const getFeatured = async (req, res, next) => {
         const projects = await getFeaturedProjects();
 
         if (projects && projects.length > 0) {
-            res.set("Cache-Control", "public, max-age=15, stale-while-revalidate=15");
+            res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
         } else {
             res.set("Cache-Control", "no-cache, no-store, must-revalidate");
         }

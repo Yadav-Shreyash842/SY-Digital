@@ -13,7 +13,12 @@ export default function ResetPasswordPage() {
   const [searchParams] = useSearchParams()
   const token = searchParams.get('token')
   const { register, handleSubmit, formState: { errors }, watch } = useForm()
-  const password = watch('password')
+  const password = watch('password') || ''
+
+  const hasMinLength = password.length >= 8
+  const hasUppercase = /[A-Z]/.test(password)
+  const hasLowercase = /[a-z]/.test(password)
+  const hasNumber = /[0-9]/.test(password)
 
   const onSubmit = async (data) => {
     if (!token) {
@@ -26,7 +31,11 @@ export default function ResetPasswordPage() {
       setSuccess(true)
       toast.success('Password updated successfully!')
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Failed to reset password')
+      toast.error(
+        err?.response?.data?.errors?.[0]?.message ||
+          err?.response?.data?.message ||
+          'Failed to reset password'
+      )
     } finally {
       setLoading(false)
     }
@@ -64,7 +73,39 @@ export default function ResetPasswordPage() {
       <p className="mb-8 text-text-secondary">Enter your new password below</p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        <Input label="New Password" type="password" placeholder="••••••••" error={errors.password?.message} {...register('password', { required: 'Password is required', minLength: { value: 8, message: 'Minimum 8 characters' } })} />
+        <div>
+          <Input
+            label="New Password"
+            type="password"
+            placeholder="••••••••"
+            error={errors.password?.message}
+            {...register('password', {
+              required: 'Password is required',
+              minLength: { value: 8, message: 'Minimum 8 characters' },
+              validate: {
+                uppercase: (v) => /[A-Z]/.test(v) || 'Must contain at least one uppercase letter',
+                lowercase: (v) => /[a-z]/.test(v) || 'Must contain at least one lowercase letter',
+                number: (v) => /[0-9]/.test(v) || 'Must contain at least one number',
+              },
+            })}
+          />
+          {password && (
+            <div className="mt-2 space-y-1 text-xs">
+              <div className={hasMinLength ? 'text-green-500' : 'text-red-400'}>
+                {hasMinLength ? '✓' : '○'} At least 8 characters
+              </div>
+              <div className={hasUppercase ? 'text-green-500' : 'text-red-400'}>
+                {hasUppercase ? '✓' : '○'} One uppercase letter
+              </div>
+              <div className={hasLowercase ? 'text-green-500' : 'text-red-400'}>
+                {hasLowercase ? '✓' : '○'} One lowercase letter
+              </div>
+              <div className={hasNumber ? 'text-green-500' : 'text-red-400'}>
+                {hasNumber ? '✓' : '○'} One number
+              </div>
+            </div>
+          )}
+        </div>
         <Input label="Confirm Password" type="password" placeholder="••••••••" error={errors.confirm?.message} {...register('confirm', { required: 'Please confirm', validate: (v) => v === password || 'Passwords do not match' })} />
         <Button type="submit" variant="primary" className="w-full" loading={loading}>Update Password</Button>
       </form>

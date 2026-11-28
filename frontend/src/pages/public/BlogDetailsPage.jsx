@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import DOMPurify from 'dompurify'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
 import Badge from '../../components/ui/Badge'
@@ -101,7 +102,7 @@ export default function BlogDetailsPage() {
           </div>
           {post.content ? (
             <div className="prose prose-invert max-w-none space-y-6 text-base leading-[160%] text-text-secondary [&>*]:mb-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_li]:ml-6 [&_li]:list-disc [&_p]:mb-6 [&_ul]:space-y-2">
-              <div dangerouslySetInnerHTML={{ __html: post.content }} />
+              <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }} />
             </div>
           ) : (
             <div className="prose prose-invert max-w-none space-y-6 text-base leading-[160%] text-text-secondary">

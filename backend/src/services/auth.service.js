@@ -13,6 +13,17 @@ const emailVerificationEmail = require("../emails/emailVerification");
 const logger = require("../middlewares/logger");
 const { emitToAdmins } = require("../socket/socketEmitter");
 
+/**
+ * Resolve the primary frontend base URL without trailing slashes.
+ */
+const getClientUrl = () => {
+    const primary = (process.env.CLIENT_URL || "")
+        .split(",")
+        .map((url) => url.trim())
+        .find(Boolean);
+    return (primary || "http://localhost:5173").replace(/\/+$/, "");
+};
+
 // ==============================
 // Register User
 // ==============================
@@ -55,7 +66,7 @@ const registerUser = async (userData) => {
         emailVerificationExpires: Date.now() + 24 * 60 * 60 * 1000,
     });
 
-    const clientUrl = (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/+$/, "");
+    const clientUrl = getClientUrl();
     const verifyUrl = `${clientUrl}/verify-email?token=${verifyToken}&email=${encodeURIComponent(user.email)}`;
 
     // Send welcome email (fire-and-forget — don't block registration)
@@ -140,7 +151,7 @@ const forgotPassword = async (email) => {
     await user.save({ validateModifiedOnly: true });
 
     // Build reset URL
-    const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
+    const clientUrl = getClientUrl();
     const resetUrl = `${clientUrl}/reset-password?token=${resetToken}`;
 
     // Send email
@@ -178,6 +189,7 @@ const resetPassword = async (token, newPassword) => {
 
     // Hash new password
     user.password = await hashPassword(newPassword);
+    user.passwordChangedAt = new Date();
     user.passwordResetToken = undefined;
     user.passwordResetExpires = undefined;
     await user.save({ validateModifiedOnly: true });
@@ -241,6 +253,7 @@ const changePassword = async (userId, currentPassword, newPassword) => {
     }
 
     user.password = await hashPassword(newPassword);
+    user.passwordChangedAt = new Date();
     await user.save({ validateModifiedOnly: true });
 
     return { message: "Password changed successfully" };
@@ -257,7 +270,7 @@ const sendVerificationEmail = async (user) => {
     user.emailVerificationExpires = Date.now() + 24 * 60 * 60 * 1000; // 24 hours
     await user.save({ validateModifiedOnly: true });
 
-    const clientUrl = (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/+$/, "");
+    const clientUrl = getClientUrl();
     const verifyUrl = `${clientUrl}/verify-email?token=${token}&email=${encodeURIComponent(user.email)}`;
 
     try {

@@ -7,9 +7,36 @@ import Skeleton from '../ui/Skeleton'
 import ProjectPreviewVisual from '../portfolio/ProjectPreviewVisual'
 import { projectService } from '../../services/project.service'
 
+const FEATURED_CACHE_KEY = 'sy_digital_featured_projects_v1'
+const FEATURED_CACHE_TTL_MS = 60 * 60 * 1000 // 1 hour stale-while-revalidate
+
+const readFeaturedCache = () => {
+  try {
+    const raw = localStorage.getItem(FEATURED_CACHE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed?.data) || parsed.data.length === 0) return null
+    if (parsed.savedAt && Date.now() - parsed.savedAt > FEATURED_CACHE_TTL_MS) return null
+    return parsed.data
+  } catch {
+    return null
+  }
+}
+
+const writeFeaturedCache = (list) => {
+  try {
+    localStorage.setItem(
+      FEATURED_CACHE_KEY,
+      JSON.stringify({ savedAt: Date.now(), data: list })
+    )
+  } catch {
+    // Ignore storage quota or private mode errors
+  }
+}
+
 export default function Portfolio() {
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [projects, setProjects] = useState(() => readFeaturedCache() || [])
+  const [loading, setLoading] = useState(() => !readFeaturedCache())
 
   useEffect(() => {
     let active = true
@@ -19,9 +46,12 @@ export default function Portfolio() {
         if (!active) return
         const list = Array.isArray(res?.data) ? res.data : []
         setProjects(list)
+        if (list.length > 0) {
+          writeFeaturedCache(list)
+        }
       })
       .catch(() => {
-        if (active) setProjects([])
+        if (active) setProjects((prev) => (prev.length > 0 ? prev : []))
       })
       .finally(() => {
         if (active) setLoading(false)

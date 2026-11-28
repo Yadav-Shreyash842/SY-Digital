@@ -153,6 +153,12 @@ const getFeatured = async (req, res, next) => {
 
         const services = await getFeaturedServices();
 
+        if (services && services.length > 0) {
+            res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+        } else {
+            res.set("Cache-Control", "no-cache, no-store, must-revalidate");
+        }
+
         return res.status(200).json(
 
             new ApiResponse(

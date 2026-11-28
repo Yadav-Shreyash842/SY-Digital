@@ -9,10 +9,14 @@ const hashPassword = require("../src/utils/hashPassword");
  * configured password and verified admin role.
  */
 async function seedAdmin() {
-  const email = (process.env.SEED_ADMIN_EMAIL || "admin@sydigital.com").trim().toLowerCase();
-  const password = process.env.SEED_ADMIN_PASSWORD || "Admin@123456";
+  const email = (process.env.SEED_ADMIN_EMAIL || "").trim().toLowerCase();
+  const password = (process.env.SEED_ADMIN_PASSWORD || "").trim();
   const firstName = process.env.SEED_ADMIN_FIRST_NAME || "SY";
   const lastName = process.env.SEED_ADMIN_LAST_NAME || "Admin";
+
+  if (!email || !password) {
+    throw new Error("SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD environment variables are required.");
+  }
 
   const hashedPassword = await hashPassword(password);
 

@@ -2,6 +2,9 @@ const mongoose = require("mongoose");
 const Service = require("../models/Service");
 const slugify = require("../helpers/slugify");
 const ApiError = require("../utils/ApiError");
+const createMemoryCache = require("../utils/memoryCache");
+
+const featuredServicesCache = createMemoryCache(5 * 60 * 1000);
 
 const assertValidServiceId = (serviceId) => {
     if (!mongoose.isValidObjectId(serviceId)) {
@@ -204,6 +207,8 @@ const createService = async (serviceData, userId) => {
 
     });
 
+    featuredServicesCache.clear();
+
     return service;
 
 };
@@ -331,6 +336,7 @@ const updateService = async (serviceId, updateData) => {
     });
 
     await service.save();
+    featuredServicesCache.clear();
 
     return service;
 
@@ -350,12 +356,19 @@ const deleteService = async (serviceId) => {
         );
     }
 
+    featuredServicesCache.clear();
+
     return service;
 
 };
 
 
 const getFeaturedServices = async () => {
+
+    const cached = featuredServicesCache.get();
+    if (cached) {
+        return cached;
+    }
 
     const services = await Service.find({
 
@@ -368,7 +381,7 @@ const getFeaturedServices = async () => {
         .sort({ createdAt: -1 })
         .lean();
 
-    return services;
+    return featuredServicesCache.set(services);
 
 };
 

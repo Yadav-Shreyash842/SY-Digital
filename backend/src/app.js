@@ -25,6 +25,7 @@ const clientRoutes = require("./routes/client.routes");
 const projectRequestRoutes = require("./routes/projectRequest.routes");
 const aiRoutes = require("./routes/ai.routes");
 const ApiError = require("./utils/ApiError");
+const { getAllowedOrigins, isOriginAllowed } = require("./utils/cors");
 const trackRoutes = require("./routes/track.routes");
 const analyticsRoutes = require("./routes/analytics.routes");
 const settingRoutes = require("./routes/setting.routes");
@@ -54,37 +55,11 @@ app.use(compression());
 app.use(cookieParser());
 
 // CORS Configuration
-const allowedOrigins = (process.env.CLIENT_URL || "")
-    .split(",")
-    .map((o) => o.trim())
-    .filter(Boolean);
-
-if (process.env.NODE_ENV !== "production") {
-    allowedOrigins.push(
-        "http://localhost:5173",
-        "http://localhost:3000",
-        "http://127.0.0.1:5173",
-        "http://127.0.0.1:3000"
-    );
-}
-
-const isOriginAllowed = (origin) => {
-    if (!origin) return true;
-    if (allowedOrigins.includes(origin)) return true;
-    // Allow project-specific Vercel preview & production deployments
-    if (/^https:\/\/([a-z0-9-]+\.)?sy-digital[a-z0-9-]*\.vercel\.app$/.test(origin)) {
-        return true;
-    }
-    // Allow local LAN IPs in development mode
-    if (process.env.NODE_ENV !== "production" && /^https?:\/\/(\d{1,3}\.){3}\d{1,3}(:\d+)?$/.test(origin)) {
-        return true;
-    }
-    return false;
-};
+const allowedOrigins = getAllowedOrigins();
 
 app.use(cors({
     origin: (origin, callback) => {
-        if (isOriginAllowed(origin)) {
+        if (isOriginAllowed(origin, allowedOrigins)) {
             return callback(null, true);
         }
         callback(null, false);

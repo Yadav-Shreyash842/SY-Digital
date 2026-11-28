@@ -40,7 +40,9 @@ const auth = async (req, res, next) => {
         );
 
         // Find User
-        const user = await User.findById(decoded.id).select("-password").lean();
+        const user = await User.findById(decoded.id)
+            .select("-password +passwordChangedAt")
+            .lean();
 
         if (!user) {
             throw new ApiError(
@@ -48,6 +50,19 @@ const auth = async (req, res, next) => {
                 "User not found"
             );
         }
+
+        if (
+            user.passwordChangedAt &&
+            decoded.iat &&
+            decoded.iat * 1000 < new Date(user.passwordChangedAt).getTime() - 1000
+        ) {
+            throw new ApiError(
+                401,
+                "Password was recently changed. Please log in again."
+            );
+        }
+
+        delete user.passwordChangedAt;
 
         // Attach User to Request
         req.user = user;

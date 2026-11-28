@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const Project = require("../models/Project");
 const slugify = require("../helpers/slugify");
 const ApiError = require("../utils/ApiError");
+const createMemoryCache = require("../utils/memoryCache");
 
 const assertValidProjectId = (projectId) => {
     if (!mongoose.isValidObjectId(projectId)) {
@@ -48,7 +49,6 @@ const FEATURED_SELECT = [
     "clientName",
     "role",
     "technologies",
-    "highlights",
     "metrics",
     "images",
     "liveUrl",
@@ -60,19 +60,10 @@ const FEATURED_SELECT = [
     "createdAt",
 ].join(" ");
 
-const FEATURED_CACHE_TTL_MS = 15 * 1000; // 15 seconds for snappy updates
+const FEATURED_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes (invalidated on writes)
+const featuredCache = createMemoryCache(FEATURED_CACHE_TTL_MS);
 
-let featuredCache = {
-    data: null,
-    expiresAt: 0,
-};
-
-const clearFeaturedCache = () => {
-    featuredCache = {
-        data: null,
-        expiresAt: 0,
-    };
-};
+const clearFeaturedCache = () => featuredCache.clear();
 
 const MAX_LIMIT = 100;
 
@@ -387,8 +378,9 @@ const deleteProject = async (projectId) => {
 
 const getFeaturedProjects = async () => {
 
-    if (featuredCache.data && featuredCache.expiresAt > Date.now()) {
-        return featuredCache.data;
+    const cached = featuredCache.get();
+    if (cached) {
+        return cached;
     }
 
     const projects = await Project.find({
@@ -419,12 +411,7 @@ const getFeaturedProjects = async () => {
         images: p.images?.slice(0, 1) ?? [],
     }));
 
-    featuredCache = {
-        data: trimmed,
-        expiresAt: Date.now() + FEATURED_CACHE_TTL_MS,
-    };
-
-    return trimmed;
+    return featuredCache.set(trimmed);
 
 };
 
@@ -447,6 +434,7 @@ const bulkDeleteProjects = async (ids) => {
     });
 
     const result = await Project.deleteMany({ _id: { $in: ids } });
+    clearFeaturedCache();
 
     return { deletedCount: result.deletedCount };
 };
@@ -476,6 +464,7 @@ const bulkUpdateStatus = async (ids, status) => {
         { _id: { $in: ids } },
         { $set: { status } }
     );
+    clearFeaturedCache();
 
     return { updatedCount: result.modifiedCount, status };
 };
