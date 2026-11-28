@@ -1,4 +1,5 @@
 const logger = require("./logger");
+const auditService = require("../services/audit.service");
 
 const errorHandler = (err, req, res, next) => {
 
@@ -60,6 +61,9 @@ const errorHandler = (err, req, res, next) => {
         message = "Authentication token has expired.";
 
     }
+
+    // Record human-readable audit log for API errors
+    auditService.logErrorFromRequest(req, err, statusCode, message);
 
     res.status(statusCode).json({
 

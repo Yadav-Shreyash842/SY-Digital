@@ -1,60 +1,31 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState } from 'react'
 import { MoreVertical, Eye, Pencil, Trash2 } from 'lucide-react'
-import { cn } from '../../../utils/cn'
-
-const menuItems = [
-  { key: 'view', label: 'View', icon: Eye },
-  { key: 'edit', label: 'Edit', icon: Pencil },
-  { key: 'delete', label: 'Delete', icon: Trash2, danger: true },
-]
+import Dropdown from '../../ui/Dropdown'
 
 export default function UserActionsDropdown({ user, onView, onEdit, onDelete }) {
   const [open, setOpen] = useState(false)
-  const ref = useRef(null)
 
-  useEffect(() => {
-    function handleClick(e) {
-      if (ref.current && !ref.current.contains(e.target)) setOpen(false)
-    }
-    if (open) document.addEventListener('mousedown', handleClick)
-    return () => document.removeEventListener('mousedown', handleClick)
-  }, [open])
-
-  const handleAction = (key) => {
-    setOpen(false)
-    if (key === 'view') onView?.(user)
-    else if (key === 'edit') onEdit?.(user)
-    else if (key === 'delete') onDelete?.(user)
-  }
+  const items = [
+    { icon: Eye, label: 'View', onClick: () => onView?.(user) },
+    { icon: Pencil, label: 'Edit', onClick: () => onEdit?.(user) },
+    { icon: Trash2, label: 'Delete', onClick: () => onDelete?.(user), variant: 'danger' },
+  ]
 
   return (
-    <div className="relative" ref={ref}>
-      <button
-        onClick={() => setOpen(!open)}
-        className="flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-[#F1F4F2] hover:text-[#111827]"
-      >
-        <MoreVertical strokeWidth={1.75} className="h-4 w-4" />
-      </button>
-
-      {open && (
-        <div className="absolute right-0 z-50 mt-1 w-40 overflow-hidden rounded-xl border border-border bg-white shadow-xl">
-          {menuItems.map((item) => (
-            <button
-              key={item.key}
-              onClick={() => handleAction(item.key)}
-              className={cn(
-                'flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm transition-colors',
-                item.danger
-                  ? 'text-danger hover:bg-danger/10'
-                  : 'text-text-secondary hover:bg-[#F6F7F5] hover:text-[#111827]',
-              )}
-            >
-              <item.icon strokeWidth={1.75} className="h-4 w-4" />
-              {item.label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <Dropdown
+      isOpen={open}
+      onClose={() => setOpen(false)}
+      align="right"
+      trigger={
+        <button
+          type="button"
+          onClick={(e) => { e.stopPropagation(); setOpen(!open) }}
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-text-muted transition-colors hover:bg-[#F1F4F2] hover:text-[#111827] active:scale-95 md:h-8 md:w-8"
+        >
+          <MoreVertical strokeWidth={1.75} className="h-4 w-4" />
+        </button>
+      }
+      items={items}
+    />
   )
 }

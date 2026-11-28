@@ -90,7 +90,72 @@ export default function NotificationDataTable({
 
   return (
     <div>
-      <div className="overflow-hidden rounded-[20px] border border-border bg-white shadow-sm">
+      {/* Mobile stacked card index */}
+      <div className="space-y-3 md:hidden">
+        {data.map((n) => {
+          const isSelected = selectedId === n._id
+          const Icon = typeIconMap[n.type] || Calendar
+          return (
+            <div
+              key={n._id}
+              onClick={() => onSelect?.(n)}
+              className={cn(
+                'rounded-[18px] border border-border bg-white p-3.5 shadow-sm transition active:scale-[0.99]',
+                isSelected && 'border-primary/40 bg-[#E3F5EC]/60',
+              )}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-1 items-start gap-3">
+                  <div className={cn('mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg', typeBgMap[n.type] || 'bg-[#F1F4F2] text-text-secondary')}>
+                    <Icon strokeWidth={1.75} className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className={cn('text-sm', n.isRead ? 'font-normal text-text-secondary' : 'font-semibold text-[#111827]')}>
+                      {n.title}
+                    </p>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-text-muted">{n.message}</p>
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                  {!n.isRead && (
+                    <button
+                      type="button"
+                      onClick={() => onMarkRead?.(n)}
+                      className="flex h-9 w-9 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-primary/10 hover:text-primary active:scale-95"
+                      title="Mark as read"
+                    >
+                      <Check strokeWidth={1.75} className="h-4 w-4" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => onDelete?.(n)}
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-danger/10 hover:text-danger active:scale-95"
+                    title="Delete"
+                  >
+                    <Trash2 strokeWidth={1.75} className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5 text-xs">
+                <div className="flex items-center gap-2">
+                  <Badge variant={typeBadgeVariant[n.type] || 'default'}>
+                    {n.type?.charAt(0).toUpperCase() + n.type?.slice(1)}
+                  </Badge>
+                  <Badge variant={n.isRead ? 'success' : 'warning'}>
+                    {n.isRead ? 'Read' : 'Unread'}
+                  </Badge>
+                </div>
+                <span className="text-text-muted">{timeAgo(n.createdAt)}</span>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Desktop table index */}
+      <div className="hidden overflow-hidden rounded-[20px] border border-border bg-white shadow-sm md:block">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>

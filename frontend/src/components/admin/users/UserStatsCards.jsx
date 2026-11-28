@@ -35,7 +35,7 @@ const cards = [
 export default function UserStatsCards({ stats, loading }) {
   if (loading) {
     return (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <div key={i} className="animate-pulse rounded-card border border-border bg-card-bg p-5 shadow-sm">
             <div className="mb-4 h-10 w-10 rounded-btn bg-[#E5EAE7]" />
@@ -48,7 +48,7 @@ export default function UserStatsCards({ stats, loading }) {
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {cards.map((card, i) => {
         const val = stats?.[card.key] ?? 0
         const iconBg = [

@@ -269,10 +269,10 @@ export default function AdminProjectsPage() {
             Track and manage all client projects.
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
           <Dropdown
             trigger={
-              <Button variant="outline" className="!h-11 !px-5 !text-sm">
+              <Button variant="outline" className="!h-11 w-full !px-4 !text-sm sm:w-auto sm:!px-5">
                 <Download strokeWidth={1.75} className="h-4 w-4" />
                 Export
               </Button>
@@ -283,7 +283,7 @@ export default function AdminProjectsPage() {
               { label: 'Export as PDF', icon: FileText, onClick: () => handleExport('pdf') },
             ]}
           />
-          <Button variant="light" className="!h-11 !px-5 !text-sm" onClick={() => { setEditData(null); setShowCreate(true) }}>
+          <Button variant="light" className="!h-11 w-full !px-4 !text-sm sm:w-auto sm:!px-5" onClick={() => { setEditData(null); setShowCreate(true) }}>
             <Plus strokeWidth={1.75} className="h-4 w-4" />
             New Project
           </Button>

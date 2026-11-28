@@ -31,6 +31,8 @@ const analyticsRoutes = require("./routes/analytics.routes");
 const settingRoutes = require("./routes/setting.routes");
 const mediaRoutes = require("./routes/media.routes");
 const roleRoutes = require("./routes/role.routes");
+const auditRoutes = require("./routes/audit.routes");
+const requestContext = require("./middlewares/requestContext");
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./docs/swagger");
 
@@ -82,6 +84,7 @@ app.use(hpp());
 
 // Logging
 app.use(morgan("dev"));
+app.use(requestContext);
 
 // Health Check
 app.get("/health", (req, res) => {
@@ -121,6 +124,7 @@ app.use("/api/reviews", adminLimiter, reviewRoutes);
 app.use("/api/settings", adminLimiter, settingRoutes);
 app.use("/api/media", adminLimiter, mediaRoutes);
 app.use("/api/roles", adminLimiter, roleRoutes);
+app.use("/api/admin/audit-logs", adminLimiter, auditRoutes);
 app.use("/api/client", clientRoutes);
 app.use("/api/ai", aiRoutes);
 

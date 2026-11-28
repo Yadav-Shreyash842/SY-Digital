@@ -360,30 +360,30 @@ export default function AdminMessagesPage() {
       ? 'border-[#E4E8E6] bg-[#F6F7F5]'
       : 'border-[#BBE5D0] bg-[#E3F5EC]'
     const bubbleRounded = item.isFirst && item.isLast
-      ? 'rounded-btn'
+      ? 'rounded-2xl'
       : item.isFirst
-        ? 'rounded-t-btn rounded-b-[4px]'
+        ? 'rounded-t-2xl rounded-b-md'
         : item.isLast
-          ? 'rounded-b-btn rounded-t-[4px]'
-          : 'rounded-[4px]'
-    const cornerSide = isClient ? 'rounded-tl-md' : 'rounded-tr-md'
+          ? 'rounded-b-2xl rounded-t-md'
+          : 'rounded-md'
+    const cornerSide = isClient ? 'rounded-tl-sm' : 'rounded-tr-sm'
     const firstCorner = item.isFirst ? cornerSide : ''
     const roundedClass = bubbleRounded + (firstCorner ? ` ${firstCorner}` : '')
 
     return (
-      <div key={item.id} className={`flex ${justify}`}>
-        <div className="max-w-[75%]">
+      <div key={item.id} className={`flex min-w-0 ${justify}`}>
+        <div className="max-w-[85%] min-w-0 sm:max-w-[75%]">
           {item.isFirst && (
             <div className={`flex items-center gap-1.5 mb-1 ${isClient ? 'justify-start' : 'justify-end'}`}>
               {isClient && <Avatar name={item.senderName} size="sm" />}
-              <span className={`text-xs font-medium ${isClient ? 'text-text-secondary' : 'text-[#15423B]'}`}>
+              <span className={`truncate text-xs font-medium ${isClient ? 'text-text-secondary' : 'text-[#15423B]'}`}>
                 {item.senderName}
               </span>
-              {!isClient && <CheckCheck className="h-3 w-3 text-[#15423B]" />}
+              {!isClient && <CheckCheck className="h-3 w-3 shrink-0 text-[#15423B]" />}
             </div>
           )}
-          <div className={`${roundedClass} border ${bubbleColor} px-4 py-2.5`}>
-            <p className="text-sm leading-6 text-[#111827] whitespace-pre-wrap">{item.text}</p>
+          <div className={`${roundedClass} border ${bubbleColor} px-3.5 py-2.5 sm:px-4`}>
+            <p className="text-sm leading-6 text-[#111827] whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{item.text}</p>
           </div>
           {item.isLast && (
             <div className={`flex mt-0.5 ${isClient ? 'justify-start' : 'justify-end'}`}>
@@ -469,8 +469,8 @@ export default function AdminMessagesPage() {
         transition={{ duration: 0.4, delay: 0.05 }}
         className="overflow-hidden rounded-card border border-border bg-card-bg shadow-sm"
       >
-        <div className="flex h-[calc(100vh-220px)] min-h-[500px]">
-          <div className={`w-full flex-shrink-0 border-r border-border md:w-[380px] ${mobileShowChat ? 'hidden md:flex' : 'flex'} flex-col`}>
+        <div className="flex h-[calc(100dvh-215px)] min-h-[420px] min-w-0 md:h-[calc(100vh-220px)] md:min-h-[500px]">
+          <div className={`min-w-0 w-full flex-shrink-0 border-r border-border md:w-[380px] ${mobileShowChat ? 'hidden md:flex' : 'flex'} flex-col`}>
             <div className="border-b border-border p-4">
               <div className="relative mb-3">
                 <Search strokeWidth={1.75} className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
@@ -552,44 +552,46 @@ export default function AdminMessagesPage() {
           </div>
 
           {/* Right Panel - Chat View */}
-          <div className={`flex flex-1 flex-col ${!mobileShowChat && !selectedId ? 'hidden md:flex' : mobileShowChat ? 'flex' : 'hidden md:flex'}`}>
+          <div className={`flex min-w-0 flex-1 flex-col overflow-hidden ${!mobileShowChat && !selectedId ? 'hidden md:flex' : mobileShowChat ? 'flex' : 'hidden md:flex'}`}>
             {selectedDetail ? (
               <>
                 {/* Chat Header */}
-                <div className="flex items-center gap-3 border-b border-border px-5 py-4">
+                <div className="flex items-center gap-2 border-b border-border px-3 py-3 sm:gap-3 sm:px-5 sm:py-4">
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="rounded-btn p-2 transition hover:bg-[#F1F4F2] md:hidden"
+                    className="shrink-0 rounded-btn p-2 transition hover:bg-[#F1F4F2] active:scale-95 md:hidden"
                   >
                     <ArrowLeft className="h-5 w-5 text-text-muted" />
                   </button>
                   <Avatar name={selectedDetail.name} size="md" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-[#111827]">{selectedDetail.name}</p>
+                    <p className="truncate font-semibold text-[#111827]">{selectedDetail.name}</p>
                     <p className="truncate text-xs text-text-secondary">{selectedDetail.email}</p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Badge variant={statusVariant[selectedDetail.status] || 'default'}>
-                      {selectedDetail.status?.charAt(0).toUpperCase() + selectedDetail.status?.slice(1)}
-                    </Badge>
+                  <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+                    <span className="hidden sm:inline-flex">
+                      <Badge variant={statusVariant[selectedDetail.status] || 'default'}>
+                        {selectedDetail.status?.charAt(0).toUpperCase() + selectedDetail.status?.slice(1)}
+                      </Badge>
+                    </span>
                     <button
                       onClick={handleMarkRead}
-                      className="rounded-btn p-2 text-text-muted transition hover:bg-[#F1F4F2] hover:text-[#111827]"
+                      className="rounded-btn p-2 text-text-muted transition hover:bg-[#F1F4F2] hover:text-[#111827] active:scale-95"
                       title="Mark as read"
                     >
                       <MailOpen className="h-4 w-4" />
                     </button>
                     <button
                       onClick={handleArchive}
-                      className="rounded-btn p-2 text-text-muted transition hover:bg-[#F1F4F2] hover:text-[#111827]"
+                      className="rounded-btn p-2 text-text-muted transition hover:bg-[#F1F4F2] hover:text-[#111827] active:scale-95"
                       title="Archive"
                     >
                       <Archive className="h-4 w-4" />
                     </button>
                     <button
                       onClick={() => setShowDelete(true)}
-                      className="rounded-btn p-2 text-text-muted transition hover:bg-danger/10 hover:text-danger"
+                      className="rounded-btn p-2 text-text-muted transition hover:bg-danger/10 hover:text-danger active:scale-95"
                       title="Delete"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -598,7 +600,7 @@ export default function AdminMessagesPage() {
                 </div>
 
                 {/* Chat Thread */}
-                <div className="flex-1 overflow-y-auto px-5 py-6">
+                <div className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 sm:px-5 sm:py-6">
                   {detailLoading ? (
                     <div className="flex items-center justify-center py-12">
                       <Loader2 className="h-6 w-6 animate-spin text-primary" />
@@ -627,21 +629,21 @@ export default function AdminMessagesPage() {
                 </div>
 
                 {/* Input Bar */}
-                <div className="border-t border-border px-5 py-4">
-                  <div className="flex items-center gap-3">
+                <div className="border-t border-border px-3 py-3 sm:px-5 sm:py-4">
+                  <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                     <input
                       type="text"
                       placeholder="Type your reply..."
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSendReply()}
-                      className="flex-1 rounded-btn border border-border bg-[#F6F7F5] px-5 py-3 text-sm text-[#111827] placeholder:text-text-muted outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20"
+                      className="min-w-0 flex-1 rounded-btn border border-border bg-[#F6F7F5] px-4 py-2.5 text-sm text-[#111827] placeholder:text-text-muted outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20 sm:px-5 sm:py-3"
                     />
                     <button
                       type="button"
                       onClick={handleSendReply}
                       disabled={sending || !replyText.trim()}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#15423B] text-white transition hover:bg-[#111827] disabled:opacity-50"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#15423B] text-white transition hover:bg-[#111827] active:scale-95 disabled:opacity-50 sm:h-11 sm:w-11"
                     >
                       {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send strokeWidth={1.75} className="h-4 w-4" />}
                     </button>

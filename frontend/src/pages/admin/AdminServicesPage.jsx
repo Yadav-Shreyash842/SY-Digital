@@ -220,12 +220,12 @@ export default function AdminServicesPage() {
             Manage your agency service offerings, pricing, and visibility.
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Button variant="outline" className="!h-11 !px-5 !text-sm" onClick={handleExport}>
+        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+          <Button variant="outline" className="!h-11 w-full !px-4 !text-sm sm:w-auto sm:!px-5" onClick={handleExport}>
             <Download strokeWidth={1.75} className="h-4 w-4" />
             Export
           </Button>
-          <Button variant="light" className="!h-11 !px-5 !text-sm" onClick={() => { setEditData(null); setShowCreate(true) }}>
+          <Button variant="light" className="!h-11 w-full !px-4 !text-sm sm:w-auto sm:!px-5" onClick={() => { setEditData(null); setShowCreate(true) }}>
             <Plus strokeWidth={1.75} className="h-4 w-4" />
             Add Service
           </Button>

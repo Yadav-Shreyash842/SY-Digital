@@ -21,6 +21,10 @@ import {
   FileText,
   Star,
   Briefcase,
+  Activity,
+  Sun,
+  Moon,
+  X,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Logo from '../components/ui/Logo'
@@ -43,6 +47,7 @@ const sidebarLinks = [
   { icon: HardDrive, label: 'Media Library', to: '/admin/media' },
   { icon: Users, label: 'Users', to: '/admin/users' },
   { icon: Shield, label: 'Roles', to: '/admin/roles' },
+  { icon: Activity, label: 'Audit Logs', to: '/admin/audit-logs' },
   { icon: Settings, label: 'Settings', to: '/admin/settings' },
   { icon: User, label: 'Profile', to: '/admin/profile' },
 ]
@@ -63,6 +68,16 @@ function SidebarContent({
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#15423B] text-sm font-bold text-white">
             SY
           </div>
+        )}
+        {mobile && (
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label="Close navigation menu"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-border text-text-secondary transition hover:bg-secondary-card hover:text-text-primary lg:hidden"
+          >
+            <X strokeWidth={1.75} className="h-5 w-5" />
+          </button>
         )}
         {!mobile && (
           <button
@@ -162,18 +177,45 @@ function SidebarContent({
   );
 }
 
+const mobileBottomNav = [
+  { icon: LayoutDashboard, label: 'Home', to: '/admin', end: true },
+  { icon: FolderKanban, label: 'Projects', to: '/admin/projects' },
+  { icon: MessageSquare, label: 'Messages', to: '/admin/messages' },
+  { icon: Bell, label: 'Alerts', to: '/admin/notifications' },
+]
+
 export default function AdminLayout() {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
+  const [darkMode, setDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem('sy_admin_theme') === 'dark'
+    } catch {
+      return false
+    }
+  })
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+
+  const toggleDarkMode = () => {
+    setDarkMode((prev) => {
+      const next = !prev
+      try {
+        localStorage.setItem('sy_admin_theme', next ? 'dark' : 'light')
+      } catch {
+        // ignore storage errors
+      }
+      return next
+    })
+  }
 
   const userInitials = user ? `${user.firstName?.[0] || ''}${user.lastName?.[0] || ''}`.toUpperCase() : 'AD'
   const userFullName = user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : 'Admin'
   const userRole = user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'Admin'
 
   return (
-    <div className="flex min-h-screen bg-primary-bg text-text-primary">
+    <div className={`admin-shell flex min-h-screen bg-primary-bg text-text-primary ${darkMode ? 'admin-theme-dark' : ''}`}>
       <LiveToasts />
       <aside
         className={`fixed inset-y-0 left-0 z-40 hidden border-r border-border bg-white transition-all duration-300 lg:block ${
@@ -197,19 +239,19 @@ export default function AdminLayout() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] lg:hidden"
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside
               initial={{ x: -320 }}
               animate={{ x: 0 }}
               exit={{ x: -320 }}
-              transition={{ duration: 0.35, ease: 'easeInOut' }}
-              className="fixed inset-y-0 left-0 z-50 w-[300px] border-r border-border bg-white lg:hidden"
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
+              className="fixed inset-y-0 left-0 z-50 w-[min(85vw,300px)] border-r border-border bg-white lg:hidden"
             >
               <SidebarContent
                 mobile
-                collapsed={collapsed}
+                collapsed={false}
                 onToggleCollapse={() => setCollapsed(!collapsed)}
                 onCloseMobile={() => setMobileOpen(false)}
                 logout={logout}
@@ -220,16 +262,25 @@ export default function AdminLayout() {
         )}
       </AnimatePresence>
 
-      <div className={`flex flex-1 flex-col transition-all duration-300 ${collapsed ? 'lg:ml-[96px]' : 'lg:ml-[300px]'}`}>
-        <header className="sticky top-0 z-30 border-b border-border bg-white/90 backdrop-blur-xl px-4 py-4 shadow-sm sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center gap-3">
+      <div className={`flex min-w-0 flex-1 flex-col transition-all duration-300 ${collapsed ? 'lg:ml-[96px]' : 'lg:ml-[300px]'}`}>
+        <header className="sticky top-0 z-30 border-b border-border bg-white/90 backdrop-blur-xl px-3 py-3 shadow-sm sm:px-6 sm:py-4 lg:px-8">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
+            <div className="flex items-center gap-2 sm:gap-3">
               <button
                 type="button"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-[#F6F7F5] text-text-primary transition hover:bg-[#EEF2F0] lg:hidden"
+                aria-label="Open navigation menu"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-[#F6F7F5] text-text-primary transition hover:bg-[#EEF2F0] active:scale-95 lg:hidden"
                 onClick={() => setMobileOpen(true)}
               >
                 <Menu strokeWidth={1.75} className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Toggle search"
+                onClick={() => setMobileSearchOpen((prev) => !prev)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-[#F6F7F5] text-text-primary transition hover:bg-[#EEF2F0] active:scale-95 md:hidden"
+              >
+                <Search strokeWidth={1.75} className="h-4 w-4" />
               </button>
               <div className="relative hidden md:block">
                 <Search strokeWidth={1.75} className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
@@ -241,10 +292,19 @@ export default function AdminLayout() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                onClick={toggleDarkMode}
+                aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-[#F6F7F5] text-text-secondary transition hover:bg-[#EEF2F0] hover:text-text-primary active:scale-95"
+              >
+                {darkMode ? <Sun strokeWidth={1.75} className="h-4 w-4" /> : <Moon strokeWidth={1.75} className="h-4 w-4" />}
+              </button>
               <NotificationBell />
-              <div className="flex items-center gap-3 rounded-full border border-border bg-[#F6F7F5] px-3.5 py-1.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#15423B] text-xs font-bold text-white">
+              <div className="flex items-center gap-2.5 rounded-full border border-border bg-[#F6F7F5] px-2 py-1 sm:gap-3 sm:px-3.5 sm:py-1.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#15423B] text-xs font-bold text-white sm:h-9 sm:w-9">
                   {userInitials}
                 </div>
                 <div className="hidden sm:block">
@@ -254,12 +314,56 @@ export default function AdminLayout() {
               </div>
             </div>
           </div>
+
+          {mobileSearchOpen && (
+            <div className="relative mt-3 md:hidden">
+              <Search strokeWidth={1.75} className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
+              <input
+                type="search"
+                autoFocus
+                placeholder="Search anything..."
+                className="h-10 w-full rounded-input border border-border bg-[#F6F7F5] pl-10 pr-4 text-sm text-text-primary placeholder:text-text-placeholder outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+              />
+            </div>
+          )}
         </header>
 
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="flex-1 px-3 py-4 pb-24 sm:px-6 sm:py-6 lg:px-8 lg:pb-8">
           <Outlet />
         </main>
       </div>
+
+      {/* Mobile bottom navigation bar for thumb-friendly primary access */}
+      <nav
+        aria-label="Mobile quick navigation"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card-bg/95 backdrop-blur-xl lg:hidden"
+      >
+        <div className="grid grid-cols-5 items-center px-1 py-1.5">
+          {mobileBottomNav.map(({ icon: Icon, label, to, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium transition active:scale-95 ${
+                  isActive ? 'text-primary font-semibold' : 'text-text-muted'
+                }`
+              }
+            >
+              <Icon strokeWidth={1.85} className="h-5 w-5" />
+              <span className="truncate">{label}</span>
+            </NavLink>
+          ))}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium text-text-muted transition active:scale-95"
+          >
+            <Menu strokeWidth={1.85} className="h-5 w-5" />
+            <span>More</span>
+          </button>
+        </div>
+      </nav>
     </div>
   )
 }

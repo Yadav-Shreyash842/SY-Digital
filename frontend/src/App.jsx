@@ -35,6 +35,7 @@ import AdminServicesPage from './pages/admin/AdminServicesPage'
 import AdminSettingsPage from './pages/admin/AdminSettingsPage'
 import AdminUsersPage from './pages/admin/AdminUsersPage'
 import AdminProjectRequestsPage from './pages/admin/AdminProjectRequestsPage'
+import AdminAuditLogsPage from './pages/admin/AdminAuditLogsPage'
 import ClientDashboard from './pages/client/ClientDashboard'
 import ClientProjectsPage from './pages/client/ClientProjectsPage'
 import ClientMeetingsPage from './pages/client/ClientMeetingsPage'
@@ -102,6 +103,7 @@ export default function App() {
               <Route path="media" element={<AdminMediaPage />} />
               <Route path="users" element={<AdminUsersPage />} />
               <Route path="roles" element={<AdminRolesPage />} />
+              <Route path="audit-logs" element={<AdminAuditLogsPage />} />
               <Route path="project-requests" element={<AdminProjectRequestsPage />} />
             </Route>
           </Route>

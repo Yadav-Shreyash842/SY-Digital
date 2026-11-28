@@ -190,7 +190,7 @@ export default function AdminProjectRequestsPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.05 }}
-        className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4"
+        className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4"
       >
         {stats.map((item, i) => {
           const iconBg = [

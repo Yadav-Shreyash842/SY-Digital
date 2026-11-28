@@ -83,7 +83,67 @@ export default function ServiceDataTable({
 
   return (
     <div>
-      <div className="overflow-hidden rounded-[20px] border border-border bg-white shadow-sm">
+      {/* Mobile stacked card index */}
+      <div className="space-y-3 md:hidden">
+        {data.map((service) => {
+          const isSelected = selectedId === service._id
+          return (
+            <div
+              key={service._id}
+              onClick={() => onSelect?.(service)}
+              className={cn(
+                'rounded-[18px] border border-border bg-white p-3.5 shadow-sm transition active:scale-[0.99]',
+                isSelected && 'border-primary/40 bg-[#E3F5EC]/60',
+              )}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  {service.image?.url ? (
+                    <img
+                      src={service.image.url}
+                      alt={service.title}
+                      className="h-11 w-11 flex-shrink-0 rounded-lg object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-[#E3F5EC] text-sm font-bold text-[#15423B]">
+                      {service.title?.charAt(0) || 'S'}
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-[#111827]">{service.title}</p>
+                    {service.shortDescription && (
+                      <p className="truncate text-xs text-text-muted">{service.shortDescription}</p>
+                    )}
+                  </div>
+                </div>
+                <div onClick={(e) => e.stopPropagation()} className="shrink-0">
+                  <ServiceActionsDropdown
+                    service={service}
+                    onView={onView}
+                    onEdit={onEdit}
+                    onDuplicate={onDuplicate}
+                    onToggleStatus={onToggleStatus}
+                    onDelete={onDelete}
+                  />
+                </div>
+              </div>
+
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5 text-xs">
+                <div className="flex items-center gap-2">
+                  <StatusDot status={service.status} />
+                  {service.category && <Badge variant="primary">{service.category}</Badge>}
+                </div>
+                <span className="font-semibold text-[#111827]">
+                  ₹{(service.discountPrice > 0 ? service.discountPrice : service.price).toLocaleString()}
+                </span>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Desktop table index */}
+      <div className="hidden overflow-hidden rounded-[20px] border border-border bg-white shadow-sm md:block">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>

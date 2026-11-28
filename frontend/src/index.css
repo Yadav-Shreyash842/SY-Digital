@@ -160,3 +160,107 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(21, 66, 59, 0.48);
 }
+
+/* ============================================================================
+   Admin-only Mobile & Dark Mode Enhancements
+   Scoped to .admin-shell so public, auth, and client sides stay untouched.
+   ============================================================================ */
+.admin-shell {
+  overflow-x: clip;
+  background-color: var(--color-primary-bg);
+  color: var(--color-text-primary);
+}
+
+.admin-shell.admin-theme-dark {
+  --color-primary-bg: #0B1110;
+  --color-secondary-bg: #121C1A;
+  --color-sidebar-bg: #121C1A;
+  --color-card-bg: #121C1A;
+  --color-secondary-card: #192624;
+  --color-modal-bg: #121C1A;
+  --color-dropdown-bg: #162220;
+  --color-input-bg: #162220;
+  --color-table-bg: #121C1A;
+  --color-table-header: #172421;
+
+  --color-primary: #1F7A6B;
+  --color-primary-hover: #26917F;
+  --color-primary-active: #175E52;
+
+  --color-text-primary: #F3F6F5;
+  --color-text-secondary: #B0BEBA;
+  --color-text-muted: #829490;
+  --color-text-disabled: #556662;
+  --color-text-placeholder: #6E807C;
+
+  --color-border: #233330;
+  --color-divider: #1D2B28;
+
+  --color-glass: rgba(18, 28, 26, 0.88);
+  --color-glass-border: rgba(45, 212, 191, 0.16);
+  --color-section-bg: #0B1110;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+/* Ensure hardcoded light-surface classes inside admin pages stay readable in dark mode */
+.admin-shell.admin-theme-dark .bg-white {
+  background-color: var(--color-card-bg) !important;
+}
+.admin-shell.admin-theme-dark .bg-white\/90 {
+  background-color: rgba(18, 28, 26, 0.92) !important;
+}
+.admin-shell.admin-theme-dark .bg-\[\#F6F7F5\],
+.admin-shell.admin-theme-dark .bg-\[\#F8FAF9\],
+.admin-shell.admin-theme-dark .bg-\[\#F3F6F5\],
+.admin-shell.admin-theme-dark .bg-\[\#F1F4F2\],
+.admin-shell.admin-theme-dark .bg-\[\#EEF2F0\] {
+  background-color: var(--color-secondary-card) !important;
+}
+.admin-shell.admin-theme-dark .bg-\[\#E3F5EC\]\/60,
+.admin-shell.admin-theme-dark .bg-\[\#E3F5EC\] {
+  background-color: rgba(31, 122, 107, 0.22) !important;
+}
+.admin-shell.admin-theme-dark .text-\[\#111827\] {
+  color: var(--color-text-primary) !important;
+}
+.admin-shell.admin-theme-dark .text-\[\#4B5563\],
+.admin-shell.admin-theme-dark .text-\[\#374151\] {
+  color: var(--color-text-secondary) !important;
+}
+.admin-shell.admin-theme-dark .text-\[\#15423B\] {
+  color: #5EEAD4 !important;
+}
+.admin-shell.admin-theme-dark .hover\:bg-\[\#F6F7F5\]:hover,
+.admin-shell.admin-theme-dark .hover\:bg-\[\#F3F6F5\]:hover,
+.admin-shell.admin-theme-dark .hover\:bg-\[\#EEF2F0\]:hover {
+  background-color: #20312E !important;
+}
+.admin-shell.admin-theme-dark .hover\:text-\[\#111827\]:hover {
+  color: var(--color-text-primary) !important;
+}
+.admin-shell.admin-theme-dark input,
+.admin-shell.admin-theme-dark select,
+.admin-shell.admin-theme-dark textarea {
+  color-scheme: dark;
+}
+
+@media (max-width: 1023px) {
+  .admin-shell .recharts-responsive-container {
+    min-width: 0 !important;
+  }
+}
+
+/* Prevent sticky hover states on touch devices */
+@media (hover: none) {
+  .admin-shell tr:hover,
+  .admin-shell button:hover,
+  .admin-shell a:hover {
+    transform: none;
+  }
+}

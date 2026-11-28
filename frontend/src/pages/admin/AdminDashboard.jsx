@@ -283,7 +283,7 @@ export default function AdminDashboard() {
             </div>
           </div>
         </motion.div>
-        <div className="grid gap-6 xl:grid-cols-4">{statSkeletons}</div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">{statSkeletons}</div>
         <div className="grid gap-6 xl:grid-cols-[1.45fr_0.95fr]">
           <Skeleton className="p-6" style={{ minHeight: 400 }} />
           <Skeleton className="p-6" style={{ minHeight: 400 }} />
@@ -383,7 +383,7 @@ export default function AdminDashboard() {
         </div>
       </motion.div>
 
-      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">
         {statCards.map((stat, index) => {
           const iconBg = [
             'bg-[#E3F5EC] text-[#15423B]',
@@ -397,15 +397,15 @@ export default function AdminDashboard() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: index * 0.06, ease: 'easeInOut' }}
-              className="rounded-[24px] border border-[#E4E8E6] bg-white p-5 sm:p-6 shadow-sm"
+              className="rounded-[20px] border border-[#E4E8E6] bg-white p-4 shadow-sm sm:rounded-[24px] sm:p-6"
             >
               <div className="flex items-center justify-between gap-3">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${iconBg}`}>
+                <div className={`flex h-10 w-10 items-center justify-center rounded-xl sm:h-12 sm:w-12 sm:rounded-2xl ${iconBg}`}>
                   <stat.icon strokeWidth={1.75} className="h-5 w-5" />
                 </div>
               </div>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-[#6B7280]">{stat.label}</p>
-              <p className="mt-2 text-3xl font-bold text-[#111827]">{stat.value.toLocaleString()}</p>
+              <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7280] sm:mt-5 sm:text-xs sm:tracking-[0.16em]">{stat.label}</p>
+              <p className="mt-1.5 text-2xl font-bold text-[#111827] sm:mt-2 sm:text-3xl">{stat.value.toLocaleString()}</p>
             </motion.div>
           )
         })}

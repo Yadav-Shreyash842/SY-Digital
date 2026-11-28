@@ -26,7 +26,7 @@ export default function ProjectActionsDropdown({ project, onView, onEdit, onDupl
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); setOpen(!open) }}
-          className="flex h-8 w-8 items-center justify-center rounded-btn border border-border text-text-muted transition-all hover:bg-[#F6F7F5] hover:text-[#111827]"
+          className="flex h-10 w-10 items-center justify-center rounded-btn border border-border text-text-muted transition-all hover:bg-[#F6F7F5] hover:text-[#111827] active:scale-95 md:h-8 md:w-8"
         >
           <MoreHorizontal strokeWidth={1.75} className="h-4 w-4" />
         </button>

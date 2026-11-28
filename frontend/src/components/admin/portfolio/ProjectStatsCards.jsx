@@ -60,10 +60,10 @@ function animateValue(val) {
 export default function ProjectStatsCards({ stats, loading }) {
   if (loading) {
     return (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="animate-pulse rounded-card border border-border bg-card-bg p-5 shadow-sm">
-            <div className="mb-4 h-10 w-10 rounded-btn bg-[#E5EAE7]" />
+          <div key={i} className="animate-pulse rounded-card border border-border bg-card-bg p-3.5 shadow-sm sm:p-5">
+            <div className="mb-3 h-9 w-9 rounded-btn bg-[#E5EAE7] sm:mb-4 sm:h-10 sm:w-10" />
             <div className="mb-2 h-3 w-20 rounded bg-[#E5EAE7]" />
             <div className="h-6 w-16 rounded bg-[#E5EAE7]" />
           </div>
@@ -73,7 +73,7 @@ export default function ProjectStatsCards({ stats, loading }) {
   }
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
       {cards.map((card, i) => {
         const val = stats?.[card.key] ?? 0
         const display = card.prefix ? `${card.prefix}${animateValue(val)}` : animateValue(val)

@@ -56,7 +56,57 @@ export default function UserDataTable({
 
   return (
     <div>
-      <div className="overflow-hidden rounded-[20px] border border-border bg-white shadow-sm">
+      {/* Mobile stacked card index */}
+      <div className="space-y-3 md:hidden">
+        {data.map((user) => {
+          const isSelected = selectedId === user._id
+          return (
+            <div
+              key={user._id}
+              onClick={() => onSelect?.(user)}
+              className={cn(
+                'rounded-[18px] border border-border bg-white p-3.5 shadow-sm transition active:scale-[0.99]',
+                isSelected && 'border-primary/40 bg-[#E3F5EC]/60',
+              )}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <Avatar name={`${user.firstName} ${user.lastName}`} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-[#111827]">
+                      {user.firstName} {user.lastName}
+                    </p>
+                    <p className="truncate text-xs text-text-muted">{user.email}</p>
+                  </div>
+                </div>
+                <div onClick={(e) => e.stopPropagation()} className="shrink-0">
+                  <UserActionsDropdown
+                    user={user}
+                    onView={onView}
+                    onEdit={onEdit}
+                    onDelete={onDelete}
+                  />
+                </div>
+              </div>
+
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5 text-xs">
+                <div className="flex items-center gap-2">
+                  <Badge variant={user.role === 'admin' ? 'primary' : 'blue'}>
+                    {user.role?.charAt(0).toUpperCase() + user.role?.slice(1)}
+                  </Badge>
+                  <Badge variant={user.isVerified ? 'success' : 'warning'}>
+                    {user.isVerified ? 'Verified' : 'Unverified'}
+                  </Badge>
+                </div>
+                <span className="text-text-muted">{formatDate(user.createdAt)}</span>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Desktop table index */}
+      <div className="hidden overflow-hidden rounded-[20px] border border-border bg-white shadow-sm md:block">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>

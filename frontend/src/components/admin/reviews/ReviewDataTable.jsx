@@ -102,7 +102,73 @@ export default function ReviewDataTable({
 
   return (
     <div>
-      <div className="overflow-hidden rounded-[20px] border border-border bg-white shadow-sm">
+      {/* Mobile stacked card index */}
+      <div className="space-y-3 md:hidden">
+        {data.map((review) => {
+          const isSelected = selectedId === review._id
+          return (
+            <div
+              key={review._id}
+              onClick={() => onSelect?.(review)}
+              className={cn(
+                'rounded-[18px] border border-border bg-white p-3.5 shadow-sm transition active:scale-[0.99]',
+                isSelected && 'border-primary/40 bg-[#E3F5EC]/60',
+              )}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  {review.profileImage?.url ? (
+                    <img
+                      src={review.profileImage.url}
+                      alt={review.clientName}
+                      className="h-10 w-10 flex-shrink-0 rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#E3F5EC] text-sm font-bold text-[#15423B]">
+                      {review.clientName?.charAt(0)?.toUpperCase() || 'R'}
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <p className="truncate text-sm font-semibold text-[#111827]">{review.clientName}</p>
+                      {review.featured && <Star strokeWidth={1.75} className="h-3.5 w-3.5 shrink-0 fill-warning text-warning" />}
+                    </div>
+                    <p className="truncate text-xs text-text-muted">{review.clientEmail}</p>
+                  </div>
+                </div>
+                <div onClick={(e) => e.stopPropagation()} className="shrink-0">
+                  <ReviewActionsDropdown
+                    review={review}
+                    onView={onView}
+                    onEdit={onEdit}
+                    onApprove={onApprove}
+                    onReject={onReject}
+                    onToggleFeatured={onToggleFeatured}
+                    onDelete={onDelete}
+                  />
+                </div>
+              </div>
+
+              {review.review && (
+                <p className="mt-2.5 line-clamp-2 text-xs text-text-secondary">{review.review}</p>
+              )}
+
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5 text-xs">
+                <div className="flex items-center gap-2">
+                  <StatusDot status={review.status} />
+                  <StarRating value={review.rating} />
+                </div>
+                <span className="truncate text-text-muted">
+                  {review.service?.title ? `${review.service.title} · ` : ''}{timeAgo(review.updatedAt)}
+                </span>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Desktop table index */}
+      <div className="hidden overflow-hidden rounded-[20px] border border-border bg-white shadow-sm md:block">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>

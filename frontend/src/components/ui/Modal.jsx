@@ -25,7 +25,7 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', c
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -35,27 +35,27 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', c
             aria-hidden="true"
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.97, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            exit={{ opacity: 0, scale: 0.97, y: 24 }}
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
             role="dialog"
             aria-modal="true"
             aria-labelledby={title ? 'modal-title' : undefined}
             className={cn(
-              'relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-modal border border-border bg-modal-bg text-text-primary shadow-xl',
+              'relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[24px] border border-border bg-modal-bg text-text-primary shadow-xl sm:rounded-modal',
               sizes[size],
               className,
             )}
           >
             {(title || onClose) && (
               <div className="flex items-center justify-between border-b border-border p-4 sm:p-6">
-                {title && <h2 id="modal-title" className="text-lg font-bold text-text-primary sm:text-xl">{title}</h2>}
+                {title && <h2 id="modal-title" className="pr-3 text-lg font-bold text-text-primary sm:text-xl">{title}</h2>}
                 {onClose && (
                   <button
                     type="button"
                     onClick={onClose}
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-text-secondary transition hover:bg-secondary-card hover:text-text-primary"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border text-text-secondary transition hover:bg-secondary-card hover:text-text-primary active:scale-95"
                     aria-label="Close modal"
                   >
                     <X strokeWidth={1.75} className="h-5 w-5" />
@@ -63,9 +63,9 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', c
                 )}
               </div>
             )}
-           <div className="flex-1 overflow-y-auto p-4 sm:p-6">
-  {children}
-</div>
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
+              {children}
+            </div>
           </motion.div>
         </div>
       )}
