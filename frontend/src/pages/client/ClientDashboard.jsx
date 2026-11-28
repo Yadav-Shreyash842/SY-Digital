@@ -189,14 +189,14 @@ export default function ClientDashboard() {
         {stats.map((item) => (
           <div
             key={item.label}
-            className="rounded-[24px] border border-border bg-white p-6 shadow-sm"
+            className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:rounded-[24px] sm:p-6"
           >
-            <div className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${item.iconClass}`}>
-              <item.icon strokeWidth={1.75} className="h-5 w-5" />
+            <div className={`inline-flex h-9 w-9 items-center justify-center rounded-xl sm:h-11 sm:w-11 sm:rounded-2xl ${item.iconClass}`}>
+              <item.icon strokeWidth={1.75} className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-text-muted">{item.label}</p>
-            <p className="mt-3 text-2xl font-bold text-text-primary sm:text-3xl">{item.value}</p>
-            <div className="mt-4 h-1.5 rounded-full bg-[#EEF1EF] overflow-hidden">
+            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted sm:mt-5 sm:text-xs sm:tracking-[0.16em]">{item.label}</p>
+            <p className="mt-1.5 text-xl font-bold text-text-primary sm:mt-3 sm:text-3xl">{item.value}</p>
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#EEF1EF] sm:mt-4">
               <div className={`h-full w-2/3 rounded-full ${item.barClass}`} />
             </div>
           </div>
@@ -207,35 +207,35 @@ export default function ClientDashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, delay: 0.1, ease: 'easeInOut' }}
-        className="grid gap-6 xl:grid-cols-[1.4fr_0.7fr]"
+        className="grid gap-4 sm:gap-6 xl:grid-cols-[1.4fr_0.7fr]"
       >
-        <section className="rounded-4xl border border-border bg-white p-8 shadow-sm">
-          <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
+        <section className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:rounded-4xl sm:p-8">
+          <div className="flex flex-col gap-3 sm:gap-6 xl:flex-row xl:items-center xl:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">Project highlights</p>
-              <h2 className="mt-2 text-xl font-bold text-text-primary sm:text-2xl">Active delivery scores</h2>
+              <h2 className="mt-1.5 text-lg font-bold text-text-primary sm:mt-2 sm:text-2xl">Active delivery scores</h2>
             </div>
             <Link
               to="/client/projects"
-              className="inline-flex items-center gap-2 rounded-full bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#15423B]"
+              className="inline-flex w-fit items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0F766E] sm:px-5 sm:py-2.5 sm:text-sm"
             >
               <ArrowUpRight strokeWidth={1.75} className="h-4 w-4" />
               Open project board
             </Link>
           </div>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-5 space-y-3 sm:mt-8 sm:space-y-4">
             {highlights.length === 0 ? (
               <p className="text-sm text-text-muted">No projects yet. Your projects will appear here once assigned.</p>
             ) : (
               highlights.map((item) => (
-                <div key={item.title} className="rounded-[20px] border border-border bg-[#F6F7F5] p-5">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <p className="text-lg font-semibold text-text-primary">{item.title}</p>
-                      <p className="mt-1 text-sm text-text-secondary">Due {item.due} · {item.status}</p>
+                <div key={item.title} className="rounded-2xl border border-border bg-[#F6F7F5] p-3.5 sm:rounded-[20px] sm:p-5">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-base font-semibold text-text-primary sm:text-lg">{item.title}</p>
+                      <p className="mt-1 text-xs text-text-secondary sm:text-sm">Due {item.due} · {item.status}</p>
                     </div>
-                    <span className="rounded-full border border-[#BBE5D0] bg-[#E3F5EC] px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#15423B]">{item.category}</span>
+                    <span className="w-fit rounded-full border border-[#BBE5D0] bg-[#E3F5EC] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F766E] sm:text-xs">{item.category}</span>
                   </div>
                 </div>
               ))
@@ -243,50 +243,50 @@ export default function ClientDashboard() {
           </div>
         </section>
 
-        <section className="grid gap-6">
-          <div className="rounded-4xl border border-border bg-white p-8 shadow-sm">
-            <div className="flex items-center justify-between gap-4">
+        <section className="grid gap-4 sm:gap-6">
+          <div className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:rounded-4xl sm:p-8">
+            <div className="flex items-center justify-between gap-3 sm:gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">Upcoming meetings</p>
-                <h3 className="mt-2 text-xl font-bold text-text-primary sm:text-2xl">Next sessions</h3>
+                <h3 className="mt-1.5 text-lg font-bold text-text-primary sm:mt-2 sm:text-2xl">Next sessions</h3>
               </div>
-              <span className="rounded-full bg-[#F1F4F2] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary">
+              <span className="shrink-0 rounded-full bg-[#F1F4F2] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-secondary sm:py-1.5 sm:text-xs">
                 {upcomingMeetings.length} scheduled
               </span>
             </div>
-            <div className="mt-6 space-y-4">
+            <div className="mt-4 space-y-3 sm:mt-6 sm:space-y-4">
               {recentMeetings.length === 0 ? (
                 <p className="text-sm text-text-muted">No upcoming meetings.</p>
               ) : (
                 recentMeetings.map((meeting) => (
-                  <div key={meeting.label + meeting.time} className="rounded-[18px] border border-border bg-[#F6F7F5] p-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="font-semibold text-text-primary">{meeting.label}</p>
-                      <span className="text-sm text-text-secondary">{meeting.time}</span>
+                  <div key={meeting.label + meeting.time} className="rounded-2xl border border-border bg-[#F6F7F5] p-3.5 sm:rounded-[18px] sm:p-4">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                      <p className="truncate text-sm font-semibold text-text-primary sm:text-base">{meeting.label}</p>
+                      <span className="text-xs text-text-secondary sm:text-sm">{meeting.time}</span>
                     </div>
-                    <p className="mt-2 text-sm text-text-muted">{meeting.type}</p>
+                    <p className="mt-1.5 text-xs text-text-muted sm:mt-2 sm:text-sm">{meeting.type}</p>
                   </div>
                 ))
               )}
             </div>
           </div>
 
-          <div className="rounded-4xl border border-border bg-white p-8 shadow-sm">
-            <div className="flex items-center justify-between gap-4">
+          <div className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:rounded-4xl sm:p-8">
+            <div className="flex items-center justify-between gap-3 sm:gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">Notifications</p>
-                <h3 className="mt-2 text-xl font-bold text-text-primary sm:text-2xl">Action required</h3>
+                <h3 className="mt-1.5 text-lg font-bold text-text-primary sm:mt-2 sm:text-2xl">Action required</h3>
               </div>
-              <span className="rounded-full bg-[#E3F5EC] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#15423B]">Latest</span>
+              <span className="shrink-0 rounded-full bg-[#E3F5EC] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0F766E] sm:py-1.5 sm:text-xs">Latest</span>
             </div>
-            <div className="mt-6 space-y-4">
+            <div className="mt-4 space-y-3 sm:mt-6 sm:space-y-4">
               {notifications.length === 0 ? (
                 <p className="text-sm text-text-muted">All caught up! No pending actions.</p>
               ) : (
                 notifications.map((note) => (
-                  <div key={note.title} className="rounded-[18px] border border-border bg-[#F6F7F5] p-4">
-                    <p className="font-semibold text-text-primary">{note.title}</p>
-                    <p className="mt-1 text-sm text-text-muted">{note.type}</p>
+                  <div key={note.title} className="rounded-2xl border border-border bg-[#F6F7F5] p-3.5 sm:rounded-[18px] sm:p-4">
+                    <p className="text-sm font-semibold text-text-primary sm:text-base">{note.title}</p>
+                    <p className="mt-1 text-xs text-text-muted sm:text-sm">{note.type}</p>
                   </div>
                 ))
               )}
@@ -301,35 +301,35 @@ export default function ClientDashboard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.12, ease: 'easeInOut' }}
         >
-          <section className="rounded-4xl border border-border bg-white p-8 shadow-sm">
-            <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
+          <section className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:rounded-4xl sm:p-8">
+            <div className="flex flex-col gap-4 sm:gap-6 xl:flex-row xl:items-center xl:justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FEF3C7] text-[#B45309]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF3C7] text-[#B45309] sm:h-11 sm:w-11 sm:rounded-2xl">
                   <ClipboardList strokeWidth={1.75} className="h-5 w-5" />
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">Project Requests</p>
-                  <h2 className="mt-1 text-xl font-bold text-text-primary sm:text-2xl">
+                  <h2 className="mt-1 text-lg font-bold text-text-primary sm:text-2xl">
                     {pendingRequests.length > 0 ? `${pendingRequests.length} pending review` : 'Your requests'}
                   </h2>
                 </div>
               </div>
               <Link
                 to="/client/request-project"
-                className="inline-flex items-center gap-2 rounded-full bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#15423B]"
+                className="inline-flex w-fit items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0F766E] sm:px-5 sm:py-2.5 sm:text-sm"
               >
                 <ArrowUpRight strokeWidth={1.75} className="h-4 w-4" />
                 New request
               </Link>
             </div>
-            <div className="mt-8 space-y-4">
+            <div className="mt-5 space-y-3 sm:mt-8 sm:space-y-4">
               {recentRequests.map((req) => (
-                <div key={req._id} className="rounded-[20px] border border-border bg-[#F6F7F5] p-5">
+                <div key={req._id} className="rounded-2xl border border-border bg-[#F6F7F5] p-3.5 sm:rounded-[20px] sm:p-5">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <div className="flex items-center gap-3">
-                        <p className="text-lg font-semibold text-text-primary">{req.title}</p>
-                        <span className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                        <p className="truncate text-base font-semibold text-text-primary sm:text-lg">{req.title}</p>
+                        <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider sm:px-3 sm:py-1 sm:text-xs ${
                           req.status === 'approved' ? 'bg-[#DCFCE7] text-[#15803D]' :
                           req.status === 'rejected' ? 'bg-[#FEE2E2] text-[#B91C1C]' :
                           req.status === 'reviewing' ? 'bg-[#E6F1FE] text-[#1D4ED8]' :
@@ -338,14 +338,14 @@ export default function ClientDashboard() {
                           {req.status}
                         </span>
                       </div>
-                      <p className="mt-1 text-sm text-text-secondary">
+                      <p className="mt-1 text-xs text-text-secondary sm:text-sm">
                         {req.category} &middot; Submitted {new Date(req.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                       </p>
                     </div>
                     {req.projectId && (
                       <Link
                         to="/client/projects"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-text-primary transition hover:border-[#15423B]"
+                        className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-xs font-semibold text-text-primary transition hover:border-[#0F766E] sm:text-sm"
                       >
                         View project
                         <ArrowRight strokeWidth={1.75} className="h-3.5 w-3.5" />
@@ -363,12 +363,12 @@ export default function ClientDashboard() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, delay: 0.15, ease: 'easeInOut' }}
-        className="grid gap-6 xl:grid-cols-2"
+        className="grid gap-4 sm:gap-6 xl:grid-cols-2"
       >
-        <div className="rounded-4xl border border-border bg-white p-8 shadow-sm">
+        <div className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:rounded-4xl sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">Quick actions</p>
-          <h3 className="mt-2 text-xl font-bold text-text-primary sm:text-2xl">Navigate your portal</h3>
-          <div className="mt-6 space-y-3">
+          <h3 className="mt-1.5 text-lg font-bold text-text-primary sm:mt-2 sm:text-2xl">Navigate your portal</h3>
+          <div className="mt-4 space-y-2.5 sm:mt-6 sm:space-y-3">
             {[
               { to: '/client/projects', label: 'View Projects', desc: 'Track progress across all engagements' },
               { to: '/client/request-project', label: 'Request Project', desc: 'Submit a new project idea' },
@@ -379,27 +379,27 @@ export default function ClientDashboard() {
               <Link
                 key={action.to}
                 to={action.to}
-                className="flex items-center justify-between rounded-[18px] border border-border bg-[#F6F7F5] p-4 transition hover:border-[#15423B]/40 hover:bg-[#E3F5EC]/40"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-[#F6F7F5] p-3.5 transition hover:border-[#0F766E]/40 hover:bg-[#E3F5EC]/40 sm:rounded-[18px] sm:p-4"
               >
-                <div>
-                  <p className="font-semibold text-text-primary">{action.label}</p>
-                  <p className="text-sm text-text-secondary">{action.desc}</p>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-text-primary sm:text-base">{action.label}</p>
+                  <p className="truncate text-xs text-text-secondary sm:text-sm">{action.desc}</p>
                 </div>
-                <ArrowRight strokeWidth={1.75} className="h-4 w-4 text-text-muted" />
+                <ArrowRight strokeWidth={1.75} className="h-4 w-4 shrink-0 text-text-muted" />
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="rounded-4xl border border-border bg-white p-8 shadow-sm">
+        <div className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:rounded-4xl sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">Support</p>
-          <h3 className="mt-2 text-xl font-bold text-text-primary sm:text-2xl">Need assistance?</h3>
-          <p className="mt-4 text-sm leading-7 text-text-secondary">
+          <h3 className="mt-1.5 text-lg font-bold text-text-primary sm:mt-2 sm:text-2xl">Need assistance?</h3>
+          <p className="mt-2.5 text-sm leading-6 text-text-secondary sm:mt-4 sm:leading-7">
             Reach out to your dedicated account team or send a message for urgent requests.
           </p>
           <Link
             to="/client/messages"
-            className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#15423B] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0F312C]"
+            className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#0F766E] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#111827] sm:mt-6"
           >
             Contact support
           </Link>

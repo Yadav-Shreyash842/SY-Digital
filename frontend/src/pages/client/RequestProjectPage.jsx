@@ -36,40 +36,41 @@ export default function RequestProjectPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 sm:space-y-8">
       <PageHeader
         title="Request a Project"
         description="Tell us about your vision and we'll get back to you with a plan."
         theme="light"
+        className="mb-4 sm:mb-8"
       />
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
-        <div className="space-y-6">
-          <div className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
-            <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E3F5EC]">
-                <FolderKanban strokeWidth={1.75} className="h-6 w-6 text-[#15423B]" />
+      <div className="grid gap-4 sm:gap-8 lg:grid-cols-[1fr_1.2fr]">
+        <div className="space-y-4 sm:space-y-6">
+          <div className="rounded-2xl border border-[#E4E8E6] bg-white p-4 shadow-sm sm:rounded-[24px] sm:p-6">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E3F5EC] sm:h-12 sm:w-12 sm:rounded-2xl">
+                <FolderKanban strokeWidth={1.75} className="h-5 w-5 text-[#0F766E] sm:h-6 sm:w-6" />
               </div>
               <div>
-                <p className="font-bold text-[#111827]">How it works</p>
-                <p className="mt-1 text-sm text-[#4B5563]">Submit your project idea with as much detail as possible. Our team will review it and get back to you within 48 hours.</p>
+                <p className="text-sm font-bold text-[#111827] sm:text-base">How it works</p>
+                <p className="mt-1 text-xs leading-5 text-[#4B5563] sm:text-sm sm:leading-6">Submit your project idea with as much detail as possible. Our team will review it and get back to you within 48 hours.</p>
               </div>
             </div>
           </div>
-          <div className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
-            <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6F1FE]">
-                <Sparkles strokeWidth={1.75} className="h-6 w-6 text-[#2563EB]" />
+          <div className="rounded-2xl border border-[#E4E8E6] bg-white p-4 shadow-sm sm:rounded-[24px] sm:p-6">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F1FE] sm:h-12 sm:w-12 sm:rounded-2xl">
+                <Sparkles strokeWidth={1.75} className="h-5 w-5 text-[#2563EB] sm:h-6 sm:w-6" />
               </div>
               <div>
-                <p className="font-bold text-[#111827]">What happens next?</p>
-                <p className="mt-1 text-sm text-[#4B5563]">Once approved, your request becomes an active project. You can track progress from your project dashboard.</p>
+                <p className="text-sm font-bold text-[#111827] sm:text-base">What happens next?</p>
+                <p className="mt-1 text-xs leading-5 text-[#4B5563] sm:text-sm sm:leading-6">Once approved, your request becomes an active project. You can track progress from your project dashboard.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 rounded-2xl border border-[#E4E8E6] bg-white p-4 shadow-sm sm:space-y-5 sm:rounded-[24px] sm:p-8">
           <Input
             label="Project Title"
             placeholder="e.g. E-commerce Website Redesign"

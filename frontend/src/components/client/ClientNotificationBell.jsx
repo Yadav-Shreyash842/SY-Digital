@@ -127,7 +127,7 @@ export default function ClientNotificationBell() {
         type="button"
         aria-label={`Notifications${unread ? ` (${unread} unread)` : ''}`}
         onClick={() => setOpen((v) => !v)}
-        className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E4E8E6] bg-white text-[#111827] transition hover:bg-[#F6F7F5]"
+        className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-[#F6F7F5] text-text-primary transition hover:bg-[#EEF2F0]"
       >
         <Bell strokeWidth={1.75} className="h-5 w-5" />
         {unread > 0 && (

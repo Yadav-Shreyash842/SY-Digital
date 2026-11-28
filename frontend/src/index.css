@@ -244,12 +244,20 @@ body {
 :is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-\[\#E3F5EC\] {
   background-color: rgba(31, 122, 107, 0.22) !important;
 }
-:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#111827\] {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#111827\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-gray-900 {
   color: var(--color-text-primary) !important;
 }
 :is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#4B5563\],
-:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#374151\] {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#374151\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#6B7280\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-gray-500 {
   color: var(--color-text-secondary) !important;
+}
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .border-\[\#E4E8E6\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .border-\[\#DCE5DF\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .border-gray-200 {
+  border-color: var(--color-border) !important;
 }
 :is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#15423B\],
 :is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#0F766E\] {
