@@ -4,8 +4,8 @@ import SectionContainer from '../../components/ui/SectionContainer'
 export default function LegalPage({ title, lastUpdated = 'July 1, 2026', children }) {
   return (
     <>
-      <PageHero title={title} subtitle={`Last updated: ${lastUpdated}`} breadcrumbs={[{ label: title }]} />
-      <SectionContainer className="pt-0">
+      <PageHero title={title} subtitle={`Last updated: ${lastUpdated}`} />
+      <SectionContainer className="pt-4 sm:pt-8">
         <div className="mx-auto max-w-3xl space-y-6 text-base leading-[160%] text-text-secondary">
           {children}
         </div>

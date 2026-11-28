@@ -71,10 +71,10 @@ export default function ScheduleMeetingPage() {
         subtitle="Book a consultation with our team. Pick a time that works for you and tell us about your project."
         breadcrumbs={[{ label: 'Schedule Meeting' }]}
       />
-      <SectionContainer>
-        <div className="grid gap-12 lg:grid-cols-5">
-          <div className="lg:col-span-2 space-y-6">
-            <div className="flex items-start gap-4 rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
+      <SectionContainer className="pt-4 sm:pt-8 md:pt-10">
+        <div className="grid gap-5 sm:gap-8 lg:grid-cols-5 lg:gap-12">
+          <div className="lg:col-span-2 space-y-3.5 sm:space-y-6">
+            <div className="flex items-start gap-3.5 rounded-2xl border border-[#E4E8E6] bg-white p-4 shadow-sm sm:gap-4 sm:rounded-[24px] sm:p-6">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E3F5EC]">
                 <Calendar strokeWidth={1.75} className="h-6 w-6 text-[#15423B]" />
               </div>
@@ -84,7 +84,7 @@ export default function ScheduleMeetingPage() {
                 <p className="mt-1 text-sm text-[#6B7280]">Choose a convenient slot and tell us about your project requirements.</p>
               </div>
             </div>
-            <div className="flex items-start gap-4 rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
+            <div className="flex items-start gap-3.5 rounded-2xl border border-[#E4E8E6] bg-white p-4 shadow-sm sm:gap-4 sm:rounded-[24px] sm:p-6">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FDECE4]">
                 <Clock strokeWidth={1.75} className="h-6 w-6 text-[#EA580C]" />
               </div>
@@ -94,7 +94,7 @@ export default function ScheduleMeetingPage() {
                 <p className="mt-1 text-sm text-[#6B7280]">We'll confirm your meeting slot and send a calendar invite.</p>
               </div>
             </div>
-            <div className="flex items-start gap-4 rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
+            <div className="flex items-start gap-3.5 rounded-2xl border border-[#E4E8E6] bg-white p-4 shadow-sm sm:gap-4 sm:rounded-[24px] sm:p-6">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6F1FE]">
                 <Video strokeWidth={1.75} className="h-6 w-6 text-[#2563EB]" />
               </div>
@@ -106,7 +106,7 @@ export default function ScheduleMeetingPage() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="lg:col-span-3 space-y-5 rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm">
+          <form onSubmit={handleSubmit(onSubmit)} className="lg:col-span-3 space-y-4 rounded-2xl border border-[#E4E8E6] bg-white p-4 shadow-sm sm:space-y-5 sm:rounded-[24px] sm:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
               <Input label="Full Name" placeholder="John Doe" error={errors.name?.message} {...register('name', { required: 'Required' })} />
               <Input label="Email" type="email" placeholder="you@company.com" error={errors.email?.message} {...register('email', { required: 'Required', pattern: { value: /^\S+@\S+$/i, message: 'Invalid email' } })} />

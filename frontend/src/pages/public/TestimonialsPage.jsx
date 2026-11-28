@@ -34,9 +34,9 @@ export default function TestimonialsPage() {
         subtitle="Hear from the brands that trust SY Digital to deliver exceptional results."
         breadcrumbs={[{ label: 'Testimonials' }]}
       />
-      <SectionContainer>
+      <SectionContainer className="pt-4 sm:pt-8 md:pt-10">
         {loading ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3.5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm">
                 <Skeleton className="mb-4 h-8 w-8" />
@@ -67,7 +67,7 @@ export default function TestimonialsPage() {
             <p className="text-text-secondary">No testimonials available at the moment.</p>
           </div>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3.5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {reviews.map((t, i) => (
               <ReviewCard
                 key={t._id || t.clientName}

@@ -75,7 +75,7 @@ export default function PortfolioPage() {
     <>
       <PortfolioHero />
 
-      <section className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8 py-16 md:py-20 lg:py-[120px]">
+      <section className="mx-auto w-full max-w-[1320px] px-3 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-[1200px]">
           <PortfolioFilters
             searchValue={searchQuery}
@@ -127,7 +127,7 @@ export default function PortfolioPage() {
             </div>
           ) : (
             <>
-              <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
                 {visibleProjects.map((project, i) => (
                   <PortfolioCard key={project.slug} project={project} index={i} />
                 ))}

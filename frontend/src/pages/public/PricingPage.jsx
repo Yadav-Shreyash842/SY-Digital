@@ -12,8 +12,8 @@ export default function PricingPage() {
         subtitle="Transparent pricing with no hidden fees. Choose the plan that fits your ambition."
         breadcrumbs={[{ label: 'Pricing' }]}
       />
-      <SectionContainer>
-        <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
+      <SectionContainer className="pt-4 sm:pt-8 md:pt-10">
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-3 lg:gap-8">
           {pricingPlans.map((plan, i) => <PricingCard key={plan.name} {...plan} index={i} />)}
         </div>
       </SectionContainer>

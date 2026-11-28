@@ -11,9 +11,9 @@ import Button from '../../components/ui/Button'
 import { sendContactMessage } from '../../services/contact'
 
 const contactInfo = [
-  { icon: Mail, label: 'Email', value: 'hello@sydigital.com' },
-  { icon: Phone, label: 'Phone', value: '+1 (555) 123-4567' },
-  { icon: MapPin, label: 'Address', value: 'San Francisco, CA 94102' },
+  { icon: Mail, label: 'Email', value: 'yadavshreyash842@gmail.com' },
+  { icon: Phone, label: 'Phone', value: '+91 8320813073' },
+  { icon: MapPin, label: 'Address', value: '104, 105 DK Nagar, Godadara, Surat, Gujarat' },
 ]
 
 export default function ContactPage() {
@@ -37,25 +37,25 @@ export default function ContactPage() {
     <>
       <PageHero
         title="Get In Touch"
+        accent="In Touch"
         subtitle="Ready to start your next project? We'd love to hear from you."
-        breadcrumbs={[{ label: 'Contact' }]}
       />
-      <SectionContainer>
-        <div className="grid gap-12 lg:grid-cols-5">
-          <div className="lg:col-span-2 space-y-6">
+      <SectionContainer className="pt-4 sm:pt-8 md:pt-10">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-5 lg:gap-12">
+          <div className="space-y-4 sm:space-y-6 lg:col-span-2">
             {contactInfo.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex items-start gap-4 rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E3F5EC]">
-                  <Icon strokeWidth={1.75} className="h-6 w-6 text-[#15423B]" />
+              <div key={label} className="flex items-start gap-3.5 rounded-2xl border border-[#E4E8E6] bg-white p-4 shadow-sm sm:gap-4 sm:rounded-[24px] sm:p-6">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E3F5EC] sm:h-12 sm:w-12 sm:rounded-2xl">
+                  <Icon strokeWidth={1.75} className="h-5 w-5 text-[#0F766E] sm:h-6 sm:w-6" />
                 </div>
-                <div>
-                  <p className="text-sm text-[#6B7280]">{label}</p>
-                  <p className="font-semibold text-[#111827]">{value}</p>
+                <div className="min-w-0">
+                  <p className="text-xs text-[#6B7280] sm:text-sm">{label}</p>
+                  <p className="break-words text-sm font-semibold text-[#111827] sm:text-base">{value}</p>
                 </div>
               </div>
             ))}
           </div>
-          <form onSubmit={handleSubmit(onSubmit)} className="lg:col-span-3 space-y-5 rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 rounded-2xl border border-[#E4E8E6] bg-white p-5 shadow-sm sm:space-y-5 sm:rounded-[24px] sm:p-8 lg:col-span-3">
             <div className="grid gap-5 sm:grid-cols-2">
               <Input label="First Name" placeholder="John" error={errors.firstName?.message} {...register('firstName', { required: 'Required' })} />
               <Input label="Last Name" placeholder="Doe" error={errors.lastName?.message} {...register('lastName', { required: 'Required' })} />

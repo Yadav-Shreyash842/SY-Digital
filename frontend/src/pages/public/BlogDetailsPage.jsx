@@ -49,7 +49,7 @@ export default function BlogDetailsPage() {
           subtitle=""
           breadcrumbs={[{ label: 'Blog', href: '/blog' }, { label: '...' }]}
         />
-        <SectionContainer className="pt-0">
+        <SectionContainer className="pt-4 sm:pt-6">
           <Skeleton className="mb-8 aspect-video w-full rounded-2xl" />
           <div className="mx-auto max-w-3xl">
             <div className="mb-8 flex items-center gap-4">
@@ -89,7 +89,7 @@ export default function BlogDetailsPage() {
         subtitle={post.shortDescription}
         breadcrumbs={[{ label: 'Blog', href: '/blog' }, { label: post.title }]}
       />
-      <SectionContainer className="pt-0">
+      <SectionContainer className="pt-4 sm:pt-6">
         {post.featuredImage?.url ? (
           <img src={post.featuredImage.url} alt={post.title} className="mb-8 w-full rounded-2xl object-cover" style={{ aspectRatio: '21/9' }} />
         ) : (

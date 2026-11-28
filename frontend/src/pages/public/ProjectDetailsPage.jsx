@@ -158,17 +158,17 @@ export default function ProjectDetailsPage() {
   return (
     <>
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden bg-white border-b border-[#E4E8E6] pt-24 md:pt-28 lg:pt-[120px] pb-12 md:pb-16 lg:pb-20">
+      <section className="relative overflow-hidden bg-white border-b border-[#E4E8E6] pt-[74px] pb-7 sm:pt-24 sm:pb-12 md:pt-28 md:pb-16 lg:pt-[120px] lg:pb-20">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-[1200px]">
-            <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
+            <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
               {/* Left column */}
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[#6B7280]">
+                <nav className="mb-6 hidden flex-wrap items-center gap-2 text-sm text-[#6B7280] sm:flex">
                   <Link to="/" className="transition-colors hover:text-[#111827]">Home</Link>
                   <ChevronRight className="h-3.5 w-3.5" />
                   <Link to="/portfolio" className="transition-colors hover:text-[#111827]">Portfolio</Link>

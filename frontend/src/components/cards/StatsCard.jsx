@@ -17,14 +17,14 @@ export default function StatsCard({ icon: Icon, label, value, change, positive =
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.08, ease: 'easeInOut' }}
       className={cn(
-        'rounded-card border border-border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md',
+        'rounded-2xl border border-border bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:rounded-card sm:p-6',
         className,
       )}
     >
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-3 flex items-center justify-between sm:mb-4">
         {Icon && (
-          <div className={cn('flex h-11 w-11 items-center justify-center rounded-xl', iconStyle)}>
-            <Icon strokeWidth={1.75} className="h-5 w-5" />
+          <div className={cn('flex h-9 w-9 items-center justify-center rounded-xl sm:h-11 sm:w-11', iconStyle)}>
+            <Icon strokeWidth={1.75} className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
         )}
         {change && (
@@ -33,8 +33,8 @@ export default function StatsCard({ icon: Icon, label, value, change, positive =
           </span>
         )}
       </div>
-      <p className="text-sm text-text-muted">{label}</p>
-      <p className="mt-1 text-2xl font-bold text-text-primary">{value}</p>
+      <p className="text-xs text-text-muted sm:text-sm">{label}</p>
+      <p className="mt-0.5 text-xl font-bold text-text-primary sm:mt-1 sm:text-2xl">{value}</p>
     </motion.div>
   )
 }

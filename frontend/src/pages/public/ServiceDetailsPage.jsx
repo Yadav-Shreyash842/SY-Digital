@@ -112,7 +112,7 @@ export default function ServiceDetailsPage() {
   return (
     <>
       {/* SECTION 1: HERO */}
-      <section className="relative overflow-hidden border-b border-[#E4E8E6] bg-white pt-28 pb-16 md:pt-32 md:pb-20">
+      <section className="relative overflow-hidden border-b border-[#E4E8E6] bg-white pt-20 pb-8 sm:pt-24 sm:pb-12 lg:pt-28 lg:pb-14">
         <div className="absolute inset-0 grid-pattern opacity-35" />
 
         <div className="relative mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">

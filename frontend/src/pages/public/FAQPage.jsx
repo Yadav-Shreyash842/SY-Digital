@@ -12,7 +12,7 @@ export default function FAQPage() {
         subtitle="Everything you need to know about working with SY Digital."
         breadcrumbs={[{ label: 'FAQ' }]}
       />
-      <SectionContainer>
+      <SectionContainer className="pt-4 sm:pt-8 md:pt-10">
         <div className="mx-auto max-w-3xl">
           <Accordion items={faqItems} />
         </div>

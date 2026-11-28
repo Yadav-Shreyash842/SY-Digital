@@ -41,9 +41,9 @@ export default function ServicesPage() {
         subtitle="End-to-end digital solutions crafted with precision and delivered with excellence."
         breadcrumbs={[{ label: 'Services' }]}
       />
-      <SectionContainer>
+      <SectionContainer className="pt-4 sm:pt-8 md:pt-10">
         {loading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
             {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="rounded-[20px] border border-[#E4E8E6] bg-white p-8 shadow-sm">
                 <Skeleton className="mb-6 h-14 w-14 rounded-2xl" />
@@ -66,7 +66,7 @@ export default function ServicesPage() {
             <p className="text-text-secondary">No services available at the moment.</p>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
             {services.map((service, i) => (
               <ServiceCard
                 key={service.slug}

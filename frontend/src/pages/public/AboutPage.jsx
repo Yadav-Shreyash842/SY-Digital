@@ -25,13 +25,13 @@ export default function AboutPage() {
     <>
       <PageHero
         title="About SY Digital"
+        accent="SY Digital"
         subtitle="We are a premium digital agency obsessed with craft, strategy, and measurable results."
-        breadcrumbs={[{ label: 'About' }]}
       />
-      <SectionContainer>
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <SectionContainer className="pt-4 sm:pt-8 md:pt-10">
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="mb-6 text-2xl font-bold sm:text-[32px] lg:text-[40px]">Our Story</h2>
+            <h2 className="mb-3 text-2xl font-bold sm:mb-6 sm:text-[32px] lg:text-[40px]">Our Story</h2>
             <p className="mb-4 text-base leading-[160%] text-text-secondary">
               Founded on the belief that digital experiences should feel as premium as the brands they represent, SY Digital has grown into a trusted partner for ambitious companies worldwide.
             </p>
@@ -47,14 +47,14 @@ export default function AboutPage() {
           </div>
         </div>
       </SectionContainer>
-      <SectionContainer className="bg-section-bg/30 pt-0">
-        <h2 className="mb-12 text-center text-2xl font-bold sm:text-[32px] lg:text-[40px]">Our Values</h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <SectionContainer className="bg-section-bg/30 pt-2 sm:pt-0">
+        <h2 className="mb-6 text-center text-2xl font-bold sm:mb-12 sm:text-[32px] lg:text-[40px]">Our Values</h2>
+        <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {values.map((v, i) => <FeatureCard key={v.title} {...v} index={i} />)}
         </div>
       </SectionContainer>
-      <SectionContainer className="pt-0">
-        <h2 className="mb-12 text-2xl font-bold sm:text-[32px] lg:text-[40px]">Our Journey</h2>
+      <SectionContainer className="pt-2 sm:pt-0">
+        <h2 className="mb-6 text-2xl font-bold sm:mb-12 sm:text-[32px] lg:text-[40px]">Our Journey</h2>
         <Timeline items={timeline} />
       </SectionContainer>
       <CTA />

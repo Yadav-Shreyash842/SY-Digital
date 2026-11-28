@@ -13,9 +13,16 @@ const suggestedQuestions = [
   'Book a meeting',
 ]
 
-export default function AiChatWidget() {
+export default function AiChatWidget({ open: controlledOpen, onOpenChange }) {
   const onOpenProjectForm = useOpenProjectForm()
-  const [isOpen, setIsOpen] = useState(false)
+  const [internalOpen, setInternalOpen] = useState(false)
+  const isControlled = controlledOpen !== undefined
+  const isOpen = isControlled ? controlledOpen : internalOpen
+  const setIsOpen = (next) => {
+    const resolved = typeof next === 'function' ? next(isOpen) : next
+    if (!isControlled) setInternalOpen(resolved)
+    onOpenChange?.(resolved)
+  }
   const [messages, setMessages] = useState([
     { role: 'assistant', content: "Hi! I'm SY Digital AI. How can I help you scale your business today?" },
   ])
@@ -121,7 +128,7 @@ export default function AiChatWidget() {
       <motion.button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-24 right-6 z-[1000] flex h-14 w-14 items-center justify-center rounded-full bg-[#15423B] text-white shadow-[0_12px_30px_rgba(21,66,59,0.28)] sm:bottom-24 sm:right-8 sm:h-14 sm:w-14 cursor-pointer"
+        className="fixed bottom-24 right-6 z-[1000] hidden h-14 w-14 items-center justify-center rounded-full bg-[#15423B] text-white shadow-[0_12px_30px_rgba(21,66,59,0.28)] sm:bottom-24 sm:right-8 lg:flex cursor-pointer"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Open SY Digital AI chat"
@@ -136,7 +143,7 @@ export default function AiChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-40 right-4 z-[1000] flex w-[380px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-[22px] border border-[#E4E8E6] bg-white shadow-[0_24px_60px_rgba(17,24,39,0.16)] sm:right-8"
+            className="fixed bottom-22 right-3 z-[1000] flex w-[380px] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-[22px] border border-[#E4E8E6] bg-white shadow-[0_24px_60px_rgba(17,24,39,0.16)] sm:right-6 lg:bottom-40 lg:right-8"
           >
             <div className="flex items-center justify-between border-b border-white/10 bg-[#15423B] px-5 py-4 text-white">
               <div className="flex items-center gap-3">

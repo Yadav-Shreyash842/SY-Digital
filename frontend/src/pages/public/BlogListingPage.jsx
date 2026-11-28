@@ -50,7 +50,7 @@ export default function BlogListingPage() {
         subtitle="Thoughts on design, development, and digital strategy from our team."
         breadcrumbs={[{ label: 'Blog' }]}
       />
-      <SectionContainer>
+      <SectionContainer className="pt-4 sm:pt-8 md:pt-10">
         {loading ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
             {Array.from({ length: 4 }).map((_, i) => (
