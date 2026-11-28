@@ -9,6 +9,7 @@ import {
   PenSquare,
   X,
   CheckCheck,
+  ArrowLeft,
 } from 'lucide-react'
 import useAuth from '../../hooks/useAuth'
 import useSocket from '../../hooks/useSocket'
@@ -235,39 +236,40 @@ export default function MessagesPage() {
       ? 'border-[#BBE5D0] bg-[#E3F5EC]'
       : 'border-[#E4E8E6] bg-[#F6F7F5]'
     const bubbleRounded = item.isFirst && item.isLast
-      ? 'rounded-input'
+      ? 'rounded-2xl'
       : item.isFirst
-        ? 'rounded-t-2xl rounded-b-[4px]'
+        ? 'rounded-t-2xl rounded-b-md'
         : item.isLast
-          ? 'rounded-b-2xl rounded-t-[4px]'
-          : 'rounded-[4px]'
-    const cornerSide = isClient ? 'rounded-tr-md' : 'rounded-tl-md'
+          ? 'rounded-b-2xl rounded-t-md'
+          : 'rounded-md'
+    const cornerSide = isClient ? 'rounded-tr-sm' : 'rounded-tl-sm'
 
     const firstCorner = item.isFirst ? cornerSide : ''
     const roundedClass = bubbleRounded + (firstCorner ? ` ${firstCorner}` : '')
+    const hasMetaTags = Boolean(company) || Number(budget) > 0
 
     return (
-      <div key={item.id} className={`flex ${justify} ${item.isLast ? 'mb-0' : 'mb-0'}`}>
-        <div className="max-w-[75%]">
+      <div key={item.id} className={`flex min-w-0 ${justify}`}>
+        <div className="max-w-[85%] min-w-0 sm:max-w-[75%]">
           {item.isFirst && (
             <div className={`flex items-center gap-1.5 ${isClient ? 'justify-end' : 'justify-start'} mb-1`}>
               {!isClient && <Avatar name={item.senderName} size="sm" />}
-              <span className={`text-xs font-medium ${isClient ? 'text-[#15423B]' : 'text-[#4B5563]'}`}>
+              <span className={`truncate text-xs font-medium ${isClient ? 'text-[#0F766E]' : 'text-[#4B5563]'}`}>
                 {isClient ? 'You' : item.senderName}
               </span>
-              {isClient && <CheckCheck className="h-3 w-3 text-[#15423B]" />}
+              {isClient && <CheckCheck className="h-3 w-3 shrink-0 text-[#0F766E]" />}
             </div>
           )}
-          <div className={`${roundedClass} border ${bubbleColor} px-4 py-2.5`}>
-            <p className="text-sm leading-6 text-[#111827] whitespace-pre-wrap">{item.text}</p>
+          <div className={`${roundedClass} border ${bubbleColor} px-3.5 py-2.5 sm:px-4`}>
+            <p className="text-sm leading-6 text-[#111827] whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{item.text}</p>
           </div>
-          {item.isLast && budget && isClient && item.id === selected._id + '_orig' && (
+          {item.isLast && hasMetaTags && isClient && item.id === `${selected._id}_orig` && (
             <div className="mt-2 flex flex-wrap justify-end gap-2">
-              {company && (
+              {Boolean(company) && (
                 <span className="rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-3 py-1 text-xs text-[#6B7280]">{company}</span>
               )}
-              {budget > 0 && (
-                <span className="rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-3 py-1 text-xs text-[#6B7280]">INR {budget.toLocaleString()}</span>
+              {Number(budget) > 0 && (
+                <span className="rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-3 py-1 text-xs text-[#6B7280]">INR {Number(budget).toLocaleString()}</span>
               )}
             </div>
           )}
@@ -290,42 +292,44 @@ export default function MessagesPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <motion.section
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: 'easeInOut' }}
-        className="rounded-3xl border border-[#E4E8E6] bg-white p-8 shadow-sm"
+        className="rounded-2xl border border-[#E4E8E6] bg-white p-4 shadow-sm sm:rounded-3xl sm:p-8"
       >
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#E3F5EC] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#15423B]">
-              <Sparkles className="h-4 w-4 text-[#15423B]" strokeWidth={1.75} />
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#E3F5EC] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#0F766E] sm:px-4 sm:py-2">
+              <Sparkles className="h-3.5 w-3.5 text-[#0F766E] sm:h-4 sm:w-4" strokeWidth={1.75} />
               Messages
             </div>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl">
+            <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#111827] sm:mt-4 sm:text-3xl lg:text-4xl">
               Your conversations
             </h1>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-[#4B5563]">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4B5563] sm:mt-3 sm:text-base sm:leading-7">
               Stay connected with the team. Reply to messages, track updates, and keep every conversation in one place.
             </p>
           </div>
-          {unreadCount > 0 && (
-            <span className="inline-flex items-center gap-2 rounded-full border border-warning/20 bg-warning/10 px-4 py-2 text-sm font-semibold text-warning">
-              <span className="h-2 w-2 rounded-full bg-warning animate-pulse" />
-              {unreadCount} pending
+          <div className="flex flex-wrap items-center gap-2">
+            {unreadCount > 0 && (
+              <span className="inline-flex items-center gap-2 rounded-full border border-warning/20 bg-warning/10 px-3.5 py-1.5 text-xs font-semibold text-warning sm:px-4 sm:py-2 sm:text-sm">
+                <span className="h-2 w-2 rounded-full bg-warning animate-pulse" />
+                {unreadCount} pending
+              </span>
+            )}
+            <span className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold sm:px-4 sm:py-2 sm:text-sm ${
+              connected
+                ? 'border-success/20 bg-success/10 text-success'
+                : connecting
+                  ? 'border-warning/20 bg-warning/10 text-warning'
+                  : 'border-danger/20 bg-danger/10 text-danger'
+            }`}>
+              <span className={`h-2 w-2 rounded-full ${connected ? 'bg-success' : connecting ? 'bg-warning animate-pulse' : 'bg-danger'}`} />
+              {connected ? 'Live' : connecting ? 'Connecting...' : 'Offline'}
             </span>
-          )}
-          <span className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${
-            connected
-              ? 'border-success/20 bg-success/10 text-success'
-              : connecting
-                ? 'border-warning/20 bg-warning/10 text-warning'
-                : 'border-danger/20 bg-danger/10 text-danger'
-          }`}>
-            <span className={`h-2 w-2 rounded-full ${connected ? 'bg-success' : connecting ? 'bg-warning animate-pulse' : 'bg-danger'}`} />
-            {connected ? 'Live' : connecting ? 'Connecting...' : 'Offline'}
-          </span>
+          </div>
         </div>
       </motion.section>
 
@@ -335,19 +339,19 @@ export default function MessagesPage() {
         transition={{ duration: 0.4, delay: 0.05 }}
         className="overflow-hidden rounded-[24px] border border-[#E4E8E6] bg-white shadow-sm"
       >
-        <div className="flex h-[calc(100vh-280px)] min-h-[500px]">
+        <div className="flex h-[calc(100dvh-215px)] min-h-[420px] min-w-0 md:h-[calc(100vh-240px)] md:min-h-[500px]">
           {/* Left Panel - Conversation List */}
-          <div className={`w-full flex-shrink-0 border-r border-[#E4E8E6] md:w-[360px] ${mobileShowChat ? 'hidden md:flex' : 'flex'} flex-col`}>
-            <div className="border-b border-[#E4E8E6] p-4">
-              <div className="flex items-center justify-between gap-3 mb-3">
+          <div className={`min-w-0 w-full flex-shrink-0 border-r border-[#E4E8E6] md:w-[360px] ${mobileShowChat ? 'hidden md:flex' : 'flex'} flex-col`}>
+            <div className="border-b border-[#E4E8E6] p-3.5 sm:p-4">
+              <div className="mb-3 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-[#111827]">
-                  <MessageSquare strokeWidth={1.75} className="h-5 w-5 text-[#15423B]" />
+                  <MessageSquare strokeWidth={1.75} className="h-5 w-5 text-[#0F766E]" />
                   <h2 className="text-sm font-semibold">Inbox</h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowCompose(true)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#15423B]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0F766E]"
                 >
                   <PenSquare strokeWidth={1.75} className="h-3.5 w-3.5" />
                   New
@@ -360,7 +364,7 @@ export default function MessagesPage() {
                   placeholder="Search messages..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="h-11 w-full rounded-input border border-[#E4E8E6] bg-[#F6F7F5] pl-11 pr-4 text-sm text-[#111827] placeholder:text-text-muted outline-none transition focus:border-[#15423B] focus:bg-white focus:ring-2 focus:ring-[#15423B]/15"
+                  className="h-11 w-full rounded-input border border-[#E4E8E6] bg-[#F6F7F5] pl-11 pr-4 text-sm text-[#111827] placeholder:text-text-muted outline-none transition focus:border-[#0F766E] focus:bg-white focus:ring-2 focus:ring-[#0F766E]/15"
                 />
               </div>
             </div>
@@ -377,8 +381,8 @@ export default function MessagesPage() {
                     key={msg._id}
                     type="button"
                     onClick={() => handleSelect(msg)}
-                    className={`flex w-full items-start gap-3 border-b border-[#E4E8E6] px-4 py-4 text-left transition hover:bg-[#F6F7F5] ${
-                      selectedId === msg._id ? 'bg-[#E3F5EC]/60 border-l-2 border-l-[#15423B]' : ''
+                    className={`flex w-full items-start gap-3 border-b border-[#E4E8E6] px-4 py-3.5 text-left transition hover:bg-[#F6F7F5] sm:py-4 ${
+                      selectedId === msg._id ? 'bg-[#E3F5EC]/60 border-l-2 border-l-[#0F766E]' : ''
                     }`}
                   >
                     <Avatar name={fullName || user?.email} size="md" />
@@ -400,7 +404,7 @@ export default function MessagesPage() {
                       </div>
                     </div>
                     {msg.status === 'unread' && (
-                      <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#15423B]" />
+                      <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#0F766E]" />
                     )}
                   </button>
                 ))
@@ -409,24 +413,25 @@ export default function MessagesPage() {
           </div>
 
           {/* Right Panel - Chat View */}
-          <div className={`flex flex-1 flex-col ${!mobileShowChat && !selected ? 'hidden md:flex' : mobileShowChat ? 'flex' : 'hidden md:flex'}`}>
+          <div className={`flex min-w-0 flex-1 flex-col overflow-hidden ${!mobileShowChat && !selected ? 'hidden md:flex' : mobileShowChat ? 'flex' : 'hidden md:flex'}`}>
             {selected ? (
               <>
                 {/* Chat Header */}
-                <div className="flex items-center gap-3 border-b border-[#E4E8E6] px-5 py-4">
+                <div className="flex items-center gap-2 border-b border-[#E4E8E6] px-3 py-3 sm:gap-3 sm:px-5 sm:py-4">
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="rounded-xl p-2 transition hover:bg-[#F1F4F2] md:hidden"
+                    aria-label="Back to conversations"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition hover:bg-[#F1F4F2] active:scale-95 md:hidden"
                   >
-                    <span className="text-text-muted">&#8592;</span>
+                    <ArrowLeft className="h-5 w-5 text-text-muted" />
                   </button>
                   <Avatar name={fullName || user?.email} size="md" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-[#111827]">{selected.subject}</p>
+                    <p className="truncate text-sm font-semibold text-[#111827] sm:text-base">{selected.subject}</p>
                     <p className="truncate text-xs text-text-muted">{selected.service?.title || 'General'}</p>
                   </div>
-                  <span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${
+                  <span className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold sm:px-3 sm:text-xs ${
                     selected.status === 'unread' ? 'border-warning/20 bg-warning/10 text-warning' :
                     selected.status === 'replied' ? 'border-success/20 bg-success/10 text-success' :
                     'border-[#E4E8E6] bg-[#F6F7F5] text-[#4B5563]'
@@ -436,11 +441,11 @@ export default function MessagesPage() {
                 </div>
 
                 {/* Chat Thread */}
-                <div className="flex-1 overflow-y-auto px-5 py-6">
+                <div className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 sm:px-5 sm:py-6">
                   <div className="max-w-full">
                     {/* Subject header */}
                     <div className="mx-auto max-w-md text-center mb-5">
-                      <p className="text-sm font-semibold text-[#111827]">{selected.subject}</p>
+                      <p className="text-sm font-semibold text-[#111827] break-words">{selected.subject}</p>
                       <p className="mt-1 text-xs text-text-muted">
                         {formatFullDate(selected.createdAt)}
                         {selected.service?.title && <> · {selected.service.title}</>}
@@ -448,7 +453,7 @@ export default function MessagesPage() {
                     </div>
 
                     {/* Chronological message feed */}
-                    <div className="space-y-0.5">
+                    <div className="space-y-1">
                       {messageFeed.map((item) =>
                         renderChatBubble(item, selected.company, selected.budget)
                       )}
@@ -459,21 +464,22 @@ export default function MessagesPage() {
                 </div>
 
                 {/* Input Bar */}
-                <div className="border-t border-[#E4E8E6] px-5 py-4">
-                  <div className="flex items-center gap-3">
+                <div className="border-t border-[#E4E8E6] px-3 py-3 sm:px-5 sm:py-4">
+                  <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                     <input
                       type="text"
                       placeholder="Type your reply..."
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSendReply()}
-                      className="flex-1 rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-5 py-3 text-sm text-[#111827] placeholder:text-text-muted outline-none transition focus:border-[#15423B] focus:bg-white focus:ring-2 focus:ring-[#15423B]/15"
+                      className="min-w-0 flex-1 rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-4 py-2.5 text-sm text-[#111827] placeholder:text-text-muted outline-none transition focus:border-[#0F766E] focus:bg-white focus:ring-2 focus:ring-[#0F766E]/15 sm:px-5 sm:py-3"
                     />
                     <button
                       type="button"
                       onClick={handleSendReply}
                       disabled={sending || !replyText.trim()}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#15423B] text-white transition hover:bg-[#111827] disabled:opacity-50"
+                      aria-label="Send reply"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F766E] text-white transition hover:bg-[#111827] active:scale-95 disabled:opacity-50 sm:h-11 sm:w-11"
                     >
                       {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send strokeWidth={1.75} className="h-4 w-4" />}
                     </button>

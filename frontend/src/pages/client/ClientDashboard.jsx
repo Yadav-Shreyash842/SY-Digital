@@ -137,41 +137,44 @@ export default function ClientDashboard() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       <motion.section
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: 'easeInOut' }}
-        className="overflow-hidden rounded-4xl border border-[#143D36] bg-[#143D36] p-8 text-white shadow-[0_24px_60px_rgba(20,61,54,0.2)]"
+        className="relative overflow-hidden rounded-2xl border border-[#A7DFC6] bg-gradient-to-br from-[#ECF6F0] via-[#F3F8F5] to-[#FFFFFF] p-5 text-[#111827] shadow-[0_16px_42px_rgba(15,118,110,0.08)] sm:rounded-4xl sm:p-8"
       >
-        <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
+        <div className="pointer-events-none absolute -top-12 -right-12 h-56 w-56 rounded-full bg-[#16A34A]/14 blur-[80px]" />
+        <div className="pointer-events-none absolute -bottom-12 -left-12 h-56 w-56 rounded-full bg-[#0D9488]/10 blur-[80px]" />
+
+        <div className="relative flex flex-col gap-5 sm:gap-6 xl:flex-row xl:items-center xl:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#86EFAC]">
-              <Sparkles className="h-4 w-4" strokeWidth={1.75} />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#BBE5D0] bg-white/90 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#0F766E] sm:px-4 sm:py-2">
+              <Sparkles className="h-3.5 w-3.5 text-[#0F766E] sm:h-4 sm:w-4" strokeWidth={1.75} />
               Client Portal
             </div>
-            <h1 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
-              Welcome back, {user?.firstName || 'Client'}.
+            <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#111827] sm:mt-4 sm:text-3xl lg:text-4xl">
+              Welcome back, <span className="text-[#0F766E]">{user?.firstName || 'Client'}.</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
+            <p className="mt-2.5 max-w-2xl text-sm leading-6 text-[#4B5563] sm:mt-4 sm:text-lg sm:leading-8">
               Monitor every engagement, view upcoming milestones, and stay aligned with the team from one clean workspace.
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 xl:w-110">
-            <div className="rounded-[24px] border border-white/15 bg-white/10 p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#86EFAC]">Today</p>
-              <p className="mt-3 text-2xl font-semibold text-white sm:text-3xl">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:w-110">
+            <div className="rounded-2xl border border-[#DCE5DF] bg-white/95 p-4 shadow-sm sm:rounded-[24px] sm:p-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F766E] sm:text-xs">Today</p>
+              <p className="mt-2 text-lg font-bold text-[#111827] sm:mt-3 sm:text-2xl">
                 {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               </p>
-              <p className="mt-2 text-sm text-white/75">
-                {upcomingMeetings.length} meeting{upcomingMeetings.length !== 1 ? 's' : ''} and {unpaidInvoices.length} pending payment{unpaidInvoices.length !== 1 ? 's' : ''}.
+              <p className="mt-1.5 text-xs text-[#4B5563] sm:mt-2 sm:text-sm">
+                {upcomingMeetings.length} meeting{upcomingMeetings.length !== 1 ? 's' : ''} &middot; {unpaidInvoices.length} pending.
               </p>
             </div>
-            <div className="rounded-[24px] border border-white/15 bg-white/10 p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#86EFAC]">Account</p>
-              <p className="mt-3 text-2xl font-semibold text-white sm:text-3xl">{user?.role === 'admin' ? 'Admin' : 'Client'}</p>
-              <p className="mt-2 text-sm text-white/75">{fullName || user?.email}</p>
+            <div className="rounded-2xl border border-[#DCE5DF] bg-white/95 p-4 shadow-sm sm:rounded-[24px] sm:p-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0F766E] sm:text-xs">Account</p>
+              <p className="mt-2 text-lg font-bold text-[#111827] sm:mt-3 sm:text-2xl">{user?.role === 'admin' ? 'Admin' : 'Client'}</p>
+              <p className="mt-1.5 truncate text-xs text-[#4B5563] sm:mt-2 sm:text-sm">{fullName || user?.email}</p>
             </div>
           </div>
         </div>
@@ -181,7 +184,7 @@ export default function ClientDashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, delay: 0.05, ease: 'easeInOut' }}
-        className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4"
+        className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4"
       >
         {stats.map((item) => (
           <div

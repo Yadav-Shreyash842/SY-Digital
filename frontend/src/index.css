@@ -171,16 +171,18 @@ body {
 }
 
 /* ============================================================================
-   Admin-only Mobile & Dark Mode Enhancements
-   Scoped to .admin-shell so public, auth, and client sides stay untouched.
+   Admin & Client Mobile + Dark Mode Enhancements
+   Scoped to .admin-shell and .client-shell so public & auth stay untouched.
    ============================================================================ */
-.admin-shell {
+.admin-shell,
+.client-shell {
   overflow-x: clip;
   background-color: var(--color-primary-bg);
   color: var(--color-text-primary);
 }
 
-.admin-shell.admin-theme-dark {
+.admin-shell.admin-theme-dark,
+.client-shell.client-theme-dark {
   --color-primary-bg: #0B1110;
   --color-secondary-bg: #121C1A;
   --color-sidebar-bg: #121C1A;
@@ -217,59 +219,68 @@ body {
   color-scheme: dark;
 }
 
-/* Ensure hardcoded light-surface classes inside admin pages stay readable in dark mode */
-.admin-shell.admin-theme-dark .bg-white {
+/* Ensure hardcoded light-surface classes stay readable in dark mode */
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-white {
   background-color: var(--color-card-bg) !important;
 }
-.admin-shell.admin-theme-dark .bg-white\/90 {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-white\/90 {
   background-color: rgba(18, 28, 26, 0.92) !important;
 }
-.admin-shell.admin-theme-dark .bg-\[\#F6F7F5\],
-.admin-shell.admin-theme-dark .bg-\[\#F8FAF9\],
-.admin-shell.admin-theme-dark .bg-\[\#F3F6F5\],
-.admin-shell.admin-theme-dark .bg-\[\#F1F4F2\],
-.admin-shell.admin-theme-dark .bg-\[\#EEF2F0\] {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-white\/95 {
+  background-color: rgba(22, 34, 32, 0.96) !important;
+}
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .from-\[\#ECF6F0\] {
+  background-image: linear-gradient(135deg, #13221F, #172B27, #121C1A) !important;
+  border-color: #233330 !important;
+}
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-\[\#F6F7F5\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-\[\#F8FAF9\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-\[\#F3F6F5\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-\[\#F1F4F2\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-\[\#EEF2F0\] {
   background-color: var(--color-secondary-card) !important;
 }
-.admin-shell.admin-theme-dark .bg-\[\#E3F5EC\]\/60,
-.admin-shell.admin-theme-dark .bg-\[\#E3F5EC\] {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-\[\#E3F5EC\]\/60,
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .bg-\[\#E3F5EC\] {
   background-color: rgba(31, 122, 107, 0.22) !important;
 }
-.admin-shell.admin-theme-dark .text-\[\#111827\] {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#111827\] {
   color: var(--color-text-primary) !important;
 }
-.admin-shell.admin-theme-dark .text-\[\#4B5563\],
-.admin-shell.admin-theme-dark .text-\[\#374151\] {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#4B5563\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#374151\] {
   color: var(--color-text-secondary) !important;
 }
-.admin-shell.admin-theme-dark .text-\[\#15423B\] {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#15423B\],
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .text-\[\#0F766E\] {
   color: #5EEAD4 !important;
 }
-.admin-shell.admin-theme-dark .hover\:bg-\[\#F6F7F5\]:hover,
-.admin-shell.admin-theme-dark .hover\:bg-\[\#F3F6F5\]:hover,
-.admin-shell.admin-theme-dark .hover\:bg-\[\#EEF2F0\]:hover {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .hover\:bg-\[\#F6F7F5\]:hover,
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .hover\:bg-\[\#F3F6F5\]:hover,
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .hover\:bg-\[\#EEF2F0\]:hover {
   background-color: #20312E !important;
 }
-.admin-shell.admin-theme-dark .hover\:text-\[\#111827\]:hover {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) .hover\:text-\[\#111827\]:hover {
   color: var(--color-text-primary) !important;
 }
-.admin-shell.admin-theme-dark input,
-.admin-shell.admin-theme-dark select,
-.admin-shell.admin-theme-dark textarea {
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) input,
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) select,
+:is(.admin-shell.admin-theme-dark, .client-shell.client-theme-dark) textarea {
   color-scheme: dark;
 }
 
 @media (max-width: 1023px) {
-  .admin-shell .recharts-responsive-container {
+  .admin-shell .recharts-responsive-container,
+  .client-shell .recharts-responsive-container {
     min-width: 0 !important;
   }
 }
 
 /* Prevent sticky hover states on touch devices */
 @media (hover: none) {
-  .admin-shell tr:hover,
-  .admin-shell button:hover,
-  .admin-shell a:hover {
+  :is(.admin-shell, .client-shell) tr:hover,
+  :is(.admin-shell, .client-shell) button:hover,
+  :is(.admin-shell, .client-shell) a:hover {
     transform: none;
   }
 }
