@@ -2,7 +2,8 @@ import { useState, useEffect, useCallback, useMemo } from 'react'
 import { BarChart3, TrendingUp, Users, Eye } from 'lucide-react'
 import PageHeader from '../../components/ui/PageHeader'
 import StatsCard from '../../components/cards/StatsCard'
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts'
+import ChartContainer from '../../components/ui/ChartContainer'
 import analyticsService from '../../services/analytics.service'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -98,7 +99,7 @@ export default function AdminAnalyticsPage() {
               </p>
             </div>
           ) : (
-            <ResponsiveContainer width="100%" height="100%">
+            <ChartContainer>
               <AreaChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E4E8E6" />
                 <XAxis dataKey="label" stroke="#6B7280" fontSize={12} />
@@ -107,7 +108,7 @@ export default function AdminAnalyticsPage() {
                 <Area type="monotone" dataKey="visits" name="Visits" stroke="#15423B" fill="#15423B" fillOpacity={0.12} strokeWidth={2.5} />
                 <Area type="monotone" dataKey="conversions" name="Conversions" stroke="#EA580C" fill="#EA580C" fillOpacity={0.12} strokeWidth={2.5} />
               </AreaChart>
-            </ResponsiveContainer>
+            </ChartContainer>
           )}
         </div>
       </div>

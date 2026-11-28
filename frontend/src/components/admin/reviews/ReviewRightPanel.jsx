@@ -3,10 +3,11 @@ import {
   BarChart3, Tag, User, Mail, Building2, Star, Clock, ExternalLink,
 } from 'lucide-react'
 import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip, Cell,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell,
 } from 'recharts'
 import { cn } from '../../../utils/cn'
 import Badge from '../../ui/Badge'
+import ChartContainer from '../../ui/ChartContainer'
 
 const BAR_COLORS = ['#15423B', '#EA580C', '#16A34A', '#2563EB', '#D97706']
 
@@ -20,40 +21,38 @@ function RatingChart({ data }) {
   }
 
   return (
-    <div className="h-[180px]">
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-          <CartesianGrid stroke="#E4E8E6" strokeDasharray="3 3" vertical={false} />
-          <XAxis
-            dataKey="name"
-            tick={{ fill: '#6B7280', fontSize: 12 }}
-            axisLine={false}
-            tickLine={false}
-          />
-          <YAxis
-            tick={{ fill: '#6B7280', fontSize: 12 }}
-            axisLine={false}
-            tickLine={false}
-            allowDecimals={false}
-          />
-          <Tooltip
-            contentStyle={{
-              background: '#FFFFFF',
-              border: '1px solid #E4E8E6',
-              borderRadius: '12px',
-              color: '#111827',
-              fontSize: '13px',
-              boxShadow: '0 8px 24px rgba(17,24,39,0.08)',
-            }}
-          />
-          <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={40}>
-            {data.map((_, idx) => (
-              <Cell key={idx} fill={BAR_COLORS[idx % BAR_COLORS.length]} />
-            ))}
-          </Bar>
-        </BarChart>
-      </ResponsiveContainer>
-    </div>
+    <ChartContainer className="h-[180px] w-full" height={180}>
+      <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
+        <CartesianGrid stroke="#E4E8E6" strokeDasharray="3 3" vertical={false} />
+        <XAxis
+          dataKey="name"
+          tick={{ fill: '#6B7280', fontSize: 12 }}
+          axisLine={false}
+          tickLine={false}
+        />
+        <YAxis
+          tick={{ fill: '#6B7280', fontSize: 12 }}
+          axisLine={false}
+          tickLine={false}
+          allowDecimals={false}
+        />
+        <Tooltip
+          contentStyle={{
+            background: '#FFFFFF',
+            border: '1px solid #E4E8E6',
+            borderRadius: '12px',
+            color: '#111827',
+            fontSize: '13px',
+            boxShadow: '0 8px 24px rgba(17,24,39,0.08)',
+          }}
+        />
+        <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={40}>
+          {data.map((_, idx) => (
+            <Cell key={idx} fill={BAR_COLORS[idx % BAR_COLORS.length]} />
+          ))}
+        </Bar>
+      </BarChart>
+    </ChartContainer>
   )
 }
 

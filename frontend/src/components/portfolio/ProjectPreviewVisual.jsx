@@ -43,7 +43,7 @@ export default function ProjectPreviewVisual({ project, compact = false, classNa
   return (
     <div
       className={cn(
-        'relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#F1F5F3] p-4 sm:p-5',
+        'relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#F1F5F3] p-3 sm:p-5',
         className,
       )}
     >
@@ -63,15 +63,15 @@ export default function ProjectPreviewVisual({ project, compact = false, classNa
           <span className="h-2 w-2 rounded-full bg-emerald-500" />
         </div>
         <div className="flex min-w-0 items-center gap-1.5 rounded-md bg-[#F3F6F5] px-2.5 py-0.5 text-[11px] font-medium text-[#4B5563]">
-          <Globe strokeWidth={1.75} className="h-3 w-3 shrink-0 text-[#15423B]" />
+          <Globe strokeWidth={1.75} className="h-3 w-3 shrink-0 text-[#0F766E]" />
           <span className="truncate">{host}</span>
         </div>
         <span
           className={cn(
             'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider',
             isMain
-              ? 'bg-[#15423B] text-white'
-              : 'bg-[#E3F5EC] text-[#15423B]',
+              ? 'bg-[#0F766E] text-white'
+              : 'bg-[#E3F5EC] text-[#0F766E]',
           )}
         >
           {isMain ? 'Flagship' : 'Live'}
@@ -79,28 +79,44 @@ export default function ProjectPreviewVisual({ project, compact = false, classNa
       </div>
 
       {/* Center showcase block */}
-      <div className={cn('relative z-10 my-auto', compact ? 'space-y-2.5 py-2' : 'space-y-4 py-4')}>
-        {!compact && (
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#15423B]">
-            {isMain ? (
-              <Sparkles strokeWidth={1.75} className="h-3.5 w-3.5 text-[#EA580C]" />
-            ) : (
-              <Terminal strokeWidth={1.75} className="h-3.5 w-3.5 text-[#15423B]" />
-            )}
-            <span className="truncate">{project?.category || 'Web Application'}</span>
+      <div className={cn('relative z-10 my-auto', compact ? 'space-y-2 py-0.5 sm:space-y-2.5 sm:py-1.5' : 'space-y-4 py-4')}>
+        {!compact ? (
+          <>
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#0F766E]">
+              {isMain ? (
+                <Sparkles strokeWidth={1.75} className="h-3.5 w-3.5 text-[#EA580C]" />
+              ) : (
+                <Terminal strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0F766E]" />
+              )}
+              <span className="truncate">{project?.category || 'Web Application'}</span>
+            </div>
+
+            <div>
+              <h4 className="font-extrabold tracking-tight text-[#111827] text-xl sm:text-2xl">
+                {project?.title}
+              </h4>
+              {project?.tagline && (
+                <p className="mt-1 line-clamp-2 text-xs sm:text-sm text-[#4B5563]">
+                  {project.tagline}
+                </p>
+              )}
+            </div>
+          </>
+        ) : (
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#DCE3DF]/80 bg-white/75 px-3 py-2">
+            <div className="flex min-w-0 items-center gap-2">
+              {isMain ? (
+                <Sparkles strokeWidth={1.75} className="h-3.5 w-3.5 shrink-0 text-[#EA580C]" />
+              ) : (
+                <Terminal strokeWidth={1.75} className="h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
+              )}
+              <span className="truncate text-[11px] font-semibold text-[#374151]">
+                {project?.role || project?.clientName || project?.category || 'Production Web Build'}
+              </span>
+            </div>
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#16A34A]" />
           </div>
         )}
-
-        <div>
-          <h4 className={cn('font-extrabold tracking-tight text-[#111827]', compact ? 'text-base sm:text-lg' : 'text-xl sm:text-2xl')}>
-            {project?.title}
-          </h4>
-          {!compact && project?.tagline && (
-            <p className="mt-1 line-clamp-2 text-xs sm:text-sm text-[#4B5563]">
-              {project.tagline}
-            </p>
-          )}
-        </div>
 
         {metrics.length > 0 && (
           <div className={cn('grid gap-2', compact ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4')}>

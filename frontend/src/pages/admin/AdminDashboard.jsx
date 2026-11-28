@@ -18,7 +18,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
   PieChart,
   Pie,
   Cell,
@@ -26,6 +25,7 @@ import {
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import Badge from '../../components/ui/Badge'
+import ChartContainer from '../../components/ui/ChartContainer'
 import dashboardService from '../../services/dashboard.service'
 import projectRequestService from '../../services/projectRequest.service'
 import messageService from '../../services/message.service'
@@ -382,7 +382,6 @@ export default function AdminDashboard() {
           </div>
         </div>
       </motion.div>
-
       <div className="grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-4">
         {statCards.map((stat, index) => {
           const iconBg = [
@@ -426,7 +425,7 @@ export default function AdminDashboard() {
           </div>
           <div className="h-[320px]">
             {chartData.length > 0 ? (
-              <ResponsiveContainer width="100%" height="100%">
+              <ChartContainer>
                 <AreaChart data={chartData}>
                   <defs>
                     <linearGradient id="meetingGradient" x1="0" y1="0" x2="0" y2="1">
@@ -449,7 +448,7 @@ export default function AdminDashboard() {
                   />
                   <Area type="monotone" dataKey="meetings" stroke="#15423B" strokeWidth={2.5} fill="url(#meetingGradient)" />
                 </AreaChart>
-              </ResponsiveContainer>
+              </ChartContainer>
             ) : (
               <div className="flex h-full items-center justify-center text-sm text-[#6B7280]">No data available</div>
             )}
@@ -468,7 +467,7 @@ export default function AdminDashboard() {
           </div>
           <div className="h-52">
             {pieData.length > 0 ? (
-              <ResponsiveContainer width="100%" height="100%">
+              <ChartContainer>
                 <PieChart>
                   <Pie data={pieData} cx="50%" cy="50%" innerRadius={55} outerRadius={80} paddingAngle={4} dataKey="value">
                     {pieData.map((entry) => (
@@ -476,7 +475,7 @@ export default function AdminDashboard() {
                     ))}
                   </Pie>
                 </PieChart>
-              </ResponsiveContainer>
+              </ChartContainer>
             ) : (
               <div className="flex h-full items-center justify-center text-sm text-[#6B7280]">No data</div>
             )}

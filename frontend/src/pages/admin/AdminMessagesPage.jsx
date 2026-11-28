@@ -17,13 +17,13 @@ import {
   XAxis,
   YAxis,
   Tooltip,
-  ResponsiveContainer,
   CartesianGrid,
 } from 'recharts'
 import toast from 'react-hot-toast'
 import Avatar from '../../components/ui/Avatar'
 import Badge from '../../components/ui/Badge'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
+import ChartContainer from '../../components/ui/ChartContainer'
 import useSocket from '../../hooks/useSocket'
 import messageService from '../../services/message.service'
 import serviceService from '../../services/service.service'
@@ -446,7 +446,7 @@ export default function AdminMessagesPage() {
           {!monthlyLoading && monthlyData.length === 0 ? (
             <div className="flex h-full items-center justify-center text-sm text-text-muted">No data yet</div>
           ) : (
-            <ResponsiveContainer width="100%" height="100%">
+            <ChartContainer>
               <BarChart data={monthlyData} margin={{ top: 12, right: 12, left: -18, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E4E8E6" />
                 <XAxis dataKey="month" tick={{ fill: '#6B7280', fontSize: 11 }} stroke="#E4E8E6" />
@@ -458,7 +458,7 @@ export default function AdminMessagesPage() {
                 />
                 <Bar dataKey="messages" name="Messages" fill="#15423B" radius={[6, 6, 0, 0]} />
               </BarChart>
-            </ResponsiveContainer>
+            </ChartContainer>
           )}
         </div>
       </motion.div>
@@ -560,13 +560,13 @@ export default function AdminMessagesPage() {
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="shrink-0 rounded-btn p-2 transition hover:bg-[#F1F4F2] active:scale-95 md:hidden"
+
                   >
                     <ArrowLeft className="h-5 w-5 text-text-muted" />
                   </button>
                   <Avatar name={selectedDetail.name} size="md" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold text-[#111827]">{selectedDetail.name}</p>
+
                     <p className="truncate text-xs text-text-secondary">{selectedDetail.email}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -577,14 +577,14 @@ export default function AdminMessagesPage() {
                     </span>
                     <button
                       onClick={handleMarkRead}
-                      className="rounded-btn p-2 text-text-muted transition hover:bg-[#F1F4F2] hover:text-[#111827] active:scale-95"
+
                       title="Mark as read"
                     >
                       <MailOpen className="h-4 w-4" />
                     </button>
                     <button
                       onClick={handleArchive}
-                      className="rounded-btn p-2 text-text-muted transition hover:bg-[#F1F4F2] hover:text-[#111827] active:scale-95"
+
                       title="Archive"
                     >
                       <Archive className="h-4 w-4" />
@@ -637,13 +637,13 @@ export default function AdminMessagesPage() {
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSendReply()}
-                      className="min-w-0 flex-1 rounded-btn border border-border bg-[#F6F7F5] px-4 py-2.5 text-sm text-[#111827] placeholder:text-text-muted outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20 sm:px-5 sm:py-3"
+
                     />
                     <button
                       type="button"
                       onClick={handleSendReply}
                       disabled={sending || !replyText.trim()}
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#15423B] text-white transition hover:bg-[#111827] active:scale-95 disabled:opacity-50 sm:h-11 sm:w-11"
+
                     >
                       {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send strokeWidth={1.75} className="h-4 w-4" />}
                     </button>

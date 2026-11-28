@@ -38,21 +38,21 @@ export default function Pricing() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, ease: 'easeInOut' }}
-        className="mb-16 text-center"
+        className="mb-8 text-center sm:mb-16"
         
       >
-        <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#15423B]">
+        <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#0F766E]">
           Pricing
         </span>
-        <h2 className="mb-6 text-2xl font-bold text-[#111827] sm:text-[32px] lg:text-[40px]">
-          Plans Built for <span className="text-[#15423B]">Every Stage</span>
+        <h2 className="mb-3 text-2xl font-bold text-[#111827] sm:mb-6 sm:text-[32px] lg:text-[40px]">
+          Plans Built for <span className="text-[#0F766E]">Every Stage</span>
         </h2>
-        <p className="mx-auto max-w-2xl text-base leading-[160%] text-[#4B5563] sm:text-lg">
+        <p className="mx-auto max-w-2xl text-sm leading-[160%] text-[#4B5563] sm:text-lg">
           Transparent pricing with no hidden fees. Choose the plan that fits your ambition.
         </p>
       </motion.div>
 
-      <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-3 lg:gap-8">
         {plans.map((plan, i) => (
           <motion.div
             key={plan.name}
@@ -60,10 +60,10 @@ export default function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: i * 0.1, ease: 'easeInOut' }}
-            className={`relative rounded-[24px] border p-8 transition-all duration-300 ${
+            className={`relative rounded-2xl border p-5 transition-all duration-300 sm:rounded-[24px] sm:p-8 ${
               plan.highlighted
-                ? 'border-[#143D36] bg-[#143D36] text-white shadow-[0_24px_54px_rgba(20,61,54,0.22)] lg:scale-105'
-                : 'border-[#E4E8E6] bg-white text-[#111827] shadow-sm hover:border-[#15423B]/40 hover:shadow-md'
+                ? 'border-[#A7DFC6] bg-gradient-to-br from-[#E7F5EE] via-[#F2F8F4] to-[#FFFFFF] text-[#111827] shadow-[0_22px_50px_rgba(15,118,110,0.12)] lg:scale-105'
+                : 'border-[#E4E8E6] bg-white text-[#111827] shadow-sm hover:border-[#0F766E]/35 hover:shadow-md'
             }`}
           >
             {plan.highlighted && (
@@ -71,25 +71,25 @@ export default function Pricing() {
                 Most Popular
               </span>
             )}
-            <h3 className={`mb-2 text-xl font-bold ${plan.highlighted ? 'text-white' : 'text-[#111827]'}`}>{plan.name}</h3>
-            <p className={`mb-6 text-sm ${plan.highlighted ? 'text-white/75' : 'text-[#4B5563]'}`}>{plan.description}</p>
-            <div className="mb-8">
-              <span className="text-2xl font-extrabold sm:text-3xl lg:text-4xl">{plan.price}</span>
-              {plan.period && <span className={plan.highlighted ? 'text-white/70' : 'text-[#6B7280]'}>{plan.period}</span>}
+            <h3 className="mb-1.5 text-lg font-bold text-[#111827] sm:mb-2 sm:text-xl">{plan.name}</h3>
+            <p className="mb-4 text-sm text-[#4B5563] sm:mb-6">{plan.description}</p>
+            <div className="mb-5 sm:mb-8">
+              <span className="text-2xl font-extrabold text-[#111827] sm:text-3xl lg:text-4xl">{plan.price}</span>
+              {plan.period && <span className="text-sm text-[#6B7280] sm:text-base">{plan.period}</span>}
             </div>
-            <ul className="mb-8 space-y-4">
+            <ul className="mb-6 space-y-2.5 sm:mb-8 sm:space-y-4">
               {plan.features.map((feature) => (
-                <li key={feature} className={`flex items-center gap-3 text-sm ${plan.highlighted ? 'text-white/90' : 'text-[#4B5563]'}`}>
-                  <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${plan.highlighted ? 'bg-white/15' : 'bg-[#E3F5EC]'}`}>
-                    <Check strokeWidth={2} className={`h-3 w-3 ${plan.highlighted ? 'text-[#86EFAC]' : 'text-[#15803D]'}`} />
+                <li key={feature} className="flex items-center gap-3 text-sm text-[#4B5563]">
+                  <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${plan.highlighted ? 'border border-[#BBE5D0] bg-white' : 'bg-[#E3F5EC]'}`}>
+                    <Check strokeWidth={2} className="h-3 w-3 text-[#0F766E]" />
                   </div>
                   {feature}
                 </li>
               ))}
             </ul>
             <Button
-              variant={plan.highlighted ? 'secondary' : 'primary'}
-              className={`w-full ${plan.highlighted ? '!border-white/20 !bg-white !text-[#111827] hover:!bg-[#E3F5EC]' : ''}`}
+              variant="primary"
+              className="w-full"
             >
               {plan.price === 'Custom' ? 'Contact Sales' : 'Get Started'}
             </Button>

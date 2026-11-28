@@ -11,14 +11,14 @@ const sizeClasses = {
 }
 
 const variants = {
-  primary: 'bg-[#111827] text-white shadow-[0_8px_22px_rgba(17,24,39,0.16)] hover:bg-[#15423B]',
-  secondary: 'border border-[#D7DDD9] bg-white text-[#111827] hover:border-[#15423B]/40 hover:bg-[#F3F6F5]',
+  primary: 'bg-[#111827] text-white shadow-[0_8px_22px_rgba(17,24,39,0.16)] hover:bg-[#0F766E]',
+  secondary: 'border border-[#D7DDD9] bg-white text-[#111827] hover:border-[#0F766E]/45 hover:bg-[#F3F8F5]',
   ghost: 'text-text-secondary hover:bg-black/5 hover:text-[#111827]',
   outline: 'border border-[#D7DDD9] bg-transparent text-[#111827] hover:bg-black/5',
   danger: 'bg-danger text-white hover:opacity-90',
-  nav: 'bg-[#111827] text-white shadow-[0_6px_18px_rgba(17,24,39,0.15)] hover:bg-[#15423B]',
-  light: 'bg-[#15423B] text-white shadow-[0_6px_18px_rgba(21,66,59,0.2)] hover:bg-[#0F312C]',
-  lightOutline: 'border border-[#D7DDD9] bg-white text-[#111827] hover:bg-[#F3F6F5]',
+  nav: 'bg-[#111827] text-white shadow-[0_6px_18px_rgba(17,24,39,0.15)] hover:bg-[#0F766E]',
+  light: 'bg-[#0F766E] text-white shadow-[0_6px_18px_rgba(15,118,110,0.2)] hover:bg-[#0D625B]',
+  lightOutline: 'border border-[#D7DDD9] bg-white text-[#111827] hover:bg-[#F3F8F5]',
 }
 
 export default function Button({

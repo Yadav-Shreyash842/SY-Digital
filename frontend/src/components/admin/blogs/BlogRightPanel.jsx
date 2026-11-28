@@ -3,10 +3,11 @@ import {
   BarChart3, Tag, User, Clock, Eye, Star, ExternalLink,
 } from 'lucide-react'
 import {
-  PieChart, Pie, Cell, ResponsiveContainer, Tooltip,
+  PieChart, Pie, Cell, Tooltip,
 } from 'recharts'
 import { cn } from '../../../utils/cn'
 import Badge from '../../ui/Badge'
+import ChartContainer from '../../ui/ChartContainer'
 
 const RADIAN = Math.PI / 180
 
@@ -35,8 +36,8 @@ function CategoryChart({ data }) {
   }
 
   return (
-    <div className="h-[180px]">
-      <ResponsiveContainer width="100%" height="100%">
+    <div>
+      <ChartContainer className="h-[180px] w-full" height={180}>
         <PieChart>
           <Pie
             data={data}
@@ -64,7 +65,7 @@ function CategoryChart({ data }) {
             }}
           />
         </PieChart>
-      </ResponsiveContainer>
+      </ChartContainer>
       <div className="mt-2 flex flex-wrap justify-center gap-3">
         {data.map((entry, idx) => (
           <div key={entry.name} className="flex items-center gap-1.5">
