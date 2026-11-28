@@ -36,7 +36,7 @@ export default function Dropdown({ trigger, items = [], isOpen, onClose, align =
                 type="button"
                 role="menuitem"
                 onClick={() => { item.onClick?.(); onClose?.() }}
-                className="flex w-full items-center gap-3 px-4 py-3 text-sm text-text-secondary transition-colors hover:bg-white/5 hover:text-white"
+                className="flex w-full items-center gap-3 px-4 py-3 text-sm text-text-secondary transition-colors hover:bg-secondary-card hover:text-text-primary"
               >
                 {item.icon && <item.icon strokeWidth={1.75} className="h-4 w-4" />}
                 {item.label}

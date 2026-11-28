@@ -26,7 +26,7 @@ export default function PortfolioFilters({
           value={searchValue}
           onChange={(e) => onSearchChange?.(e.target.value)}
           placeholder="Search projects by title, technology, or industry..."
-          className="h-14 w-full rounded-input border border-border bg-input-bg pl-13 pr-5 text-base text-white placeholder:text-text-muted transition-all duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="h-14 w-full rounded-input border border-[#E4E8E6] bg-white pl-13 pr-5 text-base text-[#111827] placeholder:text-text-muted transition-all duration-300 focus:border-[#15423B] focus:outline-none focus:ring-2 focus:ring-[#15423B]/15"
         />
       </div>
 
@@ -39,8 +39,8 @@ export default function PortfolioFilters({
             className={cn(
               'flex h-12 shrink-0 items-center rounded-full border px-5.5 text-sm font-semibold transition-all duration-200',
               activeCategory === cat
-                ? 'border-primary bg-primary text-white shadow-[0_4px_14px_rgba(139,92,246,0.35)]'
-                : 'border-border bg-card-bg/75 text-text-muted hover:border-white/15 hover:text-white',
+                ? 'border-[#15423B] bg-[#15423B] text-white shadow-sm'
+                : 'border-[#E4E8E6] bg-white text-[#4B5563] hover:border-[#15423B]/40 hover:text-[#111827]',
             )}
           >
             {cat}

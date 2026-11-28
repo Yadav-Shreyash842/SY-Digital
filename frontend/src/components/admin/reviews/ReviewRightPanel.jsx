@@ -8,7 +8,7 @@ import {
 import { cn } from '../../../utils/cn'
 import Badge from '../../ui/Badge'
 
-const BAR_COLORS = ['#EF4444', '#3B82F6', '#22C55E', '#F59E0B', '#EF4444']
+const BAR_COLORS = ['#15423B', '#EA580C', '#16A34A', '#2563EB', '#D97706']
 
 function RatingChart({ data }) {
   if (!data || data.length === 0) {
@@ -23,26 +23,27 @@ function RatingChart({ data }) {
     <div className="h-[180px]">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-          <CartesianGrid stroke="rgba(255,255,255,0.04)" strokeDasharray="3 3" vertical={false} />
+          <CartesianGrid stroke="#E4E8E6" strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="name"
-            tick={{ fill: '#94A3B8', fontSize: 12 }}
+            tick={{ fill: '#6B7280', fontSize: 12 }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
-            tick={{ fill: '#94A3B8', fontSize: 12 }}
+            tick={{ fill: '#6B7280', fontSize: 12 }}
             axisLine={false}
             tickLine={false}
             allowDecimals={false}
           />
           <Tooltip
             contentStyle={{
-              background: 'rgba(15,23,42,0.96)',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: '#FFFFFF',
+              border: '1px solid #E4E8E6',
               borderRadius: '12px',
-              color: '#fff',
+              color: '#111827',
               fontSize: '13px',
+              boxShadow: '0 8px 24px rgba(17,24,39,0.08)',
             }}
           />
           <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={40}>
@@ -58,13 +59,13 @@ function RatingChart({ data }) {
 
 function QuickInfoRow({ icon: Icon, label, value }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-white/[0.03] px-4 py-3">
-      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5">
-        <Icon strokeWidth={1.75} className="h-4 w-4 text-text-muted" />
+    <div className="flex items-center gap-3 rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
+      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white">
+        <Icon strokeWidth={1.75} className="h-4 w-4 text-[#15423B]" />
       </div>
       <div>
         <p className="text-xs text-text-muted">{label}</p>
-        <p className="text-sm font-medium text-white">{value}</p>
+        <p className="text-sm font-medium text-[#111827]">{value}</p>
       </div>
     </div>
   )
@@ -103,7 +104,7 @@ export default function ReviewRightPanel({ review, ratingDistribution }) {
         <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
           Preview
         </p>
-        <h3 className="text-lg font-bold text-white">
+        <h3 className="text-lg font-bold text-[#111827]">
           {review ? review.clientName : 'Review Overview'}
         </h3>
       </motion.div>
@@ -114,7 +115,7 @@ export default function ReviewRightPanel({ review, ratingDistribution }) {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
-          className="overflow-hidden rounded-[20px] border border-white/10 bg-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+          className="overflow-hidden rounded-[20px] border border-border bg-white shadow-sm"
         >
           <div className={cn('space-y-4 p-5')}>
             <div className="flex items-start gap-4">
@@ -125,14 +126,14 @@ export default function ReviewRightPanel({ review, ratingDistribution }) {
                   className="h-12 w-12 flex-shrink-0 rounded-full object-cover"
                 />
               ) : (
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/20 text-lg font-bold text-primary">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#E3F5EC] text-lg font-bold text-[#15423B]">
                   {review.clientName?.charAt(0)?.toUpperCase() || 'R'}
                 </div>
               )}
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h4 className="text-lg font-bold text-white">{review.clientName}</h4>
+                    <h4 className="text-lg font-bold text-[#111827]">{review.clientName}</h4>
                     <p className="text-xs text-text-muted">{review.clientEmail}</p>
                   </div>
                   <Badge variant={review.status === 'approved' ? 'success' : review.status === 'rejected' ? 'danger' : 'warning'}>
@@ -164,7 +165,7 @@ export default function ReviewRightPanel({ review, ratingDistribution }) {
 
             <a
               href="#"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-white/10"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-[#F6F7F5] px-4 py-2.5 text-sm font-semibold text-[#111827] transition-all hover:bg-[#EAEEEC]"
             >
               <ExternalLink strokeWidth={1.75} className="h-4 w-4" />
               View full review
@@ -172,8 +173,8 @@ export default function ReviewRightPanel({ review, ratingDistribution }) {
           </div>
         </motion.div>
       ) : (
-        <div className="rounded-[20px] border border-white/10 bg-white/5 p-6 text-center shadow-[0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5">
+        <div className="rounded-[20px] border border-border bg-white p-6 text-center shadow-sm">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F6F7F5]">
             <BarChart3 strokeWidth={1.75} className="h-6 w-6 text-text-muted" />
           </div>
           <p className="text-sm text-text-muted">Select a review from the table to preview its details.</p>
@@ -184,13 +185,13 @@ export default function ReviewRightPanel({ review, ratingDistribution }) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.08, ease: 'easeInOut' }}
-        className="rounded-[20px] border border-white/10 bg-white/5 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+        className="rounded-[20px] border border-border bg-white p-5 shadow-sm"
       >
         <div className="mb-4 flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-primary/20">
-            <BarChart3 strokeWidth={1.75} className="h-4 w-4 text-primary" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E3F5EC]">
+            <BarChart3 strokeWidth={1.75} className="h-4 w-4 text-[#15423B]" />
           </div>
-          <p className="text-sm font-semibold text-white">Rating Distribution</p>
+          <p className="text-sm font-semibold text-[#111827]">Rating Distribution</p>
         </div>
         <RatingChart data={ratingDistribution} />
       </motion.div>
@@ -201,9 +202,9 @@ export default function ReviewRightPanel({ review, ratingDistribution }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.12, ease: 'easeInOut' }}
-          className="space-y-3 rounded-[20px] border border-white/10 bg-white/5 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+          className="space-y-3 rounded-[20px] border border-border bg-white p-5 shadow-sm"
         >
-          <p className="mb-3 text-sm font-semibold text-white">Quick Info</p>
+          <p className="mb-3 text-sm font-semibold text-[#111827]">Quick Info</p>
           <QuickInfoRow icon={User} label="Client" value={review.clientName} />
           <QuickInfoRow icon={Mail} label="Email" value={review.clientEmail} />
           {review.company && <QuickInfoRow icon={Building2} label="Company" value={review.company} />}

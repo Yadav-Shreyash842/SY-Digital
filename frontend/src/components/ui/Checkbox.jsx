@@ -1,6 +1,6 @@
 import { cn } from '../../utils/cn'
 
-export default function Checkbox({ label, className = '', theme = 'dark', id, ...props }) {
+export default function Checkbox({ label, className = '', id, ...props }) {
   const inputId = id || label?.toLowerCase().replace(/\s+/g, '-')
 
   return (
@@ -8,11 +8,11 @@ export default function Checkbox({ label, className = '', theme = 'dark', id, ..
       <input
         id={inputId}
         type="checkbox"
-        className="h-5 w-5 rounded-md border-white/20 bg-white/5 text-primary focus:ring-2 focus:ring-primary/30 focus:ring-offset-0"
+        className="h-5 w-5 rounded-md border-border bg-white text-primary accent-[#15423B] focus:ring-2 focus:ring-primary/20 focus:ring-offset-0"
         {...props}
       />
       {label && (
-        <span className={cn('text-sm', theme === 'dark' ? 'text-text-secondary' : 'text-gray-600')}>
+        <span className="text-sm text-text-secondary">
           {label}
         </span>
       )}

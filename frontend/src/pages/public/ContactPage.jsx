@@ -44,18 +44,18 @@ export default function ContactPage() {
         <div className="grid gap-12 lg:grid-cols-5">
           <div className="lg:col-span-2 space-y-6">
             {contactInfo.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex items-start gap-4 rounded-[24px] border border-white/8 bg-card-bg p-6">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/20">
-                  <Icon strokeWidth={1.75} className="h-6 w-6 text-primary" />
+              <div key={label} className="flex items-start gap-4 rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E3F5EC]">
+                  <Icon strokeWidth={1.75} className="h-6 w-6 text-[#15423B]" />
                 </div>
                 <div>
-                  <p className="text-sm text-text-muted">{label}</p>
-                  <p className="font-semibold">{value}</p>
+                  <p className="text-sm text-[#6B7280]">{label}</p>
+                  <p className="font-semibold text-[#111827]">{value}</p>
                 </div>
               </div>
             ))}
           </div>
-          <form onSubmit={handleSubmit(onSubmit)} className="lg:col-span-3 space-y-5 rounded-[24px] border border-white/8 bg-card-bg p-8">
+          <form onSubmit={handleSubmit(onSubmit)} className="lg:col-span-3 space-y-5 rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm">
             <div className="grid gap-5 sm:grid-cols-2">
               <Input label="First Name" placeholder="John" error={errors.firstName?.message} {...register('firstName', { required: 'Required' })} />
               <Input label="Last Name" placeholder="Doe" error={errors.lastName?.message} {...register('lastName', { required: 'Required' })} />

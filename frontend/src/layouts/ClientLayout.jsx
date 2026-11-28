@@ -19,10 +19,10 @@ const sections = [
 
 function SidebarContent({ onClose, onLogout }) {
   return (
-    <div className="flex h-full flex-col bg-sidebar-bg shadow-[0_35px_90px_rgba(0,0,0,0.35)]">
-      <div className="flex h-[90px] items-center justify-between border-b border-border px-6">
-        <Logo light />
-        <span className="rounded-btn border border-border bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-text-muted">
+    <div className="flex h-full flex-col border-r border-border bg-white text-text-primary">
+      <div className="flex h-[88px] items-center justify-between border-b border-border px-6">
+        <Logo />
+        <span className="rounded-full border border-[#BBE5D0] bg-[#E3F5EC] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#15423B]">
           Client
         </span>
       </div>
@@ -30,8 +30,8 @@ function SidebarContent({ onClose, onLogout }) {
       <div className="flex-1 overflow-y-auto px-4 py-5">
         {sections.map((section) => (
           <div key={section.title} className="mb-6">
-            <p className="mb-3 text-xs uppercase tracking-[0.2em] text-white/35">{section.title}</p>
-            <div className="space-y-2">
+            <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-[0.2em] text-text-muted">{section.title}</p>
+            <div className="space-y-1.5">
               {section.items.map(({ icon: Icon, label, to }) => (
                 <NavLink
                   key={to}
@@ -39,14 +39,14 @@ function SidebarContent({ onClose, onLogout }) {
                   end={to === '/client'}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `group flex items-center gap-3 rounded-btn px-4 py-3 text-sm font-medium transition-all duration-300 ${
+                    `group flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
                       isActive
-                        ? 'bg-white/10 text-white shadow-[0_10px_30px_rgba(255,255,255,0.08)]'
-                        : 'text-text-secondary hover:bg-white/5 hover:text-white'
+                        ? 'bg-[#15423B] text-white shadow-sm'
+                        : 'text-text-secondary hover:bg-[#F3F6F5] hover:text-[#111827]'
                     }`
                   }
                 >
-                  <Icon strokeWidth={1.75} className="h-5 w-5 text-text-secondary transition-colors duration-300 group-hover:text-white" />
+                  <Icon strokeWidth={1.75} className="h-5 w-5" />
                   <span>{label}</span>
                 </NavLink>
               ))}
@@ -59,16 +59,16 @@ function SidebarContent({ onClose, onLogout }) {
         <Link
           to="/"
           onClick={onClose}
-          className="flex items-center gap-3 rounded-btn bg-white/5 px-4 py-3 text-sm font-medium text-text-secondary transition hover:bg-white/10 hover:text-white"
+          className="flex items-center gap-3 rounded-xl border border-border bg-[#F6F7F5] px-4 py-2.5 text-sm font-medium text-text-secondary transition hover:bg-[#EEF2F0] hover:text-[#111827]"
         >
-          <LogOut strokeWidth={1.75} className="h-5 w-5" />
+          <LogOut strokeWidth={1.75} className="h-4 w-4" />
           <span>Back to Site</span>
         </Link>
         <button
           onClick={onLogout}
-          className="flex w-full items-center gap-3 rounded-btn bg-danger/10 px-4 py-3 text-sm font-medium text-danger transition hover:bg-danger/20 cursor-pointer"
+          className="flex w-full items-center gap-3 rounded-xl bg-[#FEE2E2] px-4 py-2.5 text-sm font-medium text-[#B91C1C] transition hover:bg-[#FECACA] cursor-pointer"
         >
-          <LogOut strokeWidth={1.75} className="h-5 w-5" />
+          <LogOut strokeWidth={1.75} className="h-4 w-4" />
           <span>Logout</span>
         </button>
       </div>
@@ -89,7 +89,7 @@ export default function ClientLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/8 via-accent-blue/5 to-primary-bg text-white">
+    <div className="min-h-screen bg-primary-bg text-text-primary">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[300px] lg:block">
         <SidebarContent onLogout={handleLogout} />
       </aside>
@@ -101,7 +101,7 @@ export default function ClientLayout() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+              className="fixed inset-0 z-40 bg-black/40 lg:hidden"
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside
@@ -118,22 +118,22 @@ export default function ClientLayout() {
       </AnimatePresence>
 
       <div className="flex min-h-screen flex-col lg:ml-[300px]">
-        <header className="sticky top-0 z-30 border-b border-border bg-sidebar-bg/80 backdrop-blur-xl px-4 py-4 shadow-lg sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-border bg-white/90 backdrop-blur-xl px-4 py-4 shadow-sm sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                className="inline-flex h-12 w-12 items-center justify-center rounded-btn border border-border bg-white/5 text-white transition hover:bg-white/10 lg:hidden cursor-pointer"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-[#F6F7F5] text-text-primary transition hover:bg-[#EEF2F0] lg:hidden cursor-pointer"
                 onClick={() => setMobileOpen(true)}
               >
                 <Menu strokeWidth={1.75} className="h-5 w-5" />
               </button>
               <div className="relative hidden md:block">
-                <Search strokeWidth={1.75} className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-text-muted" />
+                <Search strokeWidth={1.75} className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
                 <input
                   type="search"
                   placeholder="Search the portal..."
-                  className="h-12 w-full max-w-[320px] rounded-input border border-border bg-input-bg px-12 text-sm text-white placeholder:text-text-placeholder outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="h-11 w-full max-w-[320px] rounded-input border border-border bg-[#F6F7F5] pl-11 pr-4 text-sm text-text-primary placeholder:text-text-placeholder outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15"
                 />
               </div>
             </div>
@@ -142,11 +142,11 @@ export default function ClientLayout() {
               <ClientNotificationBell />
               <button
                 type="button"
-                className="inline-flex items-center gap-3 rounded-btn border border-border bg-white/5 px-3 py-2 text-sm text-white transition hover:bg-white/10"
+                className="inline-flex items-center gap-3 rounded-full border border-border bg-[#F6F7F5] px-3 py-1.5 text-sm text-text-primary transition hover:bg-[#EEF2F0]"
               >
-                <Avatar name={userFullName} size="sm" className="!h-10 !w-10" />
+                <Avatar name={userFullName} size="sm" className="!h-9 !w-9" />
                 <div className="hidden sm:block text-left">
-                  <p className="text-sm font-semibold text-white">{userFullName}</p>
+                  <p className="text-sm font-semibold text-text-primary">{userFullName}</p>
                   <p className="text-xs text-text-muted">Client</p>
                 </div>
               </button>

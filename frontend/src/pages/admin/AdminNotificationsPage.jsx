@@ -196,7 +196,7 @@ export default function AdminNotificationsPage() {
         className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
       >
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Notifications</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">Notifications</h1>
           <p className="mt-1 text-sm text-text-muted">
             View and manage system notifications
           </p>
@@ -255,7 +255,7 @@ export default function AdminNotificationsPage() {
       <Modal isOpen={showDelete} onClose={() => setShowDelete(false)} title="Delete Notification" size="md">
         <div className="space-y-4">
           <p className="text-sm text-text-secondary">
-            Are you sure you want to delete "<span className="font-semibold text-white">{selected?.title}</span>"? This action cannot be undone.
+            Are you sure you want to delete "<span className="font-semibold text-[#111827]">{selected?.title}</span>"? This action cannot be undone.
           </p>
           <div className="flex justify-end gap-3 pt-2">
             <Button variant="outline" onClick={() => setShowDelete(false)}>Cancel</Button>

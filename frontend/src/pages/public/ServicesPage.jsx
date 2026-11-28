@@ -45,7 +45,7 @@ export default function ServicesPage() {
         {loading ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="rounded-[20px] border border-white/8 bg-card-bg p-8">
+              <div key={i} className="rounded-[20px] border border-[#E4E8E6] bg-white p-8 shadow-sm">
                 <Skeleton className="mb-6 h-14 w-14 rounded-2xl" />
                 <Skeleton className="mb-3 h-5 w-1/2" />
                 <Skeleton className="mb-2 h-4 w-full" />

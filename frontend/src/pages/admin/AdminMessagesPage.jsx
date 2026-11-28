@@ -357,8 +357,8 @@ export default function AdminMessagesPage() {
     const isClient = item.sender === 'client'
     const justify = isClient ? 'justify-start' : 'justify-end'
     const bubbleColor = isClient
-      ? 'border-white/10 bg-white/5'
-      : 'border-primary/20 bg-primary/15'
+      ? 'border-[#E4E8E6] bg-[#F6F7F5]'
+      : 'border-[#BBE5D0] bg-[#E3F5EC]'
     const bubbleRounded = item.isFirst && item.isLast
       ? 'rounded-btn'
       : item.isFirst
@@ -376,14 +376,14 @@ export default function AdminMessagesPage() {
           {item.isFirst && (
             <div className={`flex items-center gap-1.5 mb-1 ${isClient ? 'justify-start' : 'justify-end'}`}>
               {isClient && <Avatar name={item.senderName} size="sm" />}
-              <span className={`text-xs font-medium ${isClient ? 'text-text-secondary' : 'text-primary'}`}>
+              <span className={`text-xs font-medium ${isClient ? 'text-text-secondary' : 'text-[#15423B]'}`}>
                 {item.senderName}
               </span>
-              {!isClient && <CheckCheck className="h-3 w-3 text-primary" />}
+              {!isClient && <CheckCheck className="h-3 w-3 text-[#15423B]" />}
             </div>
           )}
           <div className={`${roundedClass} border ${bubbleColor} px-4 py-2.5`}>
-            <p className="text-sm leading-6 text-text-primary whitespace-pre-wrap">{item.text}</p>
+            <p className="text-sm leading-6 text-[#111827] whitespace-pre-wrap">{item.text}</p>
           </div>
           {item.isLast && (
             <div className={`flex mt-0.5 ${isClient ? 'justify-start' : 'justify-end'}`}>
@@ -404,9 +404,9 @@ export default function AdminMessagesPage() {
       >
         <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <p className="text-sm uppercase tracking-[0.32em] text-primary">Communications</p>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">Messages</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-text-secondary">
+            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#15423B]">Communications</p>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl lg:text-4xl">Messages</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-text-secondary">
               Chat portal for client conversations. Select a conversation to view and reply.
             </p>
           </div>
@@ -433,11 +433,11 @@ export default function AdminMessagesPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.05 }}
-        className="hidden rounded-card border border-border bg-card-bg shadow-md md:block"
+        className="hidden rounded-card border border-border bg-card-bg shadow-sm md:block"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <p className="text-sm font-semibold text-white">Messages per month</p>
+            <p className="text-sm font-semibold text-[#111827]">Messages per month</p>
             <p className="text-xs text-text-muted">12-month message volume</p>
           </div>
           {monthlyLoading && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
@@ -448,15 +448,15 @@ export default function AdminMessagesPage() {
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthlyData} margin={{ top: 12, right: 12, left: -18, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                <XAxis dataKey="month" tick={{ fill: '#94a3b8', fontSize: 11 }} stroke="rgba(255,255,255,0.08)" />
-                <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} stroke="rgba(255,255,255,0.08)" allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4E8E6" />
+                <XAxis dataKey="month" tick={{ fill: '#6B7280', fontSize: 11 }} stroke="#E4E8E6" />
+                <YAxis tick={{ fill: '#6B7280', fontSize: 11 }} stroke="#E4E8E6" allowDecimals={false} />
                 <Tooltip
-                  cursor={{ fill: 'rgba(255,255,255,0.04)' }}
-                  contentStyle={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, fontSize: 12 }}
-                  labelStyle={{ color: '#fff' }}
+                  cursor={{ fill: 'rgba(21,66,59,0.06)' }}
+                  contentStyle={{ background: '#FFFFFF', border: '1px solid #E4E8E6', borderRadius: 12, fontSize: 12, color: '#111827', boxShadow: '0 8px 24px rgba(17,24,39,0.08)' }}
+                  labelStyle={{ color: '#111827', fontWeight: 600 }}
                 />
-                <Bar dataKey="messages" name="Messages" fill="#ef4444" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="messages" name="Messages" fill="#15423B" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -467,7 +467,7 @@ export default function AdminMessagesPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.05 }}
-        className="overflow-hidden rounded-card border border-border bg-card-bg shadow-md"
+        className="overflow-hidden rounded-card border border-border bg-card-bg shadow-sm"
       >
         <div className="flex h-[calc(100vh-220px)] min-h-[500px]">
           <div className={`w-full flex-shrink-0 border-r border-border md:w-[380px] ${mobileShowChat ? 'hidden md:flex' : 'flex'} flex-col`}>
@@ -479,14 +479,14 @@ export default function AdminMessagesPage() {
                   placeholder="Search conversations..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="h-12 w-full rounded-input border border-border bg-card-bg pl-11 pr-4 text-sm text-white placeholder:text-text-muted outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="h-12 w-full rounded-input border border-border bg-[#F6F7F5] pl-11 pr-4 text-sm text-[#111827] placeholder:text-text-muted outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20"
                 />
               </div>
               <div className="flex gap-2">
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="h-9 flex-1 appearance-none rounded-btn border border-border bg-card-bg px-3 text-xs text-text-secondary outline-none transition focus:border-primary"
+                  className="h-9 flex-1 appearance-none rounded-btn border border-border bg-[#F6F7F5] px-3 text-xs text-[#111827] outline-none transition focus:border-primary focus:bg-white"
                 >
                   <option value="">All Status</option>
                   <option value="unread">Unread</option>
@@ -497,7 +497,7 @@ export default function AdminMessagesPage() {
                 <select
                   value={serviceFilter}
                   onChange={(e) => setServiceFilter(e.target.value)}
-                  className="h-9 flex-1 appearance-none rounded-btn border border-border bg-card-bg px-3 text-xs text-text-secondary outline-none transition focus:border-primary"
+                  className="h-9 flex-1 appearance-none rounded-btn border border-border bg-[#F6F7F5] px-3 text-xs text-[#111827] outline-none transition focus:border-primary focus:bg-white"
                 >
                   <option value="">All Services</option>
                   {services.map((s) => (
@@ -523,19 +523,19 @@ export default function AdminMessagesPage() {
                     key={msg._id}
                     type="button"
                     onClick={() => handleSelect(msg)}
-                    className={`flex w-full items-start gap-3 border-b border-border px-4 py-4 text-left transition hover:bg-white/5 ${
-                      selectedId === msg._id ? 'bg-primary/10 border-l-2 border-l-primary' : ''
+                    className={`flex w-full items-start gap-3 border-b border-border px-4 py-4 text-left transition hover:bg-[#F6F7F5] ${
+                      selectedId === msg._id ? 'bg-[#E3F5EC]/60 border-l-2 border-l-[#15423B]' : ''
                     }`}
                   >
                     <Avatar name={msg.name} size="md" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className={`truncate text-sm ${msg.status === 'unread' ? 'font-bold text-white' : 'font-medium text-text-secondary'}`}>
+                        <p className={`truncate text-sm ${msg.status === 'unread' ? 'font-bold text-[#111827]' : 'font-medium text-[#374151]'}`}>
                           {msg.name}
                         </p>
                         <span className="shrink-0 text-xs text-text-muted">{timeAgo(msg.createdAt)}</span>
                       </div>
-                      <p className={`mt-0.5 truncate text-xs ${msg.status === 'unread' ? 'font-medium text-text-secondary' : 'text-text-muted'}`}>
+                      <p className={`mt-0.5 truncate text-xs ${msg.status === 'unread' ? 'font-medium text-[#374151]' : 'text-text-muted'}`}>
                         {msg.subject}
                       </p>
                       <p className="mt-1 truncate text-xs text-text-muted">
@@ -543,7 +543,7 @@ export default function AdminMessagesPage() {
                       </p>
                     </div>
                     {msg.status === 'unread' && (
-                      <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-primary" />
+                      <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#15423B]" />
                     )}
                   </button>
                 ))
@@ -560,13 +560,13 @@ export default function AdminMessagesPage() {
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="rounded-btn p-2 transition hover:bg-white/10 md:hidden"
+                    className="rounded-btn p-2 transition hover:bg-[#F1F4F2] md:hidden"
                   >
                     <ArrowLeft className="h-5 w-5 text-text-muted" />
                   </button>
                   <Avatar name={selectedDetail.name} size="md" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-white">{selectedDetail.name}</p>
+                    <p className="font-semibold text-[#111827]">{selectedDetail.name}</p>
                     <p className="truncate text-xs text-text-secondary">{selectedDetail.email}</p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -575,14 +575,14 @@ export default function AdminMessagesPage() {
                     </Badge>
                     <button
                       onClick={handleMarkRead}
-                      className="rounded-btn p-2 text-text-muted transition hover:bg-white/10 hover:text-white"
+                      className="rounded-btn p-2 text-text-muted transition hover:bg-[#F1F4F2] hover:text-[#111827]"
                       title="Mark as read"
                     >
                       <MailOpen className="h-4 w-4" />
                     </button>
                     <button
                       onClick={handleArchive}
-                      className="rounded-btn p-2 text-text-muted transition hover:bg-white/10 hover:text-white"
+                      className="rounded-btn p-2 text-text-muted transition hover:bg-[#F1F4F2] hover:text-[#111827]"
                       title="Archive"
                     >
                       <Archive className="h-4 w-4" />
@@ -607,7 +607,7 @@ export default function AdminMessagesPage() {
                     <div className="max-w-full">
                       {/* Subject info */}
                       <div className="mx-auto max-w-md text-center mb-5">
-                        <p className="text-sm font-semibold text-white">{selectedDetail.subject}</p>
+                        <p className="text-sm font-semibold text-[#111827]">{selectedDetail.subject}</p>
                         <p className="mt-1 text-xs text-text-muted">
                           {formatDate(selectedDetail.createdAt)}
                           {selectedDetail.service?.title && <> · {selectedDetail.service.title}</>}
@@ -635,13 +635,13 @@ export default function AdminMessagesPage() {
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSendReply()}
-                      className="flex-1 rounded-btn border border-border bg-card-bg px-5 py-3 text-sm text-white placeholder:text-text-muted outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="flex-1 rounded-btn border border-border bg-[#F6F7F5] px-5 py-3 text-sm text-[#111827] placeholder:text-text-muted outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20"
                     />
                     <button
                       type="button"
                       onClick={handleSendReply}
                       disabled={sending || !replyText.trim()}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white transition hover:brightness-110 disabled:opacity-50"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#15423B] text-white transition hover:bg-[#111827] disabled:opacity-50"
                     >
                       {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send strokeWidth={1.75} className="h-4 w-4" />}
                     </button>

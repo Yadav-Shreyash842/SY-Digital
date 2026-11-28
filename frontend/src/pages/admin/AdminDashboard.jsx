@@ -33,17 +33,17 @@ import notificationService from '../../services/notification.service'
 import useSocket from '../../hooks/useSocket'
 
 const Skeleton = ({ className }) => (
-  <div className={`animate-pulse rounded-[28px] border border-white/10 bg-white/5 ${className}`} />
+  <div className={`animate-pulse rounded-[24px] border border-border bg-white ${className}`} />
 )
 
 const statSkeletons = Array.from({ length: 4 }).map((_, i) => (
   <Skeleton key={i} className="p-6">
     <div className="flex items-center justify-between gap-3">
-      <div className="h-12 w-12 rounded-3xl bg-white/10" />
-      <div className="h-5 w-16 rounded-full bg-white/10" />
+      <div className="h-12 w-12 rounded-2xl bg-[#E5EAE7]" />
+      <div className="h-5 w-16 rounded-full bg-[#E5EAE7]" />
     </div>
-    <div className="mt-6 h-4 w-24 rounded bg-white/10" />
-    <div className="mt-3 h-8 w-28 rounded bg-white/10" />
+    <div className="mt-6 h-4 w-24 rounded bg-[#E5EAE7]" />
+    <div className="mt-3 h-8 w-28 rounded bg-[#E5EAE7]" />
   </Skeleton>
 ))
 
@@ -216,28 +216,28 @@ export default function AdminDashboard() {
         label: 'Total Meetings',
         value: stats?.totalMeetings ?? 0,
         delta: '',
-        tint: 'from-primary to-primary',
+        tint: 'bg-[#E3F5EC] text-[#15803D]',
       },
       {
         icon: Clock,
         label: 'Pending',
         value: stats?.pendingMeetings ?? 0,
         delta: '',
-        tint: 'from-accent-blue to-accent-cyan',
+        tint: 'bg-[#FDECE4] text-[#EA580C]',
       },
       {
         icon: CheckCircle2,
         label: 'Approved',
         value: stats?.approvedMeetings ?? 0,
         delta: '',
-        tint: 'from-primary to-primary',
+        tint: 'bg-[#E6F1FE] text-[#2563EB]',
       },
       {
         icon: CheckCircle2,
         label: 'Completed',
         value: stats?.completedMeetings ?? 0,
         delta: '',
-        tint: 'from-accent-cyan to-accent-blue',
+        tint: 'bg-[#F3ECFE] text-[#7E22CE]',
       },
     ],
     [stats]
@@ -255,11 +255,11 @@ export default function AdminDashboard() {
 
   const pieData = useMemo(() => {
     if (!meetingStatusData?.length) return []
-    const colors = { pending: '#F59E0B', approved: '#EF4444', completed: '#10B981', cancelled: '#EF4444', rejected: '#EF4444' }
+    const colors = { pending: '#D97706', approved: '#15423B', completed: '#16A34A', cancelled: '#DC2626', rejected: '#DC2626' }
     return meetingStatusData.map((d) => ({
       name: d.status.charAt(0).toUpperCase() + d.status.slice(1),
       value: d.total,
-      color: colors[d.status] || '#94a3b8',
+      color: colors[d.status] || '#6B7280',
     }))
   }, [meetingStatusData])
 
@@ -273,13 +273,13 @@ export default function AdminDashboard() {
         >
           <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
             <div>
-              <div className="h-4 w-48 rounded bg-white/10" />
-              <div className="mt-3 h-9 w-80 rounded bg-white/10" />
-              <div className="mt-3 h-5 w-96 rounded bg-white/10" />
+              <div className="h-4 w-48 rounded bg-[#E5EAE7]" />
+              <div className="mt-3 h-9 w-80 rounded bg-[#E5EAE7]" />
+              <div className="mt-3 h-5 w-96 rounded bg-[#E5EAE7]" />
             </div>
             <div className="flex flex-wrap gap-3">
-              <div className="h-11 w-32 rounded-full bg-white/10" />
-              <div className="h-11 w-36 rounded-full bg-white/10" />
+              <div className="h-11 w-32 rounded-full bg-[#E5EAE7]" />
+              <div className="h-11 w-36 rounded-full bg-[#E5EAE7]" />
             </div>
           </div>
         </motion.div>
@@ -293,21 +293,21 @@ export default function AdminDashboard() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.22, ease: 'easeInOut' }}
-          className="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+          className="rounded-[24px] border border-border bg-white p-6 shadow-sm"
         >
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-3xl bg-gradient-to-br from-warning to-orange-400">
-                <FolderKanban strokeWidth={1.75} className="h-5 w-5 text-white" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FEF3C7] text-[#B45309]">
+                <FolderKanban strokeWidth={1.75} className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Action Required</p>
-                <h2 className="text-2xl font-semibold text-white">Pending project requests</h2>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-text-muted">Action Required</p>
+                <h2 className="text-2xl font-semibold text-text-primary">Pending project requests</h2>
               </div>
             </div>
             <Link
               to="/admin/project-requests"
-              className="inline-flex items-center gap-2 rounded-btn bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-full bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#15423B]"
             >
               View all
               <ArrowUpRight strokeWidth={1.75} className="h-4 w-4" />
@@ -315,23 +315,23 @@ export default function AdminDashboard() {
           </div>
           <div className="space-y-4">
             {projectRequests.slice(0, 5).map((req) => (
-              <div key={req._id} className="flex flex-col gap-4 rounded-[24px] border border-white/10 bg-white/5 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div key={req._id} className="flex flex-col gap-4 rounded-[20px] border border-border bg-[#F6F7F5] p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-3">
-                    <p className="truncate font-semibold text-white">{req.title}</p>
+                    <p className="truncate font-semibold text-text-primary">{req.title}</p>
                     <Badge variant="warning">{req.status}</Badge>
                   </div>
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="mt-1 text-sm text-text-secondary">
                     {req.clientName} &middot; {req.category} &middot; {formatDate(req.createdAt)}
                   </p>
                   {req.budget > 0 && (
-                    <p className="mt-1 text-xs text-slate-500">Budget: INR {req.budget.toLocaleString()}</p>
+                    <p className="mt-1 text-xs text-text-muted">Budget: INR {req.budget.toLocaleString()}</p>
                   )}
                 </div>
                 <button
                   onClick={() => handleQuickApprove(req)}
                   disabled={approvingId === req._id}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-success/15 px-5 py-2.5 text-sm font-semibold text-success transition hover:bg-success/25 disabled:opacity-50"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#DCFCE7] px-5 py-2.5 text-sm font-semibold text-[#15803D] transition hover:bg-[#BBF7D0] disabled:opacity-50"
                 >
                   {approvingId === req._id ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -364,9 +364,9 @@ export default function AdminDashboard() {
       >
         <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <p className="text-sm uppercase tracking-[0.32em] text-accent-blue">Admin Dashboard</p>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">Dashboard overview</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#15423B]">Admin Dashboard</p>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl lg:text-4xl">Dashboard overview</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-7 text-[#4B5563]">
               Real-time metrics for meetings, approvals, and team activity.
             </p>
           </div>
@@ -374,7 +374,7 @@ export default function AdminDashboard() {
             <button
               onClick={fetchAll}
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E4E8E6] bg-white px-5 py-2.5 text-sm font-semibold text-[#111827] shadow-sm transition hover:bg-[#F6F7F5] disabled:opacity-50"
             >
               <Loader2 className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
               Refresh
@@ -384,23 +384,31 @@ export default function AdminDashboard() {
       </motion.div>
 
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {statCards.map((stat, index) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: index * 0.06, ease: 'easeInOut' }}
-            className="rounded-[28px] border border-white/10 bg-white/5 p-4 sm:p-6 shadow-[0_20px_60px_rgba(0,0,0,0.22)] backdrop-blur-xl"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <div className={`flex h-12 w-12 items-center justify-center rounded-3xl bg-gradient-to-br ${stat.tint}`}>
-                <stat.icon strokeWidth={1.75} className="h-5 w-5 text-white" />
+        {statCards.map((stat, index) => {
+          const iconBg = [
+            'bg-[#E3F5EC] text-[#15423B]',
+            'bg-[#FDECE4] text-[#EA580C]',
+            'bg-[#F3ECFE] text-[#7C3AED]',
+            'bg-[#E6F1FE] text-[#2563EB]',
+          ][index % 4]
+          return (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: index * 0.06, ease: 'easeInOut' }}
+              className="rounded-[24px] border border-[#E4E8E6] bg-white p-5 sm:p-6 shadow-sm"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${iconBg}`}>
+                  <stat.icon strokeWidth={1.75} className="h-5 w-5" />
+                </div>
               </div>
-            </div>
-            <p className="mt-6 text-sm uppercase tracking-[0.18em] text-slate-400">{stat.label}</p>
-            <p className="mt-3 text-3xl font-semibold text-white">{stat.value.toLocaleString()}</p>
-          </motion.div>
-        ))}
+              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-[#6B7280]">{stat.label}</p>
+              <p className="mt-2 text-3xl font-bold text-[#111827]">{stat.value.toLocaleString()}</p>
+            </motion.div>
+          )
+        })}
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.45fr_0.95fr]">
@@ -408,12 +416,12 @@ export default function AdminDashboard() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.15, ease: 'easeInOut' }}
-          className="rounded-[28px] border border-white/10 bg-white/5 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+          className="rounded-[24px] border border-[#E4E8E6] bg-white p-5 sm:p-6 shadow-sm"
         >
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Analytics</p>
-              <h2 className="mt-2 text-xl font-semibold sm:text-2xl text-white">Monthly meetings</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#15423B]">Analytics</p>
+              <h2 className="mt-1 text-xl font-bold sm:text-2xl text-[#111827]">Monthly meetings</h2>
             </div>
           </div>
           <div className="h-[320px]">
@@ -422,27 +430,28 @@ export default function AdminDashboard() {
                 <AreaChart data={chartData}>
                   <defs>
                     <linearGradient id="meetingGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#EF4444" stopOpacity={0.35} />
-                      <stop offset="100%" stopColor="#EF4444" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#15423B" stopOpacity={0.25} />
+                      <stop offset="100%" stopColor="#15423B" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="4 4" stroke="rgba(148,163,184,0.14)" />
-                  <XAxis dataKey="month" stroke="#94a3b8" tick={{ fill: '#94a3b8', fontSize: 12 }} />
-                  <YAxis stroke="#94a3b8" tick={{ fill: '#94a3b8', fontSize: 12 }} allowDecimals={false} />
+                  <CartesianGrid strokeDasharray="4 4" stroke="#E4E8E6" />
+                  <XAxis dataKey="month" stroke="#9CA3AF" tick={{ fill: '#6B7280', fontSize: 12 }} />
+                  <YAxis stroke="#9CA3AF" tick={{ fill: '#6B7280', fontSize: 12 }} allowDecimals={false} />
                   <Tooltip
                     contentStyle={{
-                      background: 'rgba(15, 23, 42, 0.96)',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                      borderRadius: '14px',
-                      color: '#fff',
+                      background: '#FFFFFF',
+                      border: '1px solid #E4E8E6',
+                      borderRadius: '12px',
+                      color: '#111827',
+                      boxShadow: '0 8px 24px rgba(17,24,39,0.08)',
                     }}
                     formatter={(value) => [value, 'Meetings']}
                   />
-                  <Area type="monotone" dataKey="meetings" stroke="#EF4444" strokeWidth={2.5} fill="url(#meetingGradient)" />
+                  <Area type="monotone" dataKey="meetings" stroke="#15423B" strokeWidth={2.5} fill="url(#meetingGradient)" />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex h-full items-center justify-center text-sm text-slate-500">No data available</div>
+              <div className="flex h-full items-center justify-center text-sm text-[#6B7280]">No data available</div>
             )}
           </div>
         </motion.section>
@@ -451,11 +460,11 @@ export default function AdminDashboard() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.2, ease: 'easeInOut' }}
-          className="rounded-[28px] border border-white/10 bg-white/5 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+          className="rounded-[24px] border border-[#E4E8E6] bg-white p-5 sm:p-6 shadow-sm"
         >
           <div className="mb-4">
-            <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Status</p>
-            <h2 className="text-xl font-semibold sm:text-2xl text-white">Meeting status</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#15423B]">Status</p>
+            <h2 className="mt-1 text-xl font-bold sm:text-2xl text-[#111827]">Meeting status</h2>
           </div>
           <div className="h-52">
             {pieData.length > 0 ? (
@@ -469,16 +478,16 @@ export default function AdminDashboard() {
                 </PieChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex h-full items-center justify-center text-sm text-slate-500">No data</div>
+              <div className="flex h-full items-center justify-center text-sm text-[#6B7280]">No data</div>
             )}
           </div>
           <div className="mt-4 grid gap-3">
             {pieData.map((segment) => (
-              <div key={segment.name} className="flex items-center gap-3 rounded-[20px] bg-white/5 px-4 py-3">
+              <div key={segment.name} className="flex items-center gap-3 rounded-[16px] border border-[#E4E8E6] bg-[#F6F7F5] px-4 py-3">
                 <span className="h-3 w-3 rounded-full" style={{ backgroundColor: segment.color }} />
                 <div>
-                  <p className="text-sm font-semibold text-white">{segment.name}</p>
-                  <p className="text-xs text-slate-400">{segment.value} meeting{segment.value !== 1 ? 's' : ''}</p>
+                  <p className="text-sm font-semibold text-[#111827]">{segment.name}</p>
+                  <p className="text-xs text-[#6B7280]">{segment.value} meeting{segment.value !== 1 ? 's' : ''}</p>
                 </div>
               </div>
             ))}
@@ -491,41 +500,41 @@ export default function AdminDashboard() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.25, ease: 'easeInOut' }}
-          className="rounded-[28px] border border-white/10 bg-white/5 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+          className="rounded-[24px] border border-[#E4E8E6] bg-white p-5 sm:p-6 shadow-sm"
         >
           <div className="mb-6 flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Calendar</p>
-              <h2 className="text-xl font-semibold sm:text-2xl text-white">Upcoming meetings</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6B7280]">Calendar</p>
+              <h2 className="mt-1 text-xl font-bold sm:text-2xl text-[#111827]">Upcoming meetings</h2>
             </div>
-            <span className="rounded-full bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-slate-300">
+            <span className="rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#4B5563]">
               {upcomingMeetings.length} event{upcomingMeetings.length !== 1 ? 's' : ''}
             </span>
           </div>
           <div className="space-y-4">
             {upcomingMeetings.length > 0 ? (
               upcomingMeetings.map((meeting) => (
-                <div key={meeting._id} className="rounded-[24px] border border-white/10 bg-white/5 p-4">
+                <div key={meeting._id} className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="font-semibold text-white">{meeting.name}</p>
+                    <p className="font-semibold text-[#111827]">{meeting.name}</p>
                     <Badge variant={getStatusBadgeVariant(meeting.status)}>
                       {meeting.status}
                     </Badge>
                   </div>
-                  <div className="mt-2 flex items-center gap-2 text-sm text-slate-400">
+                  <div className="mt-2 flex items-center gap-2 text-sm text-[#6B7280]">
                     <Calendar className="h-3.5 w-3.5" />
                     {formatDate(meeting.meetingDate)}
                     <Clock className="ml-1 h-3.5 w-3.5" />
                     {formatTime(meeting.meetingTime)}
                   </div>
-                  <div className="mt-2 text-sm text-slate-300">
+                  <div className="mt-2 text-sm text-[#4B5563]">
                     {meeting.service?.title && <span>{meeting.service.title} &middot; </span>}
                     {meeting.email}
                   </div>
                 </div>
               ))
             ) : (
-              <p className="py-8 text-center text-sm text-slate-500">No upcoming meetings</p>
+              <p className="py-8 text-center text-sm text-[#6B7280]">No upcoming meetings</p>
             )}
           </div>
         </motion.section>
@@ -534,33 +543,33 @@ export default function AdminDashboard() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.28, ease: 'easeInOut' }}
-          className="rounded-[28px] border border-white/10 bg-white/5 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+          className="rounded-[24px] border border-[#E4E8E6] bg-white p-5 sm:p-6 shadow-sm"
         >
           <div className="mb-6 flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Activity</p>
-              <h2 className="text-xl font-semibold sm:text-2xl text-white">Recent activity</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6B7280]">Activity</p>
+              <h2 className="mt-1 text-xl font-bold sm:text-2xl text-[#111827]">Recent activity</h2>
             </div>
-            <span className="rounded-full bg-accent-blue/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-accent-blue">Live</span>
+            <span className="rounded-full bg-[#E3F5EC] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#15423B]">Live</span>
           </div>
           <div className="space-y-4">
             {recentActivities.length > 0 ? (
               recentActivities.map((activity, idx) => (
-                <div key={`${activity.meetingId}-${idx}`} className="rounded-[24px] border border-white/10 bg-white/5 p-4">
+                <div key={`${activity.meetingId}-${idx}`} className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <Activity className="h-3.5 w-3.5 text-accent-blue" />
-                      <p className="font-semibold text-white">{activity.clientName}</p>
+                      <Activity className="h-3.5 w-3.5 text-[#15423B]" />
+                      <p className="font-semibold text-[#111827]">{activity.clientName}</p>
                     </div>
-                    <span className="text-xs text-slate-400">{timeAgo(activity.createdAt)}</span>
+                    <span className="text-xs text-[#6B7280]">{timeAgo(activity.createdAt)}</span>
                   </div>
-                  <p className="mt-2 text-sm text-slate-300">
+                  <p className="mt-2 text-sm text-[#4B5563]">
                     {activity.description || activity.action}
                   </p>
                 </div>
               ))
             ) : (
-              <p className="py-8 text-center text-sm text-slate-500">No recent activity</p>
+              <p className="py-8 text-center text-sm text-[#6B7280]">No recent activity</p>
             )}
           </div>
         </motion.section>
@@ -569,38 +578,38 @@ export default function AdminDashboard() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.3, ease: 'easeInOut' }}
-          className="rounded-[28px] border border-white/10 bg-white/5 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+          className="rounded-[24px] border border-[#E4E8E6] bg-white p-5 sm:p-6 shadow-sm"
         >
           <div className="mb-6 flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Meetings</p>
-              <h2 className="text-xl font-semibold sm:text-2xl text-white">Recent requests</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6B7280]">Meetings</p>
+              <h2 className="mt-1 text-xl font-bold sm:text-2xl text-[#111827]">Recent requests</h2>
             </div>
-            <span className="rounded-full bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-slate-300">
+            <span className="rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#4B5563]">
               {recentMeetings.length}
             </span>
           </div>
           <div className="space-y-4">
             {recentMeetings.length > 0 ? (
               recentMeetings.map((meeting) => (
-                <div key={meeting._id} className="rounded-[24px] border border-white/10 bg-white/5 p-4">
+                <div key={meeting._id} className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="font-semibold text-white">{meeting.name}</p>
+                    <p className="font-semibold text-[#111827]">{meeting.name}</p>
                     <Badge variant={getStatusBadgeVariant(meeting.status)}>
                       {meeting.status}
                     </Badge>
                   </div>
-                  <p className="mt-2 text-sm text-slate-400">
+                  <p className="mt-2 text-sm text-[#6B7280]">
                     {formatDate(meeting.createdAt)}
                   </p>
-                  <div className="mt-2 text-sm text-slate-300">
+                  <div className="mt-2 text-sm text-[#4B5563]">
                     {meeting.service?.title && <span>{meeting.service.title} &middot; </span>}
                     {meeting.email}
                   </div>
                 </div>
               ))
             ) : (
-              <p className="py-8 text-center text-sm text-slate-500">No recent meetings</p>
+              <p className="py-8 text-center text-sm text-[#6B7280]">No recent meetings</p>
             )}
           </div>
         </motion.section>
@@ -610,15 +619,15 @@ export default function AdminDashboard() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.32, ease: 'easeInOut' }}
-        className="rounded-[28px] border border-white/10 bg-white/5 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+        className="rounded-[24px] border border-[#E4E8E6] bg-white p-5 sm:p-6 shadow-sm"
       >
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Inbox</p>
-            <h2 className="text-xl font-semibold sm:text-2xl text-white">Recent messages</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6B7280]">Inbox</p>
+            <h2 className="mt-1 text-xl font-bold sm:text-2xl text-[#111827]">Recent messages</h2>
           </div>
           {messageStats && (
-            <span className="rounded-full bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.18em] text-slate-300">
+            <span className="rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#4B5563]">
               {messageStats.unreadMessages ?? 0} unread / {messageStats.totalMessages ?? 0} total
             </span>
           )}
@@ -626,18 +635,18 @@ export default function AdminDashboard() {
         <div className="space-y-4">
           {recentMessages.length > 0 ? (
             recentMessages.map((msg) => (
-              <div key={msg._id} className="rounded-[24px] border border-white/10 bg-white/5 p-4">
+              <div key={msg._id} className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="font-semibold text-white">{msg.name}</p>
+                  <p className="font-semibold text-[#111827]">{msg.name}</p>
                   <Badge variant={msg.status === 'unread' ? 'warning' : 'default'}>{msg.status}</Badge>
                 </div>
-                <p className="mt-1 text-sm font-medium text-slate-200">{msg.subject}</p>
-                <p className="mt-1 line-clamp-2 text-sm text-slate-400">{msg.message}</p>
-                <p className="mt-2 text-xs text-slate-500">{timeAgo(msg.createdAt)}</p>
+                <p className="mt-1 text-sm font-medium text-[#374151]">{msg.subject}</p>
+                <p className="mt-1 line-clamp-2 text-sm text-[#6B7280]">{msg.message}</p>
+                <p className="mt-2 text-xs text-[#9CA3AF]">{timeAgo(msg.createdAt)}</p>
               </div>
             ))
           ) : (
-            <p className="py-8 text-center text-sm text-slate-500">No messages</p>
+            <p className="py-8 text-center text-sm text-[#6B7280]">No messages</p>
           )}
         </div>
       </motion.section>
@@ -646,15 +655,15 @@ export default function AdminDashboard() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.36, ease: 'easeInOut' }}
-        className="rounded-[28px] border border-white/10 bg-white/5 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+        className="rounded-[24px] border border-[#E4E8E6] bg-white p-5 sm:p-6 shadow-sm"
       >
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Notifications</p>
-            <h2 className="text-xl font-semibold sm:text-2xl text-white">Recent notifications</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#6B7280]">Notifications</p>
+            <h2 className="mt-1 text-xl font-bold sm:text-2xl text-[#111827]">Recent notifications</h2>
           </div>
           {recentNotifications.some((n) => !n.isRead) && (
-            <span className="rounded-full bg-warning/20 px-3 py-1 text-xs uppercase tracking-[0.18em] text-warning">
+            <span className="rounded-full bg-[#FEF3C7] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#D97706]">
               {recentNotifications.filter((n) => !n.isRead).length} unread
             </span>
           )}
@@ -662,19 +671,19 @@ export default function AdminDashboard() {
         <div className="space-y-4">
           {recentNotifications.length > 0 ? (
             recentNotifications.map((n) => (
-              <div key={n._id} className="rounded-[24px] border border-white/10 bg-white/5 p-4">
+              <div key={n._id} className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="font-semibold text-white">{n.title}</p>
+                  <p className="font-semibold text-[#111827]">{n.title}</p>
                   <Badge variant={n.isRead ? 'success' : 'warning'}>
                     {n.type?.charAt(0).toUpperCase() + n.type?.slice(1)}
                   </Badge>
                 </div>
-                <p className="mt-1 line-clamp-2 text-sm text-slate-400">{n.message}</p>
-                <p className="mt-2 text-xs text-slate-500">{timeAgo(n.createdAt)}</p>
+                <p className="mt-1 line-clamp-2 text-sm text-[#6B7280]">{n.message}</p>
+                <p className="mt-2 text-xs text-[#9CA3AF]">{timeAgo(n.createdAt)}</p>
               </div>
             ))
           ) : (
-            <p className="py-8 text-center text-sm text-slate-500">No notifications</p>
+            <p className="py-8 text-center text-sm text-[#6B7280]">No notifications</p>
           )}
         </div>
       </motion.section>

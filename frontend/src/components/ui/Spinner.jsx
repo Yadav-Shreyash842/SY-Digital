@@ -10,7 +10,7 @@ export default function Spinner({ size = 'md', className = '' }) {
   return (
     <div
       className={cn(
-        'animate-spin rounded-full border-white/20 border-t-white',
+        'animate-spin rounded-full border-[#E4E8E6] border-t-[#15423B]',
         sizes[size],
         className,
       )}

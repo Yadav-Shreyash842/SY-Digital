@@ -101,16 +101,16 @@ export default function BlogDetailsPage() {
             <span className="text-sm text-text-muted">{formatDate(post.publishedAt)}</span>
           </div>
           {post.content ? (
-            <div className="prose prose-invert max-w-none space-y-6 text-base leading-[160%] text-text-secondary [&>*]:mb-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_li]:ml-6 [&_li]:list-disc [&_p]:mb-6 [&_ul]:space-y-2">
+            <div className="prose max-w-none space-y-6 text-base leading-[160%] text-[#374151] [&>*]:mb-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#111827] [&_li]:ml-6 [&_li]:list-disc [&_p]:mb-6 [&_ul]:space-y-2">
               <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }} />
             </div>
           ) : (
-            <div className="prose prose-invert max-w-none space-y-6 text-base leading-[160%] text-text-secondary">
+            <div className="prose max-w-none space-y-6 text-base leading-[160%] text-[#374151]">
               <p>{post.shortDescription}</p>
             </div>
           )}
-          <div className="mt-12 border-t border-white/8 pt-8">
-            <Link to="/blog" className="text-sm font-semibold text-primary hover:text-primary">
+          <div className="mt-12 border-t border-[#E4E8E6] pt-8">
+            <Link to="/blog" className="text-sm font-semibold text-[#15423B] hover:underline">
               ← Back to all articles
             </Link>
           </div>

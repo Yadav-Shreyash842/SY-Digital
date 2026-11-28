@@ -116,8 +116,8 @@ export default function FileDropZone({
         className={cn(
           "flex cursor-pointer flex-col items-center justify-center rounded-card border-2 border-dashed px-6 py-10 transition-all",
           isDragging
-            ? "border-primary bg-primary/5"
-            : "border-border hover:border-white/20 hover:bg-white/[0.02]",
+            ? "border-[#15423B] bg-[#E3F5EC]/40"
+            : "border-[#D1D5DB] hover:border-[#15423B] hover:bg-[#F6F7F5]",
           error && "border-danger"
         )}
       >
@@ -133,7 +133,7 @@ export default function FileDropZone({
         <div
           className={cn(
             "mb-4 flex h-14 w-14 items-center justify-center rounded-btn",
-            isDragging ? "bg-primary/10" : "bg-white/5"
+            isDragging ? "bg-[#E3F5EC]" : "bg-[#F1F4F2]"
           )}
         >
           {isImage && (

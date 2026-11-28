@@ -31,13 +31,13 @@ export default function UserActionsDropdown({ user, onView, onEdit, onDelete }) 
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(!open)}
-        className="flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-white/10 hover:text-white"
+        className="flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-[#F1F4F2] hover:text-[#111827]"
       >
         <MoreVertical strokeWidth={1.75} className="h-4 w-4" />
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-1 w-40 overflow-hidden rounded-xl border border-white/10 bg-[#1a1a2e] shadow-2xl">
+        <div className="absolute right-0 z-50 mt-1 w-40 overflow-hidden rounded-xl border border-border bg-white shadow-xl">
           {menuItems.map((item) => (
             <button
               key={item.key}
@@ -46,7 +46,7 @@ export default function UserActionsDropdown({ user, onView, onEdit, onDelete }) 
                 'flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm transition-colors',
                 item.danger
                   ? 'text-danger hover:bg-danger/10'
-                  : 'text-text-secondary hover:bg-white/[0.06] hover:text-white',
+                  : 'text-text-secondary hover:bg-[#F6F7F5] hover:text-[#111827]',
               )}
             >
               <item.icon strokeWidth={1.75} className="h-4 w-4" />

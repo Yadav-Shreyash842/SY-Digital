@@ -177,7 +177,7 @@ export default function ServiceFormModal({
             onClick={() => setFormData({ ...formData, isFeatured: !formData.isFeatured })}
             className={cn(
               'relative h-6 w-10 flex-shrink-0 rounded-full transition-colors',
-              formData.isFeatured ? 'bg-primary' : 'bg-white/10',
+              formData.isFeatured ? 'bg-[#15423B]' : 'bg-[#D1D5DB]',
             )}
           >
             <span
@@ -190,7 +190,7 @@ export default function ServiceFormModal({
           <span className="text-sm font-medium text-text-secondary">Featured service</span>
         </label>
 
-        <div className="flex justify-end gap-3 border-t border-white/10 pt-5">
+        <div className="flex justify-end gap-3 border-t border-border pt-5">
           <Button variant="outline" onClick={onClose}>Cancel</Button>
           <Button variant="primary" onClick={handleSubmit} loading={loading}>
             {isEdit ? 'Save Changes' : 'Create Service'}

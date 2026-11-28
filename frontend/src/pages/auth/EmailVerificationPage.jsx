@@ -99,10 +99,10 @@ export default function EmailVerificationPage() {
   } else {
     body = (
       <>
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/20">
-          <Mail strokeWidth={1.75} className="h-8 w-8 text-primary" />
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E3F5EC]">
+          <Mail strokeWidth={1.75} className="h-8 w-8 text-[#15423B]" />
         </div>
-        <h1 className="mb-2 text-2xl font-bold">Verify your email</h1>
+        <h1 className="mb-2 text-2xl font-bold text-[#111827]">Verify your email</h1>
         <p className="mb-6 text-text-secondary">
           We&apos;ve sent a verification link to your email address. Please check your inbox and click the link to verify your account.
         </p>
@@ -112,7 +112,7 @@ export default function EmailVerificationPage() {
             value={emailInput}
             onChange={(e) => setEmailInput(e.target.value)}
             placeholder="Enter your email address"
-            className="mb-4 h-11 w-full rounded-[14px] border border-white/15 bg-white/[0.04] px-4 text-sm text-white placeholder:text-text-muted focus:border-primary focus:outline-none"
+            className="mb-4 h-11 w-full rounded-[14px] border border-[#E4E8E6] bg-[#F6F7F5] px-4 text-sm text-[#111827] placeholder:text-text-muted focus:border-[#15423B] focus:bg-white focus:outline-none"
           />
         )}
         <Button variant="secondary" className="w-full mb-4" loading={sending} onClick={handleResend}>

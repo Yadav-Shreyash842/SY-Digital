@@ -82,14 +82,14 @@ const checkVariants = {
 function FormSelect({ label, required, error, options, placeholder, ...props }) {
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-text-secondary">
+      <label className="block text-sm font-medium text-text-primary">
         {label} {required && <span className="text-primary">*</span>}
       </label>
       <div className="relative">
         <select
           className={cn(
-            'h-14 w-full appearance-none rounded-input border px-4 pr-10 text-sm transition-all duration-300 focus:outline-none focus:ring-2',
-            'border-border bg-white/5 text-white focus:border-primary focus:ring-primary/20',
+            'h-13 w-full appearance-none rounded-input border px-4 pr-10 text-sm transition-all duration-300 focus:outline-none focus:ring-2',
+            'border-border bg-white text-text-primary focus:border-primary focus:ring-primary/15',
             error && 'border-danger focus:border-danger focus:ring-danger/20',
           )}
           {...props}
@@ -111,13 +111,13 @@ function FormSelect({ label, required, error, options, placeholder, ...props }) 
 function FormInput({ label, required, error, ...props }) {
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-text-secondary">
+      <label className="block text-sm font-medium text-text-primary">
         {label} {required && <span className="text-primary">*</span>}
       </label>
       <input
         className={cn(
-          'h-14 w-full rounded-input border px-4 text-sm transition-all duration-300 focus:outline-none focus:ring-2',
-          'border-border bg-white/5 text-white placeholder:text-text-placeholder focus:border-primary focus:ring-primary/20',
+          'h-13 w-full rounded-input border px-4 text-sm transition-all duration-300 focus:outline-none focus:ring-2',
+          'border-border bg-white text-text-primary placeholder:text-text-placeholder focus:border-primary focus:ring-primary/15',
           error && 'border-danger focus:border-danger focus:ring-danger/20',
         )}
         {...props}
@@ -196,26 +196,22 @@ export default function ProjectRequestOverlay({ isOpen, onClose }) {
         >
           {/* Backdrop */}
           <motion.div
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#F6F7F5]/95 backdrop-blur-md"
             onClick={handleClose}
             aria-hidden="true"
           />
 
-          {/* Background glows */}
-          <div className="pointer-events-none absolute -left-[10%] -top-[10%] h-[50vw] w-[50vw] rounded-full bg-primary/10 blur-[120px]" />
-          <div className="pointer-events-none absolute -bottom-[10%] -right-[10%] h-[50vw] w-[50vw] rounded-full bg-accent-blue/8 blur-[120px]" />
-
           {/* Top bar */}
           <div className="relative z-10 flex w-full items-center justify-between px-4 py-4 sm:px-8">
             <div className="flex items-center gap-3">
-              <div className="flex h-[42px] w-[42px] items-center justify-center rounded-xl border border-border bg-card-bg text-sm font-extrabold text-primary shadow-lg">
+              <div className="flex h-[42px] w-[42px] items-center justify-center rounded-xl bg-[#15423B] text-sm font-extrabold text-white shadow-sm">
                 SY
               </div>
-              <span className="text-lg font-bold tracking-tight">SY Digital</span>
+              <span className="text-lg font-bold tracking-tight text-[#111827]">SY Digital</span>
             </div>
             <button
               onClick={handleClose}
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card-bg text-text-muted transition-all duration-200 hover:border-white/20 hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-white text-text-secondary transition-all duration-200 hover:border-[#15423B] hover:text-[#111827]"
               aria-label="Close"
             >
               <X strokeWidth={1.75} className="h-5 w-5" />
@@ -234,17 +230,17 @@ export default function ProjectRequestOverlay({ isOpen, onClose }) {
               {/* Left column - Info */}
               <div className="space-y-8">
                 {/* Badge */}
-                <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-4 py-1.5">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-primary shadow-[0_0_10px_theme(--color-primary)]" />
-                  <span className="text-sm font-semibold text-primary">Accepting New Projects</span>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#BBE5D0] bg-[#E3F5EC] px-4 py-1.5">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#16A34A]" />
+                  <span className="text-sm font-semibold text-[#15423B]">Accepting New Projects</span>
                 </div>
 
                 {/* Heading */}
-                <h1 className="text-[32px] font-extrabold leading-[1.15] tracking-tight sm:text-[40px] lg:text-[44px]">
+                <h1 className="text-[32px] font-extrabold leading-[1.15] tracking-tight text-[#111827] sm:text-[40px] lg:text-[44px]">
                   Start Your Project
                 </h1>
-                <p className="max-w-md text-base leading-relaxed text-text-muted">
-                  Tell us about your project. We'll review your requirements and contact you within 24 hours.
+                <p className="max-w-md text-base leading-relaxed text-text-secondary">
+                  Tell us about your project. We&apos;ll review your requirements and contact you within 24 hours.
                 </p>
 
                 {/* Feature cards */}
@@ -256,13 +252,13 @@ export default function ProjectRequestOverlay({ isOpen, onClose }) {
                       variants={featureVariants}
                       initial="hidden"
                       animate="visible"
-                      className="flex items-start gap-4 rounded-[18px] border border-border bg-card-bg/75 p-5 backdrop-blur-xl transition-colors duration-200 hover:border-white/15"
+                      className="flex items-start gap-4 rounded-[18px] border border-border bg-white p-5 shadow-sm transition-colors duration-200 hover:border-[#15423B]/35"
                     >
                       <div className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-xl', feature.color)}>
                         <feature.icon strokeWidth={1.75} className="h-5 w-5" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-bold text-white">{feature.title}</h3>
+                        <h3 className="text-sm font-bold text-[#111827]">{feature.title}</h3>
                         <p className="mt-0.5 text-xs text-text-muted">{feature.desc}</p>
                       </div>
                     </motion.div>
@@ -271,7 +267,7 @@ export default function ProjectRequestOverlay({ isOpen, onClose }) {
               </div>
 
               {/* Right column - Form */}
-              <div className="rounded-modal border border-border bg-card-bg/75 p-6 shadow-xl backdrop-blur-xl sm:p-8 lg:p-10">
+              <div className="rounded-modal border border-border bg-white p-6 shadow-lg sm:p-8 lg:p-10">
                 <AnimatePresence mode="wait">
                   {!submitted ? (
                     <motion.form
@@ -354,7 +350,7 @@ export default function ProjectRequestOverlay({ isOpen, onClose }) {
 
                         {/* Description */}
                         <div className="space-y-2">
-                          <label className="block text-sm font-medium text-text-secondary">
+                          <label className="block text-sm font-medium text-text-primary">
                             Project Description <span className="text-primary">*</span>
                           </label>
                           <textarea
@@ -363,7 +359,7 @@ export default function ProjectRequestOverlay({ isOpen, onClose }) {
                             placeholder="Briefly describe your project goals, scope, and key features..."
                             className={cn(
                               'w-full resize-none rounded-input border px-4 py-3 text-sm transition-all duration-300 focus:outline-none focus:ring-2',
-                              'border-border bg-white/5 text-white placeholder:text-text-placeholder focus:border-primary focus:ring-primary/20',
+                              'border-border bg-white text-text-primary placeholder:text-text-placeholder focus:border-primary focus:ring-primary/15',
                               errors.description && 'border-danger focus:border-danger focus:ring-danger/20',
                             )}
                             {...register('description', { required: 'Description is required' })}
@@ -383,12 +379,12 @@ export default function ProjectRequestOverlay({ isOpen, onClose }) {
                           <label className="flex cursor-pointer items-start gap-3">
                             <input
                               type="checkbox"
-                              className="mt-0.5 h-5 w-5 rounded-md border-white/20 bg-white/5 text-primary focus:ring-2 focus:ring-primary/30 focus:ring-offset-0"
+                              className="mt-0.5 h-5 w-5 rounded-md border-border bg-white text-primary accent-[#15423B] focus:ring-2 focus:ring-primary/20 focus:ring-offset-0"
                               {...register('terms', { required: 'You must accept the terms to proceed' })}
                             />
                             <span className="text-sm text-text-muted">
-                              I agree to the <span className="font-medium text-white underline">Privacy Policy</span> and{' '}
-                              <span className="font-medium text-white underline">Terms of Service</span>.
+                              I agree to the <span className="font-medium text-text-primary underline">Privacy Policy</span> and{' '}
+                              <span className="font-medium text-text-primary underline">Terms of Service</span>.
                             </span>
                           </label>
                           {errors.terms && <p className="text-xs text-danger">{errors.terms.message}</p>}
@@ -400,8 +396,8 @@ export default function ProjectRequestOverlay({ isOpen, onClose }) {
                             type="submit"
                             disabled={loading || !isFormValid}
                             className={cn(
-                              'flex h-14 w-full items-center justify-center gap-2.5 rounded-btn text-base font-bold text-white transition-all duration-300',
-                              'bg-primary shadow-[0_8px_24px_rgba(239,68,68,0.3)] hover:bg-primary-hover',
+                              'flex h-14 w-full items-center justify-center gap-2.5 rounded-full text-base font-bold text-white transition-all duration-300',
+                              'bg-[#111827] shadow-md hover:bg-[#15423B]',
                               (loading || !isFormValid) && 'pointer-events-none opacity-60',
                             )}
                           >
@@ -445,13 +441,13 @@ export default function ProjectRequestOverlay({ isOpen, onClose }) {
                       <div className="flex w-full max-w-xs flex-col gap-3">
                         <button
                           onClick={handleReset}
-                          className="flex h-13 w-full items-center justify-center rounded-btn bg-primary text-base font-bold text-white shadow-[0_4px_20px_rgba(239,68,68,0.3)] transition-all duration-300 hover:bg-primary-hover"
+                          className="flex h-12 w-full items-center justify-center rounded-full bg-[#111827] text-sm font-bold text-white shadow-sm transition-all duration-300 hover:bg-[#15423B]"
                         >
                           Submit Another Request
                         </button>
                         <button
                           onClick={handleClose}
-                          className="flex h-13 w-full items-center justify-center rounded-btn border border-border bg-white/[0.03] text-base font-semibold text-white transition-all duration-300 hover:bg-white/[0.06]"
+                          className="flex h-12 w-full items-center justify-center rounded-full border border-border bg-white text-sm font-semibold text-text-primary transition-all duration-300 hover:bg-[#F3F6F5]"
                         >
                           Back to Home
                         </button>

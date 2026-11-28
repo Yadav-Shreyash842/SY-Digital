@@ -17,8 +17,8 @@ export default function LazyImage({ src, alt, gradient, aspectRatio = '4/3', cla
   }
 
   return (
-    <div className={cn('relative overflow-hidden rounded-card bg-white/5', className)} style={{ aspectRatio }}>
-      {!loaded && <div className="absolute inset-0 animate-pulse bg-white/10" />}
+    <div className={cn('relative overflow-hidden rounded-card bg-[#F1F4F2]', className)} style={{ aspectRatio }}>
+      {!loaded && <div className="absolute inset-0 animate-pulse bg-[#E5EAE7]" />}
       <img
         src={src}
         alt={alt}

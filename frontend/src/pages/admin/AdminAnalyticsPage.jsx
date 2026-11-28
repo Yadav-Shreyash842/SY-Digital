@@ -88,8 +88,8 @@ export default function AdminAnalyticsPage() {
           />
         ))}
       </div>
-      <div className="rounded-card border border-border bg-card-bg p-6 shadow-sm">
-        <h2 className="mb-6 text-lg font-bold text-white">Traffic Overview</h2>
+      <div className="rounded-card border border-border bg-white p-6 shadow-sm">
+        <h2 className="mb-6 text-lg font-bold text-text-primary">Traffic Overview</h2>
         <div className="h-72">
           {chartData.length === 0 ? (
             <div className="flex h-full items-center justify-center">
@@ -100,12 +100,12 @@ export default function AdminAnalyticsPage() {
           ) : (
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
-                <XAxis dataKey="label" stroke="#94A3B8" fontSize={12} />
-                <YAxis stroke="#94A3B8" fontSize={12} />
-                <Tooltip contentStyle={{ borderRadius: '12px', border: '1px solid #E2E8F0' }} />
-                <Area type="monotone" dataKey="visits" name="Visits" stroke="#EF4444" fill="#EF4444" fillOpacity={0.1} strokeWidth={2} />
-                <Area type="monotone" dataKey="conversions" name="Conversions" stroke="#8B5CF6" fill="#8B5CF6" fillOpacity={0.1} strokeWidth={2} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4E8E6" />
+                <XAxis dataKey="label" stroke="#6B7280" fontSize={12} />
+                <YAxis stroke="#6B7280" fontSize={12} />
+                <Tooltip contentStyle={{ borderRadius: '14px', border: '1px solid #E4E8E6', background: '#FFFFFF', color: '#111827' }} />
+                <Area type="monotone" dataKey="visits" name="Visits" stroke="#15423B" fill="#15423B" fillOpacity={0.12} strokeWidth={2.5} />
+                <Area type="monotone" dataKey="conversions" name="Conversions" stroke="#EA580C" fill="#EA580C" fillOpacity={0.12} strokeWidth={2.5} />
               </AreaChart>
             </ResponsiveContainer>
           )}

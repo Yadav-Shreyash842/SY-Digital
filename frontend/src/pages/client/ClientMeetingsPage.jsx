@@ -84,26 +84,26 @@ export default function ClientMeetingsPage() {
       <PageHeader
         title="Meetings"
         description="Plan, review, and join your client meetings with clarity and confidence."
-        theme="dark"
+        theme="light"
       />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: 'easeInOut' }}
-        className="glass-card rounded-[32px] border border-white/10 p-8 shadow-[0_30px_80px_rgba(0,0,0,0.24)]"
+        className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm"
       >
         <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-300">
-              <Sparkles className="h-4 w-4 text-primary" strokeWidth={1.75} />
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#E3F5EC] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#15423B]">
+              <Sparkles className="h-4 w-4 text-[#15423B]" strokeWidth={1.75} />
               Meeting hub
             </div>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">
-              Access your upcoming schedule, session notes, and quick actions from a premium client workspace.
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-[#4B5563]">
+              Access your upcoming schedule, session notes, and quick actions from a clean client workspace.
             </p>
           </div>
-          <div className="inline-flex items-center gap-3 rounded-full bg-white/5 px-4 py-3 text-sm text-slate-300">
+          <div className="inline-flex items-center gap-3 rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-4 py-3 text-sm font-medium text-[#111827]">
             {meetings.length} total meeting{meetings.length !== 1 ? 's' : ''}
           </div>
         </div>
@@ -113,21 +113,21 @@ export default function ClientMeetingsPage() {
         <div className="space-y-6">
           {upcoming.length > 0 && (
             <>
-              <p className="text-sm uppercase tracking-[0.18em] text-slate-400">Upcoming</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Upcoming</p>
               {upcoming.map((meeting, index) => (
                 <motion.article
                   key={meeting._id}
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, delay: index * 0.07, ease: 'easeInOut' }}
-                  className="glass-card rounded-[30px] border border-white/10 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.22)]"
+                  className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm"
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h2 className="text-xl font-semibold text-white">
+                      <h2 className="text-xl font-bold text-[#111827]">
                         {meeting.service?.title || 'Meeting'}
                       </h2>
-                      <p className="mt-2 text-sm text-slate-400">{meeting.name}</p>
+                      <p className="mt-1.5 text-sm text-[#6B7280]">{meeting.name}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Badge variant={statusVariant[meeting.status] || 'default'}>{meeting.status}</Badge>
@@ -136,31 +136,31 @@ export default function ClientMeetingsPage() {
                   </div>
 
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                      <div className="flex items-center gap-2 text-slate-300">
-                        <Calendar strokeWidth={1.75} className="h-4 w-4" />
-                        <span className="text-sm">{formatDate(meeting.meetingDate)}</span>
+                    <div className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
+                      <div className="flex items-center gap-2 text-[#111827]">
+                        <Calendar strokeWidth={1.75} className="h-4 w-4 text-[#15423B]" />
+                        <span className="text-sm font-medium">{formatDate(meeting.meetingDate)}</span>
                       </div>
                     </div>
-                    <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                      <div className="flex items-center gap-2 text-slate-300">
-                        <Clock strokeWidth={1.75} className="h-4 w-4" />
-                        <span className="text-sm">{meeting.meetingTime}</span>
+                    <div className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
+                      <div className="flex items-center gap-2 text-[#111827]">
+                        <Clock strokeWidth={1.75} className="h-4 w-4 text-[#15423B]" />
+                        <span className="text-sm font-medium">{meeting.meetingTime}</span>
                       </div>
                     </div>
                   </div>
 
                   {meeting.adminNotes && (
-                    <div className="mt-4 rounded-[24px] border border-white/10 bg-white/5 p-4">
-                      <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Notes</p>
-                      <p className="mt-1 text-sm text-slate-300">{meeting.adminNotes}</p>
+                    <div className="mt-4 rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Notes</p>
+                      <p className="mt-1 text-sm text-[#374151]">{meeting.adminNotes}</p>
                     </div>
                   )}
 
                   {meeting.meetingLink && (
-                    <div className="mt-4 flex items-center gap-3 text-sm text-slate-400">
-                      <Video strokeWidth={1.75} className="h-4 w-4" />
-                      <a href={meeting.meetingLink} target="_blank" rel="noreferrer" className="text-accent-blue hover:underline">
+                    <div className="mt-4 flex items-center gap-3 text-sm text-[#4B5563]">
+                      <Video strokeWidth={1.75} className="h-4 w-4 text-[#15423B]" />
+                      <a href={meeting.meetingLink} target="_blank" rel="noreferrer" className="font-semibold text-[#15423B] hover:underline">
                         Join meeting link
                       </a>
                     </div>
@@ -172,35 +172,35 @@ export default function ClientMeetingsPage() {
 
           {past.length > 0 && (
             <>
-              <p className="text-sm uppercase tracking-[0.18em] text-slate-400 mt-4">Past</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280] mt-4">Past</p>
               {past.map((meeting, index) => (
                 <motion.article
                   key={meeting._id}
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, delay: index * 0.05, ease: 'easeInOut' }}
-                  className="glass-card rounded-[30px] border border-white/10 p-6 opacity-70"
+                  className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 opacity-80 shadow-sm"
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h2 className="text-xl font-semibold text-white">
+                      <h2 className="text-xl font-bold text-[#111827]">
                         {meeting.service?.title || 'Meeting'}
                       </h2>
-                      <p className="mt-2 text-sm text-slate-400">{meeting.name}</p>
+                      <p className="mt-1.5 text-sm text-[#6B7280]">{meeting.name}</p>
                     </div>
                     <Badge variant={statusVariant[meeting.status] || 'default'}>{meeting.status}</Badge>
                   </div>
 
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                      <div className="flex items-center gap-2 text-slate-300">
-                        <Calendar strokeWidth={1.75} className="h-4 w-4" />
+                    <div className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
+                      <div className="flex items-center gap-2 text-[#374151]">
+                        <Calendar strokeWidth={1.75} className="h-4 w-4 text-[#6B7280]" />
                         <span className="text-sm">{formatDate(meeting.meetingDate)}</span>
                       </div>
                     </div>
-                    <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                      <div className="flex items-center gap-2 text-slate-300">
-                        <Clock strokeWidth={1.75} className="h-4 w-4" />
+                    <div className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
+                      <div className="flex items-center gap-2 text-[#374151]">
+                        <Clock strokeWidth={1.75} className="h-4 w-4 text-[#6B7280]" />
                         <span className="text-sm">{meeting.meetingTime}</span>
                       </div>
                     </div>
@@ -211,8 +211,8 @@ export default function ClientMeetingsPage() {
           )}
 
           {upcoming.length === 0 && past.length === 0 && (
-            <div className="rounded-[30px] border border-white/10 bg-white/5 p-12 text-center">
-              <p className="text-slate-400">No meetings found.</p>
+            <div className="rounded-[24px] border border-[#E4E8E6] bg-white p-12 text-center shadow-sm">
+              <p className="text-[#6B7280]">No meetings found.</p>
             </div>
           )}
         </div>
@@ -222,26 +222,28 @@ export default function ClientMeetingsPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.1, ease: 'easeInOut' }}
-            className="glass-card rounded-[30px] border border-white/10 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.22)]"
+            className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm"
           >
-            <div className="flex items-center gap-3 text-slate-300">
-              <Clock strokeWidth={1.75} className="h-5 w-5 text-accent-blue" />
-              <h3 className="text-lg font-semibold text-white">Schedule summary</h3>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F1FE] text-[#2563EB]">
+                <Clock strokeWidth={1.75} className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-bold text-[#111827]">Schedule summary</h3>
             </div>
             <div className="mt-4 space-y-3">
-              <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                <p className="text-sm text-slate-400">Upcoming</p>
-                <p className="mt-1 text-xl font-semibold text-white">{upcoming.length}</p>
+              <div className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
+                <p className="text-sm text-[#6B7280]">Upcoming</p>
+                <p className="mt-1 text-xl font-bold text-[#111827]">{upcoming.length}</p>
               </div>
-              <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                <p className="text-sm text-slate-400">Completed</p>
-                <p className="mt-1 text-xl font-semibold text-white">
+              <div className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
+                <p className="text-sm text-[#6B7280]">Completed</p>
+                <p className="mt-1 text-xl font-bold text-[#111827]">
                   {meetings.filter((m) => m.status === 'completed').length}
                 </p>
               </div>
-              <div className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                <p className="text-sm text-slate-400">Cancelled</p>
-                <p className="mt-1 text-xl font-semibold text-white">
+              <div className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] p-4">
+                <p className="text-sm text-[#6B7280]">Cancelled</p>
+                <p className="mt-1 text-xl font-bold text-[#111827]">
                   {meetings.filter((m) => m.status === 'cancelled').length}
                 </p>
               </div>
@@ -252,13 +254,15 @@ export default function ClientMeetingsPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.14, ease: 'easeInOut' }}
-            className="glass-card rounded-[30px] border border-white/10 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.22)]"
+            className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm"
           >
-            <div className="flex items-center gap-3 text-slate-300">
-              <Video strokeWidth={1.75} className="h-5 w-5 text-primary" />
-              <h3 className="text-lg font-semibold text-white">Remote sessions</h3>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E3F5EC] text-[#15423B]">
+                <Video strokeWidth={1.75} className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-bold text-[#111827]">Remote sessions</h3>
             </div>
-            <p className="mt-4 text-sm leading-7 text-slate-400">
+            <p className="mt-4 text-sm leading-7 text-[#4B5563]">
               {upcoming.filter((m) => m.meetingType === 'online').length} online meeting{upcoming.filter((m) => m.meetingType === 'online').length !== 1 ? 's' : ''} upcoming. Use the join link to connect directly to video calls.
             </p>
           </motion.div>

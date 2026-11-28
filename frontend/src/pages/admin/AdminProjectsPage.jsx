@@ -264,7 +264,7 @@ export default function AdminProjectsPage() {
         className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
       >
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Projects</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">Projects</h1>
           <p className="mt-1 text-sm text-text-muted">
             Track and manage all client projects.
           </p>
@@ -367,26 +367,25 @@ export default function AdminProjectsPage() {
         {viewTarget && (
           <div className="space-y-5">
             {viewTarget.images?.[0]?.url && (
-              <div className="relative h-44 w-full overflow-hidden rounded-xl">
+              <div className="relative h-44 w-full overflow-hidden rounded-xl border border-border">
                 <img src={viewTarget.images[0].url} alt={viewTarget.title} className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17] via-transparent to-transparent" />
               </div>
             )}
-            <h3 className="text-xl font-bold text-white">{viewTarget.title}</h3>
+            <h3 className="text-xl font-bold text-[#111827]">{viewTarget.title}</h3>
             {viewTarget.shortDescription && (
               <p className="text-sm text-text-secondary">{viewTarget.shortDescription}</p>
             )}
             <p className="text-sm leading-relaxed text-text-secondary">{viewTarget.description}</p>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl bg-white/[0.03] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
                 <p className="text-xs text-text-muted">Category</p>
-                <p className="mt-0.5 text-sm font-medium text-white">{viewTarget.category}</p>
+                <p className="mt-0.5 text-sm font-medium text-[#111827]">{viewTarget.category}</p>
               </div>
-              <div className="rounded-xl bg-white/[0.03] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
                 <p className="text-xs text-text-muted">Client</p>
-                <p className="mt-0.5 text-sm font-medium text-white">{viewTarget.clientName || '-'}</p>
+                <p className="mt-0.5 text-sm font-medium text-[#111827]">{viewTarget.clientName || '-'}</p>
               </div>
-              <div className="rounded-xl bg-white/[0.03] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
                 <p className="text-xs text-text-muted">Status</p>
                 <div className="mt-0.5">
                   <Badge variant={viewTarget.status === 'published' ? 'success' : viewTarget.status === 'archived' ? 'warning' : 'gray'}>
@@ -394,13 +393,13 @@ export default function AdminProjectsPage() {
                   </Badge>
                 </div>
               </div>
-              <div className="rounded-xl bg-white/[0.03] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
                 <p className="text-xs text-text-muted">Featured</p>
-                <p className="mt-0.5 text-sm font-medium text-white">{viewTarget.isFeatured ? 'Yes' : 'No'}</p>
+                <p className="mt-0.5 text-sm font-medium text-[#111827]">{viewTarget.isFeatured ? 'Yes' : 'No'}</p>
               </div>
-              <div className="rounded-xl bg-white/[0.03] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
                 <p className="text-xs text-text-muted">Completion Date</p>
-                <p className="mt-0.5 text-sm font-medium text-white">
+                <p className="mt-0.5 text-sm font-medium text-[#111827]">
                   {viewTarget.completionDate ? formatDate(viewTarget.completionDate) : 'In progress'}
                 </p>
               </div>
@@ -410,7 +409,7 @@ export default function AdminProjectsPage() {
                 <p className="mb-2 text-xs text-text-muted">Technologies</p>
                 <div className="flex flex-wrap gap-1.5">
                   {viewTarget.technologies.map((t) => (
-                    <span key={t} className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs text-text-secondary">
+                    <span key={t} className="rounded-full border border-border bg-[#F6F7F5] px-2.5 py-0.5 text-xs text-text-secondary">
                       {t}
                     </span>
                   ))}
@@ -420,18 +419,18 @@ export default function AdminProjectsPage() {
             <div className="flex flex-wrap gap-3">
               {viewTarget.liveUrl && (
                 <a href={viewTarget.liveUrl} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition-all hover:bg-white/10">
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-[#F6F7F5] px-4 py-2.5 text-sm font-medium text-[#111827] transition-all hover:bg-[#EAEEEC]">
                   Visit Live Site
                 </a>
               )}
               {viewTarget.githubUrl && (
                 <a href={viewTarget.githubUrl} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition-all hover:bg-white/10">
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-[#F6F7F5] px-4 py-2.5 text-sm font-medium text-[#111827] transition-all hover:bg-[#EAEEEC]">
                   View Source Code
                 </a>
               )}
             </div>
-            <div className="flex justify-end border-t border-white/10 pt-4">
+            <div className="flex justify-end border-t border-border pt-4">
               <Button variant="outline" onClick={() => { setShowView(false); setViewTarget(null) }}>
                 Close
               </Button>

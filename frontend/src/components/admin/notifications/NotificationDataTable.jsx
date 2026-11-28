@@ -24,12 +24,12 @@ const typeBadgeVariant = {
 }
 
 const typeBgMap = {
-  meeting: 'bg-primary/15 text-primary',
-  payment: 'bg-success/15 text-success',
-  review: 'bg-primary/15 text-primary',
-  message: 'bg-white/10 text-text-secondary',
-  user: 'bg-primary/15 text-primary',
-  system: 'bg-warning/15 text-warning',
+  meeting: 'bg-[#E3F5EC] text-[#15423B]',
+  payment: 'bg-[#DCFCE7] text-[#15803D]',
+  review: 'bg-[#F3ECFE] text-[#7C3AED]',
+  message: 'bg-[#F1F4F2] text-[#4B5563]',
+  user: 'bg-[#E6F1FE] text-[#2563EB]',
+  system: 'bg-[#FEF3C7] text-[#D97706]',
 }
 
 function timeAgo(dateStr) {
@@ -58,7 +58,7 @@ export default function NotificationDataTable({
 }) {
   if (loading) {
     return (
-      <div className="rounded-[20px] border border-white/10 bg-white/5 p-4">
+      <div className="rounded-[20px] border border-border bg-white p-4 shadow-sm">
         <div className="space-y-3">
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="flex items-center gap-4">
@@ -78,11 +78,11 @@ export default function NotificationDataTable({
 
   if (data.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-[20px] border border-white/10 bg-white/5 px-6 py-16 text-center">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5">
+      <div className="flex flex-col items-center justify-center rounded-[20px] border border-border bg-white px-6 py-16 text-center shadow-sm">
+        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F6F7F5]">
           <Inbox strokeWidth={1.5} className="h-7 w-7 text-text-muted" />
         </div>
-        <p className="text-lg font-semibold text-white">No notifications found</p>
+        <p className="text-lg font-semibold text-[#111827]">No notifications found</p>
         <p className="mt-1 text-sm text-text-muted">Try adjusting your search or filter criteria.</p>
       </div>
     )
@@ -90,11 +90,11 @@ export default function NotificationDataTable({
 
   return (
     <div>
-      <div className="overflow-hidden rounded-[20px] border border-white/10 bg-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl">
+      <div className="overflow-hidden rounded-[20px] border border-border bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-white/10">
+              <tr className="border-b border-border bg-[#F8FAF9]">
                 {['Notification', 'Type', 'Status', 'Date', ''].map((h) => (
                   <th
                     key={h}
@@ -121,17 +121,17 @@ export default function NotificationDataTable({
                     transition={{ duration: 0.25, delay: i * 0.03, ease: 'easeInOut' }}
                     onClick={() => onSelect?.(n)}
                     className={cn(
-                      'cursor-pointer border-b border-white/5 transition-all duration-200 last:border-0',
-                      isSelected ? 'bg-primary/10' : 'hover:bg-white/[0.04]',
+                      'cursor-pointer border-b border-border transition-all duration-200 last:border-0',
+                      isSelected ? 'bg-[#E3F5EC]/60' : 'hover:bg-[#F6F7F5]',
                     )}
                   >
                     <td className="px-5 py-4">
                       <div className="flex items-start gap-3">
-                        <div className={cn('mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg', typeBgMap[n.type] || 'bg-white/10 text-text-secondary')}>
+                        <div className={cn('mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg', typeBgMap[n.type] || 'bg-[#F1F4F2] text-text-secondary')}>
                           <Icon strokeWidth={1.75} className="h-4 w-4" />
                         </div>
                         <div className="min-w-0">
-                          <p className={cn('text-sm', n.isRead ? 'font-normal text-text-secondary' : 'font-semibold text-white')}>
+                          <p className={cn('text-sm', n.isRead ? 'font-normal text-text-secondary' : 'font-semibold text-[#111827]')}>
                             {n.title}
                           </p>
                           <p className="truncate text-xs text-text-muted max-w-xs">{n.message}</p>
@@ -181,7 +181,7 @@ export default function NotificationDataTable({
 
       {pagination && data.length > 0 && (
         <div className="mt-4">
-          <Pagination {...pagination} theme="dark" />
+          <Pagination {...pagination} theme="light" />
         </div>
       )}
     </div>

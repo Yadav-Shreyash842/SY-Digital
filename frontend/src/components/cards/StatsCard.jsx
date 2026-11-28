@@ -1,22 +1,30 @@
 import { motion } from 'framer-motion'
 import { cn } from '../../utils/cn'
 
-export default function StatsCard({ icon: Icon, label, value, change, positive = true, color, theme = 'dark', index = 0, className = '' }) {
+const pastelMap = [
+  'bg-[#E3F5EC] text-[#15803D]',
+  'bg-[#FDECE4] text-[#EA580C]',
+  'bg-[#F3ECFE] text-[#7E22CE]',
+  'bg-[#E6F1FE] text-[#2563EB]',
+]
+
+export default function StatsCard({ icon: Icon, label, value, change, positive = true, index = 0, className = '' }) {
+  const iconStyle = pastelMap[index % pastelMap.length]
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.08, ease: 'easeInOut' }}
       className={cn(
-        'rounded-card border p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md',
-        theme === 'dark' ? 'border-border bg-card-bg' : 'border-gray-200 bg-white',
+        'rounded-card border border-border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md',
         className,
       )}
     >
       <div className="mb-4 flex items-center justify-between">
         {Icon && (
-          <div className={cn('flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br', color)}>
-            <Icon strokeWidth={1.75} className="h-5 w-5 text-white" />
+          <div className={cn('flex h-11 w-11 items-center justify-center rounded-xl', iconStyle)}>
+            <Icon strokeWidth={1.75} className="h-5 w-5" />
           </div>
         )}
         {change && (
@@ -25,8 +33,8 @@ export default function StatsCard({ icon: Icon, label, value, change, positive =
           </span>
         )}
       </div>
-      <p className={cn('text-sm', theme === 'dark' ? 'text-text-muted' : 'text-gray-500')}>{label}</p>
-      <p className={cn('mt-1 text-2xl font-bold', theme === 'dark' ? 'text-white' : 'text-gray-900')}>{value}</p>
+      <p className="text-sm text-text-muted">{label}</p>
+      <p className="mt-1 text-2xl font-bold text-text-primary">{value}</p>
     </motion.div>
   )
 }

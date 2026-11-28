@@ -40,10 +40,10 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <StatsCard icon={Award} label="Projects" value="250+" color="from-primary to-primary" />
-            <StatsCard icon={Users} label="Team Members" value="45+" color="from-accent-blue to-accent-cyan" theme="dark" index={1} />
-            <StatsCard icon={Rocket} label="Countries" value="40+" color="from-primary to-primary" index={2} />
-            <StatsCard icon={Target} label="Satisfaction" value="98%" color="from-accent-cyan to-accent-blue" theme="dark" index={3} />
+            <StatsCard icon={Award} label="Projects" value="250+" index={0} />
+            <StatsCard icon={Users} label="Team Members" value="45+" index={1} />
+            <StatsCard icon={Rocket} label="Countries" value="40+" index={2} />
+            <StatsCard icon={Target} label="Satisfaction" value="98%" index={3} />
           </div>
         </div>
       </SectionContainer>

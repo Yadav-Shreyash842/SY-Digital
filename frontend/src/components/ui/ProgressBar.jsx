@@ -11,11 +11,11 @@ export default function ProgressBar({ value = 0, max = 100, className = '', show
           <span>{Math.round(percent)}%</span>
         </div>
       )}
-      <div className="h-2 overflow-hidden rounded-full bg-white/10">
+      <div className="h-2 overflow-hidden rounded-full bg-[#E5EAE7]">
         <div
           className={cn(
             'h-full rounded-full transition-all duration-600 ease-in-out',
-            variant === 'gradient' ? 'bg-gradient-to-r from-primary to-accent-orange' : 'bg-success',
+            variant === 'gradient' ? 'bg-[#15423B]' : 'bg-success',
           )}
           style={{ width: `${percent}%` }}
           role="progressbar"

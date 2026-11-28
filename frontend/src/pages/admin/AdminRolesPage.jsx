@@ -5,21 +5,21 @@ import toast from 'react-hot-toast'
 
 const roleConfig = {
   admin: {
-    color: 'from-primary/20 to-primary/10',
-    border: 'border-primary/30',
-    accent: 'text-primary',
+    color: 'from-[#E3F5EC]/70 to-white',
+    border: 'border-[#BBE5D0]',
+    accent: 'text-[#15423B]',
     icon: Crown,
   },
   manager: {
-    color: 'from-primary/20 to-accent-blue/20',
-    border: 'border-primary/30',
-    accent: 'text-primary',
+    color: 'from-[#E6F1FE]/70 to-white',
+    border: 'border-[#BFDBFE]',
+    accent: 'text-[#2563EB]',
     icon: Shield,
   },
   client: {
-    color: 'from-success/20 to-success/10',
-    border: 'border-success/30',
-    accent: 'text-success',
+    color: 'from-[#F3ECFE]/70 to-white',
+    border: 'border-[#DDD6FE]',
+    accent: 'text-[#7C3AED]',
     icon: UserCheck,
   },
 }
@@ -88,12 +88,12 @@ export default function AdminRolesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold sm:text-2xl text-white">Roles & Permissions</h1>
+          <h1 className="text-xl font-bold sm:text-2xl text-[#111827]">Roles & Permissions</h1>
           <p className="mt-1 text-sm text-text-muted">
             System-defined roles and their access levels
           </p>
         </div>
-        <div className="flex items-center gap-2 rounded-card border border-border bg-card-bg px-4 py-2">
+        <div className="flex items-center gap-2 rounded-card border border-border bg-card-bg px-4 py-2 shadow-sm">
           <Shield className="h-4 w-4 text-text-muted" />
           <span className="text-sm text-text-secondary">{roles.length} System Roles</span>
         </div>
@@ -111,16 +111,16 @@ export default function AdminRolesPage() {
             return (
               <div
                 key={role.key || role.name}
-                className={`relative overflow-hidden rounded-card border ${config.border} bg-gradient-to-br ${config.color} backdrop-blur-sm transition-all duration-200 hover:shadow-lg hover:shadow-black/20`}
+                className={`relative overflow-hidden rounded-card border ${config.border} bg-gradient-to-br ${config.color} shadow-sm transition-all duration-200 hover:shadow-md`}
               >
                 <div className="p-4 sm:p-6">
                   <div className="mb-4 flex items-center gap-3">
-                    <div className={`flex h-10 w-10 items-center justify-center rounded-btn ${config.border} border bg-card-bg`}>
+                    <div className={`flex h-10 w-10 items-center justify-center rounded-btn ${config.border} border bg-white`}>
                       <Icon className={`h-5 w-5 ${config.accent}`} />
                     </div>
                     <div>
-                      <h2 className="text-lg font-semibold text-white">{role.name}</h2>
-                      <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${config.accent} bg-card-bg`}>
+                      <h2 className="text-lg font-bold text-[#111827]">{role.name}</h2>
+                      <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${config.accent} bg-white`}>
                         System Role
                       </span>
                     </div>
@@ -133,7 +133,7 @@ export default function AdminRolesPage() {
                   <div className="mb-5 flex items-center gap-2">
                     <Users className="h-4 w-4 text-text-muted" />
                     <span className="text-sm text-text-secondary">
-                      <span className="font-semibold text-white">{role.userCount ?? 0}</span> users assigned
+                      <span className="font-semibold text-[#111827]">{role.userCount ?? 0}</span> users assigned
                     </span>
                   </div>
 
@@ -160,9 +160,9 @@ export default function AdminRolesPage() {
         </div>
       )}
 
-      <div className="rounded-card border border-border bg-card-bg p-4">
+      <div className="rounded-card border border-border bg-card-bg p-4 shadow-sm">
         <p className="text-sm text-text-secondary">
-          <span className="font-medium text-white">Note:</span> These roles are defined at the system level and cannot be modified. Contact the development team to adjust role permissions or create new roles.
+          <span className="font-semibold text-[#111827]">Note:</span> These roles are defined at the system level and cannot be modified. Contact the development team to adjust role permissions or create new roles.
         </p>
       </div>
     </div>

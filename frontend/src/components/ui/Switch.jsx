@@ -1,12 +1,12 @@
 import { cn } from '../../utils/cn'
 
-export default function Switch({ label, checked, onChange, className = '', theme = 'dark', id }) {
+export default function Switch({ label, checked, onChange, className = '', id }) {
   const inputId = id || 'switch'
 
   return (
     <label htmlFor={inputId} className={cn('flex cursor-pointer items-center justify-between gap-4', className)}>
       {label && (
-        <span className={cn('text-sm font-medium', theme === 'dark' ? 'text-text-secondary' : 'text-gray-700')}>
+        <span className="text-sm font-medium text-text-primary">
           {label}
         </span>
       )}
@@ -18,7 +18,7 @@ export default function Switch({ label, checked, onChange, className = '', theme
         onClick={() => onChange?.(!checked)}
         className={cn(
           'relative h-7 w-12 shrink-0 rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary/30',
-          checked ? 'bg-primary' : 'bg-white/10',
+          checked ? 'bg-primary' : 'bg-[#D6DCD9]',
         )}
       >
         <span

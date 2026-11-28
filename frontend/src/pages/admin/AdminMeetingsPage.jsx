@@ -326,7 +326,7 @@ export default function AdminMeetingsPage() {
         className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
       >
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Meetings</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">Meetings</h1>
           <p className="mt-1 text-sm text-text-muted">
             Schedule and manage client meetings.
           </p>
@@ -381,16 +381,16 @@ export default function AdminMeetingsPage() {
         {selected && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-              <div><span className="text-text-secondary">Client:</span> <span className="font-medium text-white">{selected.name}</span></div>
-              <div><span className="text-text-secondary">Email:</span> <span className="text-white">{selected.email}</span></div>
-              <div><span className="text-text-secondary">Phone:</span> <span className="text-white">{selected.phone}</span></div>
+              <div><span className="text-text-secondary">Client:</span> <span className="font-medium text-[#111827]">{selected.name}</span></div>
+              <div><span className="text-text-secondary">Email:</span> <span className="text-[#111827]">{selected.email}</span></div>
+              <div><span className="text-text-secondary">Phone:</span> <span className="text-[#111827]">{selected.phone}</span></div>
               <div><span className="text-text-secondary">Service:</span> <Badge variant="primary">{selected.service?.title || '—'}</Badge></div>
               <div><span className="text-text-secondary">Type:</span> <Badge variant={selected.meetingType === 'online' ? 'blue' : 'primary'}>{selected.meetingType}</Badge></div>
               <div><span className="text-text-secondary">Status:</span> <Badge variant={statusVariant[selected.status]}>{selected.status?.charAt(0).toUpperCase() + selected.status?.slice(1)}</Badge></div>
-              <div><span className="text-text-secondary">Date:</span> <span className="text-white">{formatDate(selected.meetingDate)}</span></div>
-              <div><span className="text-text-secondary">Time:</span> <span className="text-white">{selected.meetingTime}</span></div>
-              <div><span className="text-text-secondary">Duration:</span> <span className="text-white">{selected.duration || 30} min</span></div>
-              <div><span className="text-text-secondary">Budget:</span> <span className="text-white">₹{selected.budget?.toLocaleString() || '0'}</span></div>
+              <div><span className="text-text-secondary">Date:</span> <span className="text-[#111827]">{formatDate(selected.meetingDate)}</span></div>
+              <div><span className="text-text-secondary">Time:</span> <span className="text-[#111827]">{selected.meetingTime}</span></div>
+              <div><span className="text-text-secondary">Duration:</span> <span className="text-[#111827]">{selected.duration || 30} min</span></div>
+              <div><span className="text-text-secondary">Budget:</span> <span className="text-[#111827]">₹{selected.budget?.toLocaleString() || '0'}</span></div>
             </div>
 
             {selected.projectRequirements && (

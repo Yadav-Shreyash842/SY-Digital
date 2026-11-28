@@ -12,22 +12,22 @@ export default function ServiceCard({ icon: Icon, title, description, tags = [],
       className={cn('group premium-card p-8', className)}
     >
       {Icon && (
-        <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/20 to-primary/20 transition-all duration-400 group-hover:shadow-[0_0_30px_rgba(239,68,68,0.3)]">
-          <Icon strokeWidth={1.75} className="h-7 w-7 text-primary" />
+        <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E3F5EC] transition-all duration-300">
+          <Icon strokeWidth={1.75} className="h-7 w-7 text-[#15423B]" />
         </div>
       )}
-      <h3 className="mb-3 text-xl font-bold">{title}</h3>
+      <h3 className="mb-3 text-xl font-bold text-[#111827]">{title}</h3>
       <p className="mb-6 text-base leading-[160%] text-text-secondary">{description}</p>
       {tags.length > 0 && (
         <div className="mb-6 flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-text-secondary">
+            <span key={tag} className="rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-3 py-1 text-xs font-medium text-[#4B5563]">
               {tag}
             </span>
           ))}
         </div>
       )}
-      <a href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-all group-hover:gap-2">
+      <a href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-[#15423B] transition-all group-hover:gap-2">
         Learn more <ArrowUpRight strokeWidth={1.75} className="h-4 w-4" />
       </a>
     </motion.div>

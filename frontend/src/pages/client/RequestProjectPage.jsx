@@ -40,36 +40,36 @@ export default function RequestProjectPage() {
       <PageHeader
         title="Request a Project"
         description="Tell us about your vision and we'll get back to you with a plan."
-        theme="dark"
+        theme="light"
       />
 
       <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-6">
-          <div className="glass-card rounded-[28px] border border-white/10 p-6">
+          <div className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-btn bg-primary/20">
-                <FolderKanban strokeWidth={1.75} className="h-6 w-6 text-primary" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E3F5EC]">
+                <FolderKanban strokeWidth={1.75} className="h-6 w-6 text-[#15423B]" />
               </div>
               <div>
-                <p className="font-semibold text-white">How it works</p>
-                <p className="mt-1 text-sm text-slate-400">Submit your project idea with as much detail as possible. Our team will review it and get back to you within 48 hours.</p>
+                <p className="font-bold text-[#111827]">How it works</p>
+                <p className="mt-1 text-sm text-[#4B5563]">Submit your project idea with as much detail as possible. Our team will review it and get back to you within 48 hours.</p>
               </div>
             </div>
           </div>
-          <div className="glass-card rounded-[28px] border border-white/10 p-6">
+          <div className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-btn bg-accent-blue/20">
-                <Sparkles strokeWidth={1.75} className="h-6 w-6 text-accent-blue" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6F1FE]">
+                <Sparkles strokeWidth={1.75} className="h-6 w-6 text-[#2563EB]" />
               </div>
               <div>
-                <p className="font-semibold text-white">What happens next?</p>
-                <p className="mt-1 text-sm text-slate-400">Once approved, your request becomes an active project. You can track progress from your project dashboard.</p>
+                <p className="font-bold text-[#111827]">What happens next?</p>
+                <p className="mt-1 text-sm text-[#4B5563]">Once approved, your request becomes an active project. You can track progress from your project dashboard.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="glass-card rounded-[32px] border border-white/10 p-8 space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm space-y-5">
           <Input
             label="Project Title"
             placeholder="e.g. E-commerce Website Redesign"

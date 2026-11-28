@@ -27,8 +27,8 @@ export default function Navbar({ onOpenProjectForm }) {
       <header
         className={`fixed top-0 left-0 right-0 z-50 h-20 transition-all duration-300 ${
           scrolled
-            ? 'mx-4 mt-3 max-w-[calc(100%-32px)] sm:mx-6 sm:max-w-[calc(100%-48px)] lg:mx-auto lg:left-0 lg:right-0 lg:max-w-[1360px] bg-white/[0.03] border border-white/[0.08] backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.3)] rounded-[20px]'
-            : 'bg-transparent'
+            ? 'mx-4 mt-3 max-w-[calc(100%-32px)] sm:mx-6 sm:max-w-[calc(100%-48px)] lg:mx-auto lg:left-0 lg:right-0 lg:max-w-[1360px] bg-white/90 border border-[#E4E8E6] backdrop-blur-xl shadow-[0_8px_30px_rgba(17,24,39,0.08)] rounded-full'
+            : 'bg-white/75 border-b border-[#E4E8E6]/70 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -36,12 +36,12 @@ export default function Navbar({ onOpenProjectForm }) {
             <Logo />
           </Link>
 
-          <nav className="hidden items-center gap-10 lg:flex">
+          <nav className="hidden items-center gap-9 lg:flex">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="relative text-sm font-medium text-text-secondary transition-colors duration-300 hover:text-white after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-gradient-to-r after:from-accent-purple after:to-accent-orange after:transition-all after:duration-300 hover:after:w-full after:shadow-[0_0_8px_rgba(139,92,246,0.5)]"
+                className="relative text-sm font-medium text-[#4B5563] transition-colors duration-200 hover:text-[#15423B] after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-[#15423B] after:transition-all after:duration-300 hover:after:w-full"
               >
                 {link.label}
               </a>
@@ -51,24 +51,24 @@ export default function Navbar({ onOpenProjectForm }) {
           <div className="hidden items-center gap-4 lg:flex">
             <Link
               to="/login"
-              className="text-sm font-medium text-text-secondary transition-colors hover:text-white"
+              className="text-sm font-medium text-[#4B5563] transition-colors hover:text-[#111827]"
             >
               Login
             </Link>
             <Link
               to="/client"
-              className="text-sm font-medium text-text-secondary transition-colors hover:text-white"
+              className="text-sm font-medium text-[#4B5563] transition-colors hover:text-[#111827]"
             >
               Client Portal
             </Link>
-            <Button variant="nav" onClick={onOpenProjectForm}>
-              Get Started
+            <Button variant="nav" size="sm" onClick={onOpenProjectForm}>
+              Let&apos;s Talk →
             </Button>
           </div>
 
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-white/20 bg-white/[0.04] backdrop-blur-xl lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E4E8E6] bg-white text-[#111827] lg:hidden"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
           >
@@ -84,22 +84,22 @@ export default function Navbar({ onOpenProjectForm }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm lg:hidden"
               onClick={() => setMobileOpen(false)}
             />
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ duration: 0.4, ease: 'easeInOut' }}
-              className="fixed right-0 top-0 z-50 flex h-full w-[min(320px,85vw)] flex-col bg-[#0d1025]/90 backdrop-blur-2xl border-l border-white/[0.08] p-6 lg:hidden"
+              transition={{ duration: 0.35, ease: 'easeInOut' }}
+              className="fixed right-0 top-0 z-50 flex h-full w-[min(320px,85vw)] flex-col border-l border-[#E4E8E6] bg-white p-6 text-[#111827] shadow-2xl lg:hidden"
             >
               <div className="mb-8 flex items-center justify-between">
                 <Logo />
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-white/20 bg-white/[0.04] backdrop-blur-xl"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E4E8E6] bg-[#F6F7F5] text-[#111827]"
                   aria-label="Close menu"
                 >
                   <X strokeWidth={1.75} className="h-5 w-5" />
@@ -111,7 +111,7 @@ export default function Navbar({ onOpenProjectForm }) {
                     key={link.label}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="text-lg font-medium text-text-secondary hover:text-white transition-colors"
+                    className="text-lg font-medium text-[#4B5563] transition-colors hover:text-[#15423B]"
                   >
                     {link.label}
                   </a>
@@ -119,14 +119,14 @@ export default function Navbar({ onOpenProjectForm }) {
                 <Link
                   to="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="text-lg font-medium text-text-secondary hover:text-white transition-colors"
+                  className="text-lg font-medium text-[#4B5563] transition-colors hover:text-[#15423B]"
                 >
                   Login
                 </Link>
                 <Link
                   to="/client"
                   onClick={() => setMobileOpen(false)}
-                  className="text-lg font-medium text-text-secondary hover:text-white transition-colors"
+                  className="text-lg font-medium text-[#4B5563] transition-colors hover:text-[#15423B]"
                 >
                   Client Portal
                 </Link>

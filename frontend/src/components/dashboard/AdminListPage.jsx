@@ -48,7 +48,7 @@ export default function AdminListPage({
       <Table
         columns={columns}
         data={data}
-        theme="dark"
+        theme="light"
         searchable={searchable}
         searchValue={searchValue}
         onSearchChange={onSearchChange}

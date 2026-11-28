@@ -7,17 +7,15 @@ const Input = forwardRef(function Input({
   hint,
   className = '',
   inputClassName = '',
-  theme = 'dark',
+  theme = 'light',
   id,
   ...props
 }, ref) {
   const inputId = id || label?.toLowerCase().replace(/\s+/g, '-')
 
   const baseInput = cn(
-    'h-12 w-full rounded-input border px-4 text-base transition-all duration-300 focus:outline-none focus:ring-2',
-    theme === 'dark'
-      ? 'border-border bg-white/5 text-white placeholder:text-text-placeholder focus:border-primary focus:ring-primary/20'
-      : 'border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 focus:border-primary focus:ring-primary/20',
+    'h-12 w-full rounded-input border px-4 text-sm transition-all duration-300 focus:outline-none focus:ring-2',
+    'border-border bg-white text-text-primary placeholder:text-text-placeholder focus:border-primary focus:ring-primary/15',
     error && 'border-danger focus:border-danger focus:ring-danger/20',
     inputClassName,
   )
@@ -25,7 +23,7 @@ const Input = forwardRef(function Input({
   return (
     <div className={cn('space-y-2', className)}>
       {label && (
-        <label htmlFor={inputId} className={cn('block text-sm font-medium', theme === 'dark' ? 'text-text-secondary' : 'text-gray-700')}>
+        <label htmlFor={inputId} className={cn('block text-sm font-medium', theme === 'dark' ? 'text-text-primary' : 'text-gray-700')}>
           {label}
         </label>
       )}

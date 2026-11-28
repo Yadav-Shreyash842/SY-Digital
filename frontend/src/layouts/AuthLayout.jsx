@@ -4,20 +4,20 @@ import Logo from '../components/ui/Logo'
 
 export default function AuthLayout() {
   return (
-    <div className="relative flex min-h-screen">
-      <div className="hidden w-1/2 bg-gradient-to-br from-primary/20 via-accent-blue/10 to-primary-bg lg:block">
+    <div className="relative flex min-h-screen bg-primary-bg text-text-primary">
+      <div className="hidden w-1/2 bg-[#143D36] text-white lg:block">
         <div className="flex h-full flex-col justify-between p-12">
-          <Logo />
+          <Logo light />
           <div>
-            <h2 className="text-3xl font-bold leading-tight">
+            <h2 className="text-3xl font-bold leading-tight text-white">
               Build Digital Excellence<br />
-              <span className="text-primary">With SY Digital</span>
+              <span className="text-[#86EFAC]">With SY Digital</span>
             </h2>
-            <p className="mt-4 max-w-md text-text-secondary">
+            <p className="mt-4 max-w-md text-white/75">
               Premium digital agency platform for brands that demand excellence.
             </p>
           </div>
-          <p className="text-sm text-text-muted">© {new Date().getFullYear()} SY Digital</p>
+          <p className="text-sm text-white/60">© {new Date().getFullYear()} SY Digital</p>
         </div>
       </div>
 
@@ -25,7 +25,7 @@ export default function AuthLayout() {
         <div className="mb-8 lg:hidden">
           <Link to="/"><Logo /></Link>
         </div>
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md rounded-card border border-border bg-white p-8 shadow-sm">
           <Outlet />
         </div>
       </div>

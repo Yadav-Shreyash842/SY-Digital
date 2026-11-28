@@ -34,17 +34,17 @@ export default function Drawer({ isOpen, onClose, title, children, side = 'right
             exit={slideFrom}
             transition={{ duration: 0.4, ease: 'easeInOut' }}
             className={cn(
-              'fixed inset-y-0 z-50 flex w-[min(400px,90vw)] flex-col border-border bg-secondary-bg shadow-xl',
+              'fixed inset-y-0 z-50 flex w-[min(400px,90vw)] flex-col border-border bg-secondary-bg text-text-primary shadow-xl',
               side === 'right' ? 'right-0 border-l' : 'left-0 border-r',
               className,
             )}
           >
-            <div className="flex h-[72px] items-center justify-between border-b border-white/8 px-6">
+            <div className="flex h-[72px] items-center justify-between border-b border-border px-6">
               {title && <h2 className="text-lg font-bold">{title}</h2>}
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-text-secondary hover:bg-secondary-card hover:text-text-primary"
                 aria-label="Close drawer"
               >
                 <X strokeWidth={1.75} className="h-5 w-5" />

@@ -179,7 +179,7 @@ export default function AdminMediaPage() {
                 <div className="p-4">
                   <div className="flex items-center gap-2">
                     <Icon strokeWidth={1.75} className="h-4 w-4 text-text-muted" />
-                    <p className="truncate text-sm font-medium text-white">{item.originalName || 'Unnamed media'}</p>
+                    <p className="truncate text-sm font-medium text-[#111827]">{item.originalName || 'Unnamed media'}</p>
                   </div>
                   <p className="mt-1 text-xs text-text-secondary">
                     {formatBytes(item.bytes)}
@@ -188,7 +188,7 @@ export default function AdminMediaPage() {
                   <div className="mt-3 flex gap-2">
                     <button
                       onClick={() => copyToClipboard(item)}
-                      className="flex h-8 items-center gap-1.5 rounded-btn border border-border px-2.5 text-xs font-medium text-text-secondary transition-colors hover:bg-white/5"
+                      className="flex h-8 items-center gap-1.5 rounded-btn border border-border px-2.5 text-xs font-medium text-text-secondary transition-colors hover:bg-[#F6F7F5]"
                       title="Copy URL"
                     >
                       {copiedId === item._id ? (

@@ -78,7 +78,7 @@ export default function AdminProfilePage() {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="rounded-card border border-border bg-card-bg p-6 text-center shadow-sm">
           <Avatar name={fullName} size="xl" className="mx-auto mb-4 !h-20 !w-20 !text-xl" />
-          <h3 className="text-lg font-bold text-white">{fullName}</h3>
+          <h3 className="text-lg font-bold text-[#111827]">{fullName}</h3>
           <p className="text-sm text-text-secondary">{email}</p>
           <Badge variant="primary" className="mt-3">{roleBadgeLabel}</Badge>
           {user?.isVerified && (
@@ -88,7 +88,7 @@ export default function AdminProfilePage() {
 
         <div className="space-y-5 rounded-card border border-border bg-card-bg p-6 shadow-sm lg:col-span-2">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-white">Profile Information</h3>
+            <h3 className="text-base font-bold text-[#111827]">Profile Information</h3>
             {!editing && (
               <Button variant="outline" onClick={() => setEditing(true)}>
                 Edit
@@ -126,15 +126,15 @@ export default function AdminProfilePage() {
             <div className="space-y-4">
               <div>
                 <p className="text-xs font-medium text-text-secondary">Full Name</p>
-                <p className="text-sm text-white">{fullName}</p>
+                <p className="text-sm font-medium text-[#111827]">{fullName}</p>
               </div>
               <div>
                 <p className="text-xs font-medium text-text-secondary">Email</p>
-                <p className="text-sm text-white">{email}</p>
+                <p className="text-sm font-medium text-[#111827]">{email}</p>
               </div>
               <div>
                 <p className="text-xs font-medium text-text-secondary">Phone</p>
-                <p className="text-sm text-white">{phone || 'Not set'}</p>
+                <p className="text-sm font-medium text-[#111827]">{phone || 'Not set'}</p>
               </div>
             </div>
           )}
@@ -145,7 +145,7 @@ export default function AdminProfilePage() {
         onSubmit={handleChangePassword}
         className="space-y-5 rounded-card border border-border bg-card-bg p-6 shadow-sm"
       >
-        <h3 className="text-base font-bold text-white">Change Password</h3>
+        <h3 className="text-base font-bold text-[#111827]">Change Password</h3>
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Current Password" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} required />
         </div>

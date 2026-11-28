@@ -175,12 +175,12 @@ export default function AdminProjectRequestsPage() {
               <Sparkles className="h-4 w-4 text-primary" strokeWidth={1.75} />
               Project Requests
             </div>
-            <h1 className="mt-4 text-2xl font-semibold text-white sm:text-3xl lg:text-4xl">Client Project Requests</h1>
+            <h1 className="mt-4 text-2xl font-bold text-[#111827] sm:text-3xl lg:text-4xl">Client Project Requests</h1>
             <p className="mt-3 max-w-2xl text-sm text-text-muted">
               Review incoming project requests, approve or reject them, and connect with clients to start delivery.
             </p>
           </div>
-          <div className="inline-flex items-center gap-3 rounded-btn bg-card-bg border border-border px-4 py-3 text-sm text-text-secondary">
+          <div className="inline-flex items-center gap-3 rounded-btn bg-[#F6F7F5] border border-border px-4 py-3 text-sm font-medium text-[#111827]">
             {total} total request{total !== 1 ? 's' : ''}
           </div>
         </div>
@@ -192,22 +192,29 @@ export default function AdminProjectRequestsPage() {
         transition={{ duration: 0.4, delay: 0.05 }}
         className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4"
       >
-        {stats.map((item, i) => (
-          <motion.div
-            key={item.label}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: i * 0.06 }}
-            className="rounded-card border border-border bg-card-bg p-6"
-          >
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-btn bg-linear-to-br from-primary/20 to-primary/20 text-white">
-              <item.icon strokeWidth={1.75} className="h-5 w-5" />
-            </div>
-            <p className="mt-4 text-sm uppercase tracking-[0.18em] text-text-muted">{item.label}</p>
-            <p className="mt-3 text-3xl font-semibold text-white">{item.value}</p>
-            <div className={`mt-4 h-2 rounded-full bg-white/10 bg-linear-to-r ${item.accent}`} />
-          </motion.div>
-        ))}
+        {stats.map((item, i) => {
+          const iconBg = [
+            'bg-[#E3F5EC] text-[#15423B]',
+            'bg-[#FEF3C7] text-[#D97706]',
+            'bg-[#DCFCE7] text-[#15803D]',
+            'bg-[#FEE2E2] text-[#DC2626]',
+          ][i % 4]
+          return (
+            <motion.div
+              key={item.label}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: i * 0.06 }}
+              className="rounded-card border border-border bg-card-bg p-6 shadow-sm"
+            >
+              <div className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${iconBg}`}>
+                <item.icon strokeWidth={1.75} className="h-5 w-5" />
+              </div>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">{item.label}</p>
+              <p className="mt-2 text-3xl font-bold text-[#111827]">{item.value}</p>
+            </motion.div>
+          )
+        })}
       </motion.div>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -218,7 +225,7 @@ export default function AdminProjectRequestsPage() {
             placeholder="Search by client, title, category..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-12 w-full rounded-input border border-border bg-card-bg pl-12 pr-4 text-sm text-white placeholder:text-text-muted outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="h-12 w-full rounded-input border border-border bg-white pl-12 pr-4 text-sm text-[#111827] placeholder:text-text-muted outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </div>
         <div className="w-full sm:w-48">
@@ -235,7 +242,7 @@ export default function AdminProjectRequestsPage() {
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
       ) : data.length === 0 ? (
-        <div className="rounded-card border border-border bg-card-bg p-12 text-center">
+        <div className="rounded-card border border-border bg-card-bg p-12 text-center shadow-sm">
           <FolderKanban strokeWidth={1.75} className="mx-auto h-10 w-10 text-text-muted" />
           <p className="mt-4 text-text-muted">No project requests found.</p>
         </div>
@@ -249,20 +256,20 @@ export default function AdminProjectRequestsPage() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: i * 0.04 }}
-              className="rounded-card border border-border bg-card-bg p-6 text-left transition-all duration-300 hover:border-border hover:bg-white/[0.04] hover:shadow-lg"
+              className="rounded-card border border-border bg-card-bg p-6 text-left shadow-sm transition-all duration-300 hover:border-[#15423B]/40 hover:bg-[#F8FAF9]"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-lg font-semibold text-white">{req.title}</p>
+                  <p className="truncate text-lg font-bold text-[#111827]">{req.title}</p>
                   <p className="mt-1 text-sm text-text-muted">{req.clientName}</p>
                 </div>
                 <Badge variant={statusVariant[req.status]}>{req.status}</Badge>
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-btn bg-card-bg border border-border px-3 py-1 text-xs text-text-secondary">{req.category}</span>
+                <span className="rounded-btn bg-[#F6F7F5] border border-border px-3 py-1 text-xs text-text-secondary">{req.category}</span>
                 {req.budget > 0 && (
-                  <span className="rounded-btn bg-card-bg border border-border px-3 py-1 text-xs text-text-secondary">INR {req.budget.toLocaleString()}</span>
+                  <span className="rounded-btn bg-[#F6F7F5] border border-border px-3 py-1 text-xs text-text-secondary">INR {req.budget.toLocaleString()}</span>
                 )}
               </div>
 
@@ -291,8 +298,8 @@ export default function AdminProjectRequestsPage() {
               onClick={() => setPage(p)}
               className={`h-10 w-10 rounded-full text-sm font-semibold transition ${
                 page === p
-                  ? 'bg-primary text-white'
-                  : 'bg-card-bg text-text-muted hover:bg-white/10'
+                  ? 'bg-[#15423B] text-white'
+                  : 'border border-border bg-white text-[#4B5563] hover:bg-[#F6F7F5]'
               }`}
             >
               {p}
@@ -307,7 +314,7 @@ export default function AdminProjectRequestsPage() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-sm text-text-muted">Client</p>
-                <p className="font-semibold text-white">{selected.clientName}</p>
+                <p className="font-semibold text-[#111827]">{selected.clientName}</p>
                 <p className="text-sm text-text-secondary">{selected.clientEmail}</p>
               </div>
               <Badge variant={statusVariant[selected.status]}>{selected.status}</Badge>
@@ -315,7 +322,7 @@ export default function AdminProjectRequestsPage() {
 
             <div>
               <p className="text-sm text-text-muted">Project Title</p>
-              <p className="font-semibold text-white">{selected.title}</p>
+              <p className="font-semibold text-[#111827]">{selected.title}</p>
             </div>
 
             <div>
@@ -332,19 +339,19 @@ export default function AdminProjectRequestsPage() {
               {selected.budget > 0 && (
                 <div>
                   <p className="text-sm text-text-muted">Budget</p>
-                  <p className="font-semibold text-white">INR {selected.budget.toLocaleString()}</p>
+                  <p className="font-semibold text-[#111827]">INR {selected.budget.toLocaleString()}</p>
                 </div>
               )}
               {selected.timeline && (
                 <div>
                   <p className="text-sm text-text-muted">Timeline</p>
-                  <p className="font-semibold text-white">{selected.timeline}</p>
+                  <p className="font-semibold text-[#111827]">{selected.timeline}</p>
                 </div>
               )}
             </div>
 
             {selected.adminNotes && (
-              <div className="rounded-btn border border-border bg-card-bg p-4">
+              <div className="rounded-btn border border-border bg-[#F6F7F5] p-4">
                 <p className="text-xs uppercase tracking-[0.18em] text-text-muted">Admin Notes</p>
                 <p className="mt-1 text-sm text-text-secondary">{selected.adminNotes}</p>
               </div>
@@ -391,7 +398,7 @@ export default function AdminProjectRequestsPage() {
               )}
               <Link
                 to="/client/messages"
-                className="inline-flex items-center gap-2 rounded-btn border border-border bg-card-bg px-5 py-3 text-sm font-semibold text-text-secondary transition hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-btn border border-border bg-white px-5 py-3 text-sm font-semibold text-[#111827] transition hover:bg-[#F6F7F5]"
               >
                 <MessageSquare strokeWidth={1.75} className="h-4 w-4" />
                 Contact Client

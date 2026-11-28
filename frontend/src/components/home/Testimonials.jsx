@@ -33,11 +33,11 @@ export default function Testimonials() {
         transition={{ duration: 0.6, ease: 'easeInOut' }}
         className="mb-16 text-center"
       >
-        <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-wider text-accent-purple">
+        <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-[#15423B]">
           Testimonials
         </span>
-        <h2 className="mb-6 text-2xl font-bold sm:text-[32px] lg:text-[40px]">
-          What Our <span className="text-gradient">Clients Say</span>
+        <h2 className="mb-6 text-2xl font-bold text-[#111827] sm:text-[32px] lg:text-[40px]">
+          What Our <span className="text-[#15423B]">Clients Say</span>
         </h2>
       </motion.div>
 
@@ -49,22 +49,22 @@ export default function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: i * 0.1, ease: 'easeInOut' }}
-            className="bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] rounded-[24px] p-8 transition-all duration-400 hover:border-accent-purple/30 hover:shadow-[0_0_30px_rgba(139,92,246,0.1)]"
+            className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#15423B]/35 hover:shadow-md"
           >
-            <Quote strokeWidth={1.75} className="mb-4 h-8 w-8 text-accent-purple/50" />
-            <p className="mb-6 text-base leading-[160%] text-text-secondary">{item.content}</p>
+            <Quote strokeWidth={1.75} className="mb-4 h-8 w-8 text-[#15423B]/30" />
+            <p className="mb-6 text-base leading-[160%] text-[#4B5563]">{item.content}</p>
             <div className="mb-4 flex gap-1">
               {Array.from({ length: item.rating }).map((_, j) => (
-                <Star key={j} strokeWidth={1.75} className="h-4 w-4 fill-warning text-warning" />
+                <Star key={j} strokeWidth={1.75} className="h-4 w-4 fill-[#F59E0B] text-[#F59E0B]" />
               ))}
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent-blue text-sm font-bold">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#15423B] text-sm font-bold text-white">
                 {item.name.charAt(0)}
               </div>
               <div>
-                <p className="font-semibold">{item.name}</p>
-                <p className="text-sm text-text-muted">{item.role}</p>
+                <p className="font-semibold text-[#111827]">{item.name}</p>
+                <p className="text-sm text-[#6B7280]">{item.role}</p>
               </div>
             </div>
           </motion.div>

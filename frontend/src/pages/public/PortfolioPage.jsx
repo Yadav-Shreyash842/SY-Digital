@@ -89,7 +89,7 @@ export default function PortfolioPage() {
           {loading ? (
             <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="overflow-hidden rounded-[24px] border border-white/8">
+                <div key={i} className="overflow-hidden rounded-[24px] border border-[#E4E8E6] bg-white">
                   <Skeleton className="aspect-[4/3] rounded-none" />
                   <div className="space-y-3 p-6">
                     <Skeleton className="h-4 w-24" />
@@ -106,10 +106,10 @@ export default function PortfolioPage() {
             </div>
           ) : filteredProjects.length === 0 ? (
             <div className="flex flex-col items-center py-20 text-center">
-              <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-card-bg">
+              <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-[#E4E8E6] bg-white shadow-sm">
                 <Search strokeWidth={1.5} className="h-8 w-8 text-text-muted" />
               </div>
-              <h3 className="mb-2 text-xl font-bold">No matching projects found</h3>
+              <h3 className="mb-2 text-xl font-bold text-[#111827]">No matching projects found</h3>
               <p className="mb-6 max-w-sm text-sm text-text-muted">
                 Try clearing your search query or selecting a different category filter.
               </p>
@@ -120,7 +120,7 @@ export default function PortfolioPage() {
                   setActiveCategory('All Projects')
                   setVisibleCount(ITEMS_PER_PAGE)
                 }}
-                className="rounded-full border border-primary bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-[0_4px_20px_rgba(139,92,246,0.35)] transition-all duration-200 hover:bg-primary-hover"
+                className="rounded-full bg-[#111827] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#15423B]"
               >
                 Reset All Filters
               </button>
@@ -138,7 +138,7 @@ export default function PortfolioPage() {
                   <button
                     type="button"
                     onClick={handleLoadMore}
-                    className="rounded-full border border-border bg-card-bg/75 px-9 py-4 text-sm font-bold text-white backdrop-blur-xl transition-all duration-200 hover:border-primary hover:shadow-[0_0_20px_rgba(139,92,246,0.25)]"
+                    className="rounded-full border border-[#E4E8E6] bg-white px-9 py-4 text-sm font-bold text-[#111827] shadow-sm transition-all duration-200 hover:border-[#15423B] hover:text-[#15423B]"
                   >
                     Load More Projects
                   </button>
