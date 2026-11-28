@@ -63,8 +63,8 @@ export default function AdminProjectsPage() {
       const res = await projectService.list(params)
       const payload = res?.data
       setData(payload?.projects || [])
-      setTotalPages(payload?.totalPages || 1)
-      setTotal(payload?.total || 0)
+      setTotalPages(payload?.pagination?.totalPages || payload?.totalPages || 1)
+      setTotal(payload?.pagination?.totalItems ?? payload?.total ?? 0)
     } catch {
       toast.error('Failed to load projects')
     } finally {
@@ -106,7 +106,8 @@ export default function AdminProjectsPage() {
       fetchData()
       fetchStats()
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Failed to create project')
+      const detail = err?.response?.data?.errors?.[0]?.message
+      toast.error(detail || err?.response?.data?.message || 'Failed to create project')
       throw err
     } finally {
       setFormLoading(false)
@@ -123,7 +124,8 @@ export default function AdminProjectsPage() {
       fetchData()
       fetchStats()
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Failed to update project')
+      const detail = err?.response?.data?.errors?.[0]?.message
+      toast.error(detail || err?.response?.data?.message || 'Failed to update project')
       throw err
     } finally {
       setFormLoading(false)
@@ -350,6 +352,7 @@ export default function AdminProjectsPage() {
       </div>
 
       <ProjectFormModal
+        key={editData?._id ? `copy-${editData._id}` : 'create'}
         isOpen={showCreate}
         onClose={() => { setShowCreate(false); setEditData(null) }}
         onSubmit={handleCreate}
@@ -357,6 +360,7 @@ export default function AdminProjectsPage() {
       />
 
       <ProjectFormModal
+        key={editData?._id ? `edit-${editData._id}` : 'edit'}
         isOpen={showEdit}
         onClose={() => { setShowEdit(false); setEditData(null) }}
         onSubmit={handleEdit}

@@ -196,6 +196,12 @@ const buildProjectSort = (sortKey) => {
     }
 };
 
+const deriveShortDescription = (description = "") => {
+    const clean = String(description).replace(/\s+/g, " ").trim();
+    if (clean.length <= 250) return clean;
+    return `${clean.slice(0, 247).trimEnd()}...`;
+};
+
 const createProject = async (projectData, userId) => {
 
     const baseSlug = slugify(projectData.title);
@@ -208,8 +214,16 @@ const createProject = async (projectData, userId) => {
         counter++;
     }
 
+    const sanitizedData = { ...projectData };
+    if (!sanitizedData.shortDescription || !String(sanitizedData.shortDescription).trim()) {
+        sanitizedData.shortDescription = deriveShortDescription(sanitizedData.description);
+    }
+    if (!sanitizedData.completionDate) {
+        delete sanitizedData.completionDate;
+    }
+
     const project = await Project.create({
-        ...projectData,
+        ...sanitizedData,
         slug,
         createdBy: userId,
     });
@@ -346,7 +360,11 @@ const updateProject = async (projectId, updateData) => {
 
     allowedFields.forEach((field) => {
         if (updateData[field] !== undefined) {
-            project[field] = updateData[field];
+            if (field === "completionDate" && !updateData[field]) {
+                project[field] = null;
+            } else {
+                project[field] = updateData[field];
+            }
         }
     });
 

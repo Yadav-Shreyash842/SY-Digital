@@ -73,8 +73,8 @@ app.use(cors({
 app.use(rateLimiter);
 
 // Body Parsers
-app.use(express.json({ limit: "10kb" }));
-app.use(express.urlencoded({ extended: true, limit: "10kb" }));
+app.use(express.json({ limit: "100kb" }));
+app.use(express.urlencoded({ extended: true, limit: "100kb" }));
 
 // NoSQL Query Injection Sanitization (must run after body parsers)
 app.use(mongoSanitize());

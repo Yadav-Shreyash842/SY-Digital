@@ -10,9 +10,8 @@ const projectValidator = [
         .withMessage("Project title must be between 3 and 120 characters"),
 
     body("shortDescription")
+        .optional({ values: "falsy" })
         .trim()
-        .notEmpty()
-        .withMessage("Short description is required")
         .isLength({ max: 250 })
         .withMessage("Short description cannot exceed 250 characters"),
 

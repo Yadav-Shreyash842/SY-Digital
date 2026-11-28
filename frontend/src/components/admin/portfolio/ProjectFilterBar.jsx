@@ -3,11 +3,15 @@ import Select from '../../ui/Select'
 
 const categoryOptions = [
   { value: '', label: 'All Categories' },
+  { value: 'Enterprise Web Platform', label: 'Enterprise Web Platform' },
+  { value: 'Full-Stack Real-Time App', label: 'Full-Stack Real-Time App' },
   { value: 'Web App', label: 'Web App' },
-  { value: 'E-Commerce', label: 'E-Commerce' },
-  { value: 'Branding', label: 'Branding' },
+  { value: 'Web Development', label: 'Web Development' },
   { value: 'SaaS Platform', label: 'SaaS Platform' },
+  { value: 'E-Commerce', label: 'E-Commerce' },
+  { value: 'UI/UX Design', label: 'UI/UX Design' },
   { value: 'Mobile App', label: 'Mobile App' },
+  { value: 'Branding', label: 'Branding' },
   { value: 'Campaign', label: 'Campaign' },
 ]
 
