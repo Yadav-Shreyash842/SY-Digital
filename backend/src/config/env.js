@@ -34,7 +34,7 @@ const env = cleanEnv(process.env, {
 
     GROQ_API_KEY: str({ default: "" }),
 
-    GROQ_MODEL: str({ default: "llama-3.1-8b-instant" }),
+    GROQ_MODEL: str({ default: "qwen/qwen3.8-27b" }),
 
     AI_TEMPERATURE: num({ default: 0.7 }),
 
