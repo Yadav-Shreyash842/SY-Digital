@@ -140,7 +140,6 @@ async function seed() {
           backend: ["High-Availability Publishing Platform", "Media & Content Delivery"],
           modules: ["Live News Feed", "Regional Editions", "Article Reader", "Category Portals"],
         },
-        images: [],
         liveUrl: "https://gujaratmitra.in/",
         isFeatured: true,
         isMainFeatured: true,
@@ -160,7 +159,7 @@ async function seed() {
           "Simplifying multi-attraction discovery, 1-day vs. multi-day pass configuration, visit-date scheduling, and reliable online checkout for thousands of Statue of Unity and Ekta Nagar visitors.",
         solution:
           "Engineered a fast, SEO-optimized Next.js and Tailwind CSS web platform powered by Next.js API Routes, Supabase/PostgreSQL storage, an interactive cart and booking widget, and integrated online payment processing.",
-        category: "Web App",
+        category: "Enterprise Web Platform",
         clientName: "Rishi",
         role: "Full-Stack Developer",
         technologies: [
@@ -250,7 +249,7 @@ async function seed() {
         },
         liveUrl: "https://theunitysafar.com/",
         isFeatured: true,
-        isMainFeatured: false,
+        isMainFeatured: true,
         featuredOrder: 2,
         status: "published",
         createdBy: admin._id,
