@@ -56,11 +56,11 @@ function SidebarContent({
   navigate,
 }) {
   return (
-    <div className="flex h-full flex-col bg-sidebar-bg text-white">
+    <div className="flex h-full flex-col bg-white text-[#111827]">
       <div className="flex h-[88px] items-center justify-between border-b border-border px-5">
         {!collapsed && <Logo />}
         {collapsed && !mobile && (
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-btn bg-gradient-to-br from-primary to-accent-orange text-sm font-bold text-white">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#15423B] text-sm font-bold text-white">
             SY
           </div>
         )}
@@ -68,7 +68,7 @@ function SidebarContent({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="hidden lg:flex h-10 w-10 items-center justify-center rounded-btn border border-border text-white hover:bg-white/5"
+            className="hidden lg:flex h-10 w-10 items-center justify-center rounded-xl border border-border text-[#4B5563] hover:bg-[#F3F6F5] hover:text-[#111827]"
           >
             <ChevronLeft strokeWidth={1.75} className={`h-5 w-5 transition-transform ${collapsed ? 'rotate-180' : ''}`} />
           </button>
@@ -76,8 +76,8 @@ function SidebarContent({
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-5">
-        <div className="mb-6 px-2 text-xs uppercase tracking-[0.24em] text-text-muted">Main</div>
-        <div className="space-y-2">
+        <div className="mb-4 px-2 text-xs font-semibold uppercase tracking-[0.2em] text-text-muted">Main</div>
+        <div className="space-y-1.5">
           {sidebarLinks.slice(0, 5).map(({ icon: Icon, label, to }) => (
             <NavLink
               key={to}
@@ -85,10 +85,10 @@ function SidebarContent({
               end={to === '/admin'}
               onClick={() => mobile && onCloseMobile()}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-btn px-4 py-3 text-sm font-medium transition-all duration-300 ${
+                `flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-primary/15 text-white shadow-[0_0_20px_rgba(239,68,68,0.18)]'
-                    : 'text-text-secondary hover:bg-white/5 hover:text-white'
+                    ? 'bg-[#15423B] text-white shadow-sm'
+                    : 'text-text-secondary hover:bg-[#F3F6F5] hover:text-[#111827]'
                 }`
               }
             >
@@ -98,18 +98,18 @@ function SidebarContent({
           ))}
         </div>
 
-        <div className="mt-8 mb-6 px-2 text-xs uppercase tracking-[0.24em] text-text-muted">Operations</div>
-        <div className="space-y-2">
+        <div className="mt-7 mb-4 px-2 text-xs font-semibold uppercase tracking-[0.2em] text-text-muted">Operations</div>
+        <div className="space-y-1.5">
           {sidebarLinks.slice(5, 12).map(({ icon: Icon, label, to }) => (
             <NavLink
               key={to}
               to={to}
               onClick={() => mobile && onCloseMobile()}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-btn px-4 py-3 text-sm font-medium transition-all duration-300 ${
+                `flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-primary/15 text-white shadow-[0_0_20px_rgba(239,68,68,0.18)]'
-                    : 'text-text-secondary hover:bg-white/5 hover:text-white'
+                    ? 'bg-[#15423B] text-white shadow-sm'
+                    : 'text-text-secondary hover:bg-[#F3F6F5] hover:text-[#111827]'
                 }`
               }
             >
@@ -119,18 +119,18 @@ function SidebarContent({
           ))}
         </div>
 
-        <div className="mt-8 mb-6 px-2 text-xs uppercase tracking-[0.24em] text-text-muted">Administration</div>
-        <div className="space-y-2">
+        <div className="mt-7 mb-4 px-2 text-xs font-semibold uppercase tracking-[0.2em] text-text-muted">Administration</div>
+        <div className="space-y-1.5">
           {sidebarLinks.slice(12).map(({ icon: Icon, label, to }) => (
             <NavLink
               key={to}
               to={to}
               onClick={() => mobile && onCloseMobile()}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-btn px-4 py-3 text-sm font-medium transition-all duration-300 ${
+                `flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-primary/15 text-white shadow-[0_0_20px_rgba(239,68,68,0.18)]'
-                    : 'text-text-secondary hover:bg-white/5 hover:text-white'
+                    ? 'bg-[#15423B] text-white shadow-sm'
+                    : 'text-text-secondary hover:bg-[#F3F6F5] hover:text-[#111827]'
                 }`
               }
             >
@@ -144,17 +144,17 @@ function SidebarContent({
       <div className="border-t border-border px-4 py-4 space-y-2">
         <Link
           to="/"
-          className="flex items-center gap-3 rounded-btn bg-white/5 px-4 py-3 text-sm font-medium text-text-secondary transition hover:bg-white/10 hover:text-white"
+          className="flex items-center gap-3 rounded-xl border border-border bg-[#F6F7F5] px-4 py-2.5 text-sm font-medium text-text-secondary transition hover:bg-[#EEF2F0] hover:text-[#111827]"
         >
-          <LogOut strokeWidth={1.75} className="h-5 w-5" />
+          <LogOut strokeWidth={1.75} className="h-4 w-4" />
           {(!collapsed || mobile) && <span>Back to Site</span>}
         </Link>
         <button
           type="button"
           onClick={() => { logout(); navigate('/login') }}
-          className="flex w-full items-center gap-3 rounded-btn bg-danger/10 px-4 py-3 text-sm font-medium text-danger transition hover:bg-danger/20"
+          className="flex w-full items-center gap-3 rounded-xl bg-[#FEE2E2] px-4 py-2.5 text-sm font-medium text-[#B91C1C] transition hover:bg-[#FECACA]"
         >
-          <LogOut strokeWidth={1.75} className="h-5 w-5" />
+          <LogOut strokeWidth={1.75} className="h-4 w-4" />
           {(!collapsed || mobile) && <span>Logout</span>}
         </button>
       </div>
@@ -173,10 +173,10 @@ export default function AdminLayout() {
   const userRole = user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'Admin'
 
   return (
-    <div className="flex min-h-screen bg-primary-bg text-white">
+    <div className="flex min-h-screen bg-primary-bg text-text-primary">
       <LiveToasts />
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden border-r border-border bg-sidebar-bg transition-all duration-300 lg:block ${
+        className={`fixed inset-y-0 left-0 z-40 hidden border-r border-border bg-white transition-all duration-300 lg:block ${
           collapsed ? 'w-[96px]' : 'w-[300px]'
         }`}
       >
@@ -197,7 +197,7 @@ export default function AdminLayout() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+              className="fixed inset-0 z-40 bg-black/40 lg:hidden"
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside
@@ -205,7 +205,7 @@ export default function AdminLayout() {
               animate={{ x: 0 }}
               exit={{ x: -320 }}
               transition={{ duration: 0.35, ease: 'easeInOut' }}
-              className="fixed inset-y-0 left-0 z-50 w-[300px] border-r border-border bg-sidebar-bg lg:hidden"
+              className="fixed inset-y-0 left-0 z-50 w-[300px] border-r border-border bg-white lg:hidden"
             >
               <SidebarContent
                 mobile
@@ -221,34 +221,34 @@ export default function AdminLayout() {
       </AnimatePresence>
 
       <div className={`flex flex-1 flex-col transition-all duration-300 ${collapsed ? 'lg:ml-[96px]' : 'lg:ml-[300px]'}`}>
-        <header className="sticky top-0 z-30 border-b border-border bg-sidebar-bg/80 backdrop-blur-xl px-4 py-4 shadow-lg sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-border bg-white/90 backdrop-blur-xl px-4 py-4 shadow-sm sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                className="inline-flex h-12 w-12 items-center justify-center rounded-btn border border-border bg-white/5 text-white transition hover:bg-white/10 lg:hidden"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-[#F6F7F5] text-text-primary transition hover:bg-[#EEF2F0] lg:hidden"
                 onClick={() => setMobileOpen(true)}
               >
                 <Menu strokeWidth={1.75} className="h-5 w-5" />
               </button>
               <div className="relative hidden md:block">
-                <Search strokeWidth={1.75} className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-text-muted" />
+                <Search strokeWidth={1.75} className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
                 <input
                   type="search"
                   placeholder="Search anything..."
-                  className="h-12 w-full max-w-[320px] rounded-input border border-border bg-input-bg px-14 text-sm text-white placeholder:text-text-placeholder outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="h-11 w-full max-w-[320px] rounded-input border border-border bg-[#F6F7F5] pl-11 pr-4 text-sm text-text-primary placeholder:text-text-placeholder outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15"
                 />
               </div>
             </div>
 
             <div className="flex items-center gap-3">
               <NotificationBell />
-              <div className="flex items-center gap-3 rounded-btn border border-border bg-white/5 px-4 py-2">
-                <div className="flex h-10 w-10 items-center justify-center rounded-btn bg-gradient-to-br from-primary to-accent-orange text-sm font-bold text-white">
+              <div className="flex items-center gap-3 rounded-full border border-border bg-[#F6F7F5] px-3.5 py-1.5">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#15423B] text-xs font-bold text-white">
                   {userInitials}
                 </div>
                 <div className="hidden sm:block">
-                  <p className="text-sm font-semibold text-white">{userFullName}</p>
+                  <p className="text-sm font-semibold text-text-primary">{userFullName}</p>
                   <p className="text-xs text-text-muted">{userRole}</p>
                 </div>
               </div>

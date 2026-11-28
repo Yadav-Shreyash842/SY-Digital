@@ -89,7 +89,7 @@ export default function ClientInvoicesPage() {
           ['Status', row.paymentStatus || '—'],
         ],
         styles: { fontSize: 10, cellPadding: 3 },
-        headStyles: { fillColor: [124, 58, 237] },
+        headStyles: { fillColor: [21, 66, 59] },
         alternateRowStyles: { fillColor: [245, 245, 245] },
       })
 
@@ -106,13 +106,13 @@ export default function ClientInvoicesPage() {
     {
       key: 'clientName',
       label: 'Client',
-      render: (row) => <span className="text-white">{row.clientName}</span>,
+      render: (row) => <span className="font-medium text-[#111827]">{row.clientName}</span>,
     },
     {
       key: 'amount',
       label: 'Amount',
       render: (row) => (
-        <span className="text-white font-semibold">
+        <span className="text-[#111827] font-semibold">
           {row.currency || 'INR'} {row.amount?.toLocaleString()}
         </span>
       ),
@@ -129,13 +129,13 @@ export default function ClientInvoicesPage() {
     {
       key: 'paymentMethod',
       label: 'Method',
-      render: (row) => <span className="text-slate-300 capitalize">{row.paymentMethod?.replace('-', ' ')}</span>,
+      render: (row) => <span className="text-[#4B5563] capitalize">{row.paymentMethod?.replace('-', ' ')}</span>,
     },
     {
       key: 'createdAt',
       label: 'Date',
       render: (row) => (
-        <span className="text-slate-400">
+        <span className="text-[#6B7280]">
           {row.paidAt
             ? new Date(row.paidAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
             : row.createdAt
@@ -152,13 +152,13 @@ export default function ClientInvoicesPage() {
           type="button"
           onClick={() => downloadInvoice(row)}
           disabled={!!downloadingId}
-          className="rounded-lg p-2 transition hover:bg-white/10 disabled:opacity-50"
+          className="rounded-lg p-2 text-[#4B5563] transition hover:bg-[#F1F4F2] hover:text-[#111827] disabled:opacity-50"
           aria-label="Download invoice"
         >
           {downloadingId === (row._id || row.id) ? (
             <Loader2 strokeWidth={1.75} className="h-4 w-4 animate-spin text-primary" />
           ) : (
-            <Download strokeWidth={1.75} className="h-4 w-4 text-slate-200" />
+            <Download strokeWidth={1.75} className="h-4 w-4 text-[#4B5563]" />
           )}
         </button>
       ),
@@ -178,46 +178,46 @@ export default function ClientInvoicesPage() {
       <PageHeader
         title="Invoices"
         description="Review invoice history, download receipts, and track payment status."
-        theme="dark"
+        theme="light"
       />
 
       <div className="grid gap-6 sm:grid-cols-3">
-        <div className="glass-card rounded-[28px] border border-white/10 p-6">
-          <p className="text-sm uppercase tracking-[0.18em] text-slate-400">Total paid</p>
-          <p className="mt-3 text-3xl font-semibold text-white">INR {totalPaid.toLocaleString()}</p>
+        <div className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Total paid</p>
+          <p className="mt-3 text-3xl font-bold text-[#111827]">INR {totalPaid.toLocaleString()}</p>
         </div>
-        <div className="glass-card rounded-[28px] border border-white/10 p-6">
-          <p className="text-sm uppercase tracking-[0.18em] text-slate-400">Pending</p>
-          <p className="mt-3 text-3xl font-semibold text-white">INR {totalPending.toLocaleString()}</p>
+        <div className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Pending</p>
+          <p className="mt-3 text-3xl font-bold text-[#111827]">INR {totalPending.toLocaleString()}</p>
         </div>
-        <div className="glass-card rounded-[28px] border border-white/10 p-6">
-          <p className="text-sm uppercase tracking-[0.18em] text-slate-400">Total invoices</p>
-          <p className="mt-3 text-3xl font-semibold text-white">{payments.length}</p>
+        <div className="rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Total invoices</p>
+          <p className="mt-3 text-3xl font-bold text-[#111827]">{payments.length}</p>
         </div>
       </div>
 
-      <div className="glass-card rounded-[32px] border border-white/10 p-8 shadow-[0_30px_80px_rgba(0,0,0,0.24)]">
+      <div className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-sm uppercase tracking-[0.2em] text-slate-400">Billing overview</p>
-            <h2 className="mt-3 text-3xl font-semibold text-white">Payments at a glance</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#15423B]">Billing overview</p>
+            <h2 className="mt-2 text-2xl font-bold text-[#111827] sm:text-3xl">Payments at a glance</h2>
           </div>
-          <div className="inline-flex items-center gap-3 rounded-full bg-white/5 px-4 py-3 text-sm text-slate-300">
-            <FileText strokeWidth={1.75} className="h-4 w-4 text-accent-blue" />
+          <div className="inline-flex items-center gap-3 rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-4 py-3 text-sm font-medium text-[#111827]">
+            <FileText strokeWidth={1.75} className="h-4 w-4 text-[#15423B]" />
             {filtered.length} invoice{filtered.length !== 1 ? 's' : ''}
           </div>
         </div>
 
         <div className="mt-8">
           {filtered.length === 0 ? (
-            <div className="rounded-[24px] border border-white/10 bg-white/5 p-12 text-center">
-              <p className="text-slate-400">No invoices found.</p>
+            <div className="rounded-[20px] border border-[#E4E8E6] bg-[#F6F7F5] p-12 text-center">
+              <p className="text-[#6B7280]">No invoices found.</p>
             </div>
           ) : (
             <Table
               columns={columns}
               data={filtered}
-              theme="dark"
+              theme="light"
               searchable
               searchValue={search}
               onSearchChange={setSearch}

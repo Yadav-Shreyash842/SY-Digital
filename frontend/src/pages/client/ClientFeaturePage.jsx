@@ -42,29 +42,35 @@ function ProfilePanel() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: 'easeInOut' }}
-        className="glass-card rounded-4xl border border-white/10 p-8 shadow-[0_30px_80px_rgba(0,0,0,0.24)]"
+        className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm"
       >
         <div className="grid gap-6 sm:grid-cols-3">
-          <div className="rounded-[26px] border border-white/10 bg-white/5 p-5">
-            <div className="flex items-center gap-3 text-slate-300">
-              <User strokeWidth={1.75} className="h-5 w-5 text-primary" />
-              <span className="text-sm uppercase tracking-[0.18em] text-slate-400">Account type</span>
+          <div className="rounded-[20px] border border-[#E4E8E6] bg-[#F6F7F5] p-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E3F5EC] text-[#15423B]">
+                <User strokeWidth={1.75} className="h-4 w-4" />
+              </div>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Account type</span>
             </div>
-            <p className="mt-4 text-2xl font-semibold text-white capitalize">{user?.role || 'Client'}</p>
+            <p className="mt-4 text-2xl font-bold text-[#111827] capitalize">{user?.role || 'Client'}</p>
           </div>
-          <div className="rounded-[26px] border border-white/10 bg-white/5 p-5">
-            <div className="flex items-center gap-3 text-slate-300">
-              <ShieldCheck strokeWidth={1.75} className="h-5 w-5 text-accent-blue" />
-              <span className="text-sm uppercase tracking-[0.18em] text-slate-400">Email verified</span>
+          <div className="rounded-[20px] border border-[#E4E8E6] bg-[#F6F7F5] p-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6F1FE] text-[#2563EB]">
+                <ShieldCheck strokeWidth={1.75} className="h-4 w-4" />
+              </div>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Email verified</span>
             </div>
-            <p className="mt-4 text-2xl font-semibold text-white">{user?.isVerified ? 'Yes' : 'No'}</p>
+            <p className="mt-4 text-2xl font-bold text-[#111827]">{user?.isVerified ? 'Yes' : 'No'}</p>
           </div>
-          <div className="rounded-[26px] border border-white/10 bg-white/5 p-5">
-            <div className="flex items-center gap-3 text-slate-300">
-              <Bell strokeWidth={1.75} className="h-5 w-5 text-warning" />
-              <span className="text-sm uppercase tracking-[0.18em] text-slate-400">Member since</span>
+          <div className="rounded-[20px] border border-[#E4E8E6] bg-[#F6F7F5] p-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FDECE4] text-[#EA580C]">
+                <Bell strokeWidth={1.75} className="h-4 w-4" />
+              </div>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Member since</span>
             </div>
-            <p className="mt-4 text-2xl font-semibold text-white">
+            <p className="mt-4 text-2xl font-bold text-[#111827]">
               {user?.createdAt
                 ? new Date(user.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
                 : '—'}
@@ -78,51 +84,51 @@ function ProfilePanel() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.05, ease: 'easeInOut' }}
         onSubmit={handleSave}
-        className="glass-card rounded-4xl border border-white/10 p-8 shadow-[0_24px_70px_rgba(0,0,0,0.24)]"
+        className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm"
       >
-        <h3 className="text-xl font-semibold text-white">Profile details</h3>
-        <p className="mt-2 text-sm text-slate-400">Update your personal information.</p>
+        <h3 className="text-xl font-bold text-[#111827]">Profile details</h3>
+        <p className="mt-1.5 text-sm text-[#6B7280]">Update your personal information.</p>
 
         <div className="mt-8 space-y-6">
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-slate-300">First name</label>
+              <label className="block text-sm font-medium text-[#374151]">First name</label>
               <input
                 type="text"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
-                className="mt-2 w-full rounded-btn border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="mt-2 w-full rounded-btn border border-[#E4E8E6] bg-[#F6F7F5] px-4 py-3 text-sm text-[#111827] outline-none transition focus:border-[#15423B] focus:bg-white focus:ring-2 focus:ring-[#15423B]/15"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-300">Last name</label>
+              <label className="block text-sm font-medium text-[#374151]">Last name</label>
               <input
                 type="text"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
-                className="mt-2 w-full rounded-btn border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="mt-2 w-full rounded-btn border border-[#E4E8E6] bg-[#F6F7F5] px-4 py-3 text-sm text-[#111827] outline-none transition focus:border-[#15423B] focus:bg-white focus:ring-2 focus:ring-[#15423B]/15"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300">Email</label>
+            <label className="block text-sm font-medium text-[#374151]">Email</label>
             <input
               type="email"
               value={user?.email || ''}
               disabled
-              className="mt-2 w-full rounded-btn border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-400 cursor-not-allowed"
+              className="mt-2 w-full rounded-btn border border-[#E4E8E6] bg-[#F1F4F2] px-4 py-3 text-sm text-[#6B7280] cursor-not-allowed"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-300">Phone</label>
+            <label className="block text-sm font-medium text-[#374151]">Phone</label>
             <input
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Enter phone number"
-              className="mt-2 w-full rounded-btn border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-text-muted outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="mt-2 w-full rounded-btn border border-[#E4E8E6] bg-[#F6F7F5] px-4 py-3 text-sm text-[#111827] placeholder:text-[#9CA3AF] outline-none transition focus:border-[#15423B] focus:bg-white focus:ring-2 focus:ring-[#15423B]/15"
             />
           </div>
         </div>
@@ -131,7 +137,7 @@ function ProfilePanel() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-[#111827] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#15423B] disabled:opacity-50"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save strokeWidth={1.75} className="h-4 w-4" />}
             Save changes
@@ -177,29 +183,35 @@ function SettingsPanel() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: 'easeInOut' }}
-        className="glass-card rounded-4xl border border-white/10 p-8 shadow-[0_30px_80px_rgba(0,0,0,0.24)]"
+        className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm"
       >
         <div className="grid gap-6 sm:grid-cols-3">
-          <div className="rounded-[26px] border border-white/10 bg-white/5 p-5">
-            <div className="flex items-center gap-3 text-slate-300">
-              <Settings strokeWidth={1.75} className="h-5 w-5 text-primary" />
-              <span className="text-sm uppercase tracking-[0.18em] text-slate-400">Preferences</span>
+          <div className="rounded-[20px] border border-[#E4E8E6] bg-[#F6F7F5] p-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E3F5EC] text-[#15423B]">
+                <Settings strokeWidth={1.75} className="h-4 w-4" />
+              </div>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Preferences</span>
             </div>
-            <p className="mt-4 text-2xl font-semibold text-white">3 areas</p>
+            <p className="mt-4 text-2xl font-bold text-[#111827]">3 areas</p>
           </div>
-          <div className="rounded-[26px] border border-white/10 bg-white/5 p-5">
-            <div className="flex items-center gap-3 text-slate-300">
-              <ShieldCheck strokeWidth={1.75} className="h-5 w-5 text-accent-blue" />
-              <span className="text-sm uppercase tracking-[0.18em] text-slate-400">Security</span>
+          <div className="rounded-[20px] border border-[#E4E8E6] bg-[#F6F7F5] p-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6F1FE] text-[#2563EB]">
+                <ShieldCheck strokeWidth={1.75} className="h-4 w-4" />
+              </div>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Security</span>
             </div>
-            <p className="mt-4 text-2xl font-semibold text-white">Active</p>
+            <p className="mt-4 text-2xl font-bold text-[#111827]">Active</p>
           </div>
-          <div className="rounded-[26px] border border-white/10 bg-white/5 p-5">
-            <div className="flex items-center gap-3 text-slate-300">
-              <Bell strokeWidth={1.75} className="h-5 w-5 text-warning" />
-              <span className="text-sm uppercase tracking-[0.18em] text-slate-400">Notifications</span>
+          <div className="rounded-[20px] border border-[#E4E8E6] bg-[#F6F7F5] p-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FDECE4] text-[#EA580C]">
+                <Bell strokeWidth={1.75} className="h-4 w-4" />
+              </div>
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6B7280]">Notifications</span>
             </div>
-            <p className="mt-4 text-2xl font-semibold text-white">On</p>
+            <p className="mt-4 text-2xl font-bold text-[#111827]">On</p>
           </div>
         </div>
       </motion.div>
@@ -208,10 +220,10 @@ function SettingsPanel() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.05, ease: 'easeInOut' }}
-        className="glass-card rounded-4xl border border-white/10 p-8 shadow-[0_24px_70px_rgba(0,0,0,0.24)]"
+        className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm"
       >
-        <h3 className="text-xl font-semibold text-white">Notification preferences</h3>
-        <p className="mt-2 text-sm text-slate-400">Choose how you want to receive updates.</p>
+        <h3 className="text-xl font-bold text-[#111827]">Notification preferences</h3>
+        <p className="mt-1.5 text-sm text-[#6B7280]">Choose how you want to receive updates.</p>
 
         <div className="mt-8 space-y-5">
           {[
@@ -219,16 +231,16 @@ function SettingsPanel() {
             { label: 'Meeting reminders', desc: 'Get notified before upcoming meetings', value: meetingReminders, onChange: setMeetingReminders },
             { label: 'Payment alerts', desc: 'Receive notifications for pending payments', value: paymentAlerts, onChange: setPaymentAlerts },
           ].map((item) => (
-            <div key={item.label} className="flex items-center justify-between rounded-[24px] border border-white/10 bg-white/5 p-5">
+            <div key={item.label} className="flex items-center justify-between rounded-[20px] border border-[#E4E8E6] bg-[#F6F7F5] p-5">
               <div>
-                <p className="font-semibold text-white">{item.label}</p>
-                <p className="mt-1 text-sm text-slate-400">{item.desc}</p>
+                <p className="font-bold text-[#111827]">{item.label}</p>
+                <p className="mt-1 text-sm text-[#6B7280]">{item.desc}</p>
               </div>
               <button
                 type="button"
                 onClick={() => item.onChange(!item.value)}
                 className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors ${
-                  item.value ? 'bg-primary' : 'bg-white/10'
+                  item.value ? 'bg-[#15423B]' : 'bg-[#D1D5DB]'
                 }`}
               >
                 <span
@@ -246,7 +258,7 @@ function SettingsPanel() {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-[#111827] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#15423B] disabled:opacity-50"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save strokeWidth={1.75} className="h-4 w-4" />}
             Save preferences
@@ -260,10 +272,10 @@ function SettingsPanel() {
 export default function ClientFeaturePage({ title, subtitle = 'This section is coming soon.', variant }) {
   return (
     <div className="space-y-8">
-      <PageHeader title={title} description={subtitle} theme="dark" />
+      <PageHeader title={title} description={subtitle} theme="light" />
       {variant === 'profile' ? <ProfilePanel /> : variant === 'settings' ? <SettingsPanel /> : (
-        <div className="glass-card rounded-4xl border border-white/10 p-12 text-center shadow-[0_30px_80px_rgba(0,0,0,0.24)]">
-          <p className="text-slate-400">This section is coming soon.</p>
+        <div className="rounded-[24px] border border-[#E4E8E6] bg-white p-12 text-center shadow-sm">
+          <p className="text-[#6B7280]">This section is coming soon.</p>
         </div>
       )}
     </div>

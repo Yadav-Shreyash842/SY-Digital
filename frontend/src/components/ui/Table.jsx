@@ -43,17 +43,16 @@ export default function Table({
       {data.length === 0 ? (
         <EmptyState icon={Inbox} title={emptyTitle} description={emptyDescription} theme={theme} />
       ) : (
-        <div className={cn('overflow-hidden rounded-card border shadow-sm', theme === 'dark' ? 'border-border bg-card-bg' : 'border-gray-200 bg-white')}>
+        <div className="overflow-hidden rounded-card border border-border bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className={cn('sticky top-0 z-10', theme === 'dark' ? 'bg-card-bg' : 'bg-gray-50')}>
-                <tr className={cn('border-b', theme === 'dark' ? 'border-divider' : 'border-gray-100')}>
+              <thead className="sticky top-0 z-10 bg-table-header">
+                <tr className="border-b border-border">
                   {columns.map((col) => (
                     <th
                       key={col.key}
                       className={cn(
-                        'px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider',
-                        theme === 'dark' ? 'text-text-muted' : 'text-gray-500',
+                        'px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-text-muted',
                         col.hideOnMobile && 'hidden sm:table-cell',
                       )}
                       style={{ width: col.width }}
@@ -67,14 +66,11 @@ export default function Table({
                 {data.map((row, i) => (
                   <tr
                     key={row._id || row.id || i}
-                    className={cn(
-                      'border-b transition-colors',
-                      theme === 'dark' ? 'border-divider hover:bg-white/5' : 'border-gray-50 hover:bg-gray-50/80',
-                    )}
+                    className="border-b border-divider transition-colors hover:bg-secondary-card/60"
                     style={{ height: '60px' }}
                   >
                     {columns.map((col) => (
-                      <td key={col.key} className={cn('px-6 py-4 text-sm', theme === 'dark' ? 'text-text-secondary' : 'text-gray-600', col.hideOnMobile && 'hidden sm:table-cell')}>
+                      <td key={col.key} className={cn('px-6 py-4 text-sm text-text-secondary', col.hideOnMobile && 'hidden sm:table-cell')}>
                         {col.render ? col.render(row) : row[col.key]}
                       </td>
                     ))}

@@ -38,7 +38,7 @@ export default function TestimonialsPage() {
         {loading ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="rounded-[24px] border border-white/8 bg-card-bg p-8">
+              <div key={i} className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm">
                 <Skeleton className="mb-4 h-8 w-8" />
                 <Skeleton className="mb-4 h-4 w-full" />
                 <Skeleton className="mb-4 h-4 w-full" />

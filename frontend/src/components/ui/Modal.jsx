@@ -43,19 +43,19 @@ export default function Modal({ isOpen, onClose, title, children, size = 'md', c
             aria-modal="true"
             aria-labelledby={title ? 'modal-title' : undefined}
             className={cn(
-             'relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-modal border border-border bg-card-bg shadow-xl',
+              'relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-modal border border-border bg-modal-bg text-text-primary shadow-xl',
               sizes[size],
               className,
             )}
           >
             {(title || onClose) && (
-              <div className="flex items-center justify-between border-b border-white/10 p-4 sm:p-6">
-                {title && <h2 id="modal-title" className="text-lg font-bold sm:text-xl">{title}</h2>}
+              <div className="flex items-center justify-between border-b border-border p-4 sm:p-6">
+                {title && <h2 id="modal-title" className="text-lg font-bold text-text-primary sm:text-xl">{title}</h2>}
                 {onClose && (
                   <button
                     type="button"
                     onClick={onClose}
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 hover:bg-white/5"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-text-secondary transition hover:bg-secondary-card hover:text-text-primary"
                     aria-label="Close modal"
                   >
                     <X strokeWidth={1.75} className="h-5 w-5" />

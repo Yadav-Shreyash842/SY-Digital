@@ -77,7 +77,7 @@ export default function Services() {
         transition={{ duration: 0.6, ease: 'easeInOut' }}
         className="mb-16 text-center"
       >
-        <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-wider text-accent-purple">
+        <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-wider text-[#15423B]">
           Our Services
         </span>
         <h2 className="mb-6 text-2xl font-bold sm:text-[32px] lg:text-[40px]">
@@ -90,45 +90,48 @@ export default function Services() {
       </motion.div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-        {services.map((service, i) => (
-          <motion.div
-            key={service._id || service.slug || `${service.title}-${i}`}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: i * 0.1, ease: 'easeInOut' }}
-            className="group cursor-pointer bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] rounded-[24px] p-8 transition-all duration-400 hover:border-accent-purple/40 hover:shadow-[0_0_40px_rgba(139,92,246,0.15)] hover:scale-[1.02]"
-          >
-            <Link to={`/services/${service.slug}`} className="block">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-purple/20 to-accent-orange/20 transition-all duration-400 group-hover:shadow-[0_0_30px_rgba(139,92,246,0.3)]">
-                <service.icon strokeWidth={1.75} className="h-7 w-7 text-accent-purple" />
-              </div>
-              <h3 className="mb-3 text-xl font-bold">{service.title}</h3>
-              <p className="mb-6 text-base leading-[160%] text-text-secondary">{service.description}</p>
-              {service.tags.length > 0 && (
-                <div className="mb-6 flex flex-wrap gap-2">
-                  {service.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-white/[0.08] bg-white/[0.04] backdrop-blur-sm px-3 py-1 text-xs font-medium text-text-secondary"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+        {services.map((service, i) => {
+          const iconColors = [
+            'bg-[#E3F5EC] text-[#15803D]',
+            'bg-[#FDECE4] text-[#EA580C]',
+            'bg-[#F3ECFE] text-[#7E22CE]',
+            'bg-[#E6F1FE] text-[#2563EB]',
+          ]
+          return (
+            <motion.div
+              key={service._id || service.slug || `${service.title}-${i}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.1, ease: 'easeInOut' }}
+              className="group cursor-pointer rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#15423B]/35 hover:shadow-[0_18px_40px_rgba(21,66,59,0.08)]"
+            >
+              <Link to={`/services/${service.slug}`} className="block">
+                <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${iconColors[i % iconColors.length]}`}>
+                  <service.icon strokeWidth={1.75} className="h-7 w-7" />
                 </div>
-              )}
-              <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent-purple transition-all duration-300 group-hover:gap-3">
-                Learn more
-                <motion.span
-                  animate={{ x: [0, 4, 0] }}
-                  transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-                >
+                <h3 className="mb-3 text-xl font-bold text-[#111827]">{service.title}</h3>
+                <p className="mb-6 text-base leading-[160%] text-[#4B5563]">{service.description}</p>
+                {service.tags.length > 0 && (
+                  <div className="mb-6 flex flex-wrap gap-2">
+                    {service.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-3 py-1 text-xs font-medium text-[#4B5563]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#15423B] transition-all duration-300 group-hover:gap-3">
+                  Learn more
                   <ArrowUpRight strokeWidth={1.75} className="h-4 w-4" />
-                </motion.span>
-              </span>
-            </Link>
-          </motion.div>
-        ))}
+                </span>
+              </Link>
+            </motion.div>
+          )
+        })}
       </div>
     </SectionContainer>
   )

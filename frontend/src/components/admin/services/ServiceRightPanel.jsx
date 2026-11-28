@@ -23,7 +23,7 @@ function renderCustomizedLabel({ cx, cy, midAngle, innerRadius, outerRadius, per
   )
 }
 
-const PIE_COLORS = ['#EF4444', '#3B82F6', '#22C55E', '#F59E0B', '#8B5CF6', '#EC4899']
+const PIE_COLORS = ['#15423B', '#EA580C', '#16A34A', '#2563EB', '#D97706', '#7C3AED']
 
 function CategoryChart({ data }) {
   if (!data || data.length === 0) {
@@ -55,11 +55,12 @@ function CategoryChart({ data }) {
           </Pie>
           <Tooltip
             contentStyle={{
-              background: 'rgba(15,23,42,0.96)',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: '#FFFFFF',
+              border: '1px solid #E4E8E6',
               borderRadius: '12px',
-              color: '#fff',
+              color: '#111827',
               fontSize: '13px',
+              boxShadow: '0 8px 24px rgba(17,24,39,0.08)',
             }}
           />
         </PieChart>
@@ -78,13 +79,13 @@ function CategoryChart({ data }) {
 
 function QuickInfoRow({ icon: Icon, label, value }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-white/[0.03] px-4 py-3">
-      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5">
-        <Icon strokeWidth={1.75} className="h-4 w-4 text-text-muted" />
+    <div className="flex items-center gap-3 rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
+      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white">
+        <Icon strokeWidth={1.75} className="h-4 w-4 text-[#15423B]" />
       </div>
       <div>
         <p className="text-xs text-text-muted">{label}</p>
-        <p className="text-sm font-medium text-white">{value}</p>
+        <p className="text-sm font-medium text-[#111827]">{value}</p>
       </div>
     </div>
   )
@@ -106,7 +107,7 @@ export default function ServiceRightPanel({ service, categoryDistribution }) {
         <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-text-muted">
           Preview
         </p>
-        <h3 className="text-lg font-bold text-white">
+        <h3 className="text-lg font-bold text-[#111827]">
           {service ? service.title : 'Service Overview'}
         </h3>
       </motion.div>
@@ -117,7 +118,7 @@ export default function ServiceRightPanel({ service, categoryDistribution }) {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
-          className="overflow-hidden rounded-[20px] border border-white/10 bg-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+          className="overflow-hidden rounded-[20px] border border-border bg-white shadow-sm"
         >
           {service.image?.url && (
             <div className="relative h-40 w-full overflow-hidden">
@@ -126,14 +127,13 @@ export default function ServiceRightPanel({ service, categoryDistribution }) {
                 alt={service.title}
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17] via-transparent to-transparent" />
             </div>
           )}
 
           <div className={cn('space-y-4 p-5', !service.image?.url && 'pt-5')}>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h4 className="text-lg font-bold text-white">{service.title}</h4>
+                <h4 className="text-lg font-bold text-[#111827]">{service.title}</h4>
                 <p className="mt-0.5 text-xs text-text-muted">{service.category}</p>
               </div>
               <Badge variant={service.status === 'published' ? 'success' : service.status === 'archived' ? 'warning' : 'gray'}>
@@ -150,11 +150,11 @@ export default function ServiceRightPanel({ service, categoryDistribution }) {
             <div className="flex items-center gap-3">
               {service.discountPrice > 0 ? (
                 <>
-                  <span className="text-2xl font-bold text-white">₹{service.discountPrice.toLocaleString()}</span>
+                  <span className="text-2xl font-bold text-[#111827]">₹{service.discountPrice.toLocaleString()}</span>
                   <span className="text-sm text-text-muted line-through">₹{service.price.toLocaleString()}</span>
                 </>
               ) : (
-                <span className="text-2xl font-bold text-white">₹{service.price.toLocaleString()}</span>
+                <span className="text-2xl font-bold text-[#111827]">₹{service.price.toLocaleString()}</span>
               )}
             </div>
 
@@ -168,7 +168,7 @@ export default function ServiceRightPanel({ service, categoryDistribution }) {
             {service.technologies?.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {service.technologies.map((t) => (
-                  <span key={t} className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs text-text-secondary">
+                  <span key={t} className="rounded-full border border-border bg-[#F6F7F5] px-2.5 py-0.5 text-xs text-text-secondary">
                     {t}
                   </span>
                 ))}
@@ -179,7 +179,7 @@ export default function ServiceRightPanel({ service, categoryDistribution }) {
               href={`/services/${service.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-white/10"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-[#F6F7F5] px-4 py-2.5 text-sm font-semibold text-[#111827] transition-all hover:bg-[#EAEEEC]"
             >
               <ExternalLink strokeWidth={1.75} className="h-4 w-4" />
               View on site
@@ -187,8 +187,8 @@ export default function ServiceRightPanel({ service, categoryDistribution }) {
           </div>
         </motion.div>
       ) : (
-        <div className="rounded-[20px] border border-white/10 bg-white/5 p-6 text-center shadow-[0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/5">
+        <div className="rounded-[20px] border border-border bg-white p-6 text-center shadow-sm">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F6F7F5]">
             <BarChart3 strokeWidth={1.75} className="h-6 w-6 text-text-muted" />
           </div>
           <p className="text-sm text-text-muted">Select a service from the table to preview its details.</p>
@@ -199,13 +199,13 @@ export default function ServiceRightPanel({ service, categoryDistribution }) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.08, ease: 'easeInOut' }}
-        className="rounded-[20px] border border-white/10 bg-white/5 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+        className="rounded-[20px] border border-border bg-white p-5 shadow-sm"
       >
         <div className="mb-4 flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-primary/20">
-            <BarChart3 strokeWidth={1.75} className="h-4 w-4 text-primary" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E3F5EC]">
+            <BarChart3 strokeWidth={1.75} className="h-4 w-4 text-[#15423B]" />
           </div>
-          <p className="text-sm font-semibold text-white">Category Distribution</p>
+          <p className="text-sm font-semibold text-[#111827]">Category Distribution</p>
         </div>
         <CategoryChart data={categoryDistribution} />
       </motion.div>
@@ -216,9 +216,9 @@ export default function ServiceRightPanel({ service, categoryDistribution }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.12, ease: 'easeInOut' }}
-          className="space-y-3 rounded-[20px] border border-white/10 bg-white/5 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.18)] backdrop-blur-xl"
+          className="space-y-3 rounded-[20px] border border-border bg-white p-5 shadow-sm"
         >
-          <p className="mb-3 text-sm font-semibold text-white">Quick Info</p>
+          <p className="mb-3 text-sm font-semibold text-[#111827]">Quick Info</p>
           <QuickInfoRow icon={Tag} label="Category" value={service.category} />
           <QuickInfoRow icon={IndianRupee} label="Price" value={`₹${service.price.toLocaleString()}`} />
           <QuickInfoRow icon={Star} label="Rating" value={service.rating > 0 ? `${service.rating.toFixed(1)} / 5` : 'No ratings'} />

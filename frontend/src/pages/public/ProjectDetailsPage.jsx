@@ -130,7 +130,7 @@ export default function ProjectDetailsPage() {
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-3/4" />
             </div>
-            <div className="space-y-4 rounded-[24px] border border-white/8 bg-card-bg p-6">
+            <div className="space-y-4 rounded-[24px] border border-[#E4E8E6] bg-white p-6">
               <div><Skeleton className="mb-1 h-4 w-16" /><Skeleton className="h-5 w-32" /></div>
               <div><Skeleton className="mb-1 h-4 w-16" /><Skeleton className="h-6 w-24 rounded-full" /></div>
               <div><Skeleton className="mb-1 h-4 w-16" /><Skeleton className="h-5 w-16" /></div>
@@ -158,10 +158,7 @@ export default function ProjectDetailsPage() {
   return (
     <>
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden pt-24 md:pt-28 lg:pt-[120px] pb-12 md:pb-16 lg:pb-20">
-        <div className="pointer-events-none absolute -top-40 -left-40 h-80 w-80 rounded-full bg-accent-purple/20 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-accent-orange/10 blur-[120px]" />
-
+      <section className="relative overflow-hidden bg-white border-b border-[#E4E8E6] pt-24 md:pt-28 lg:pt-[120px] pb-12 md:pb-16 lg:pb-20">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-[1200px]">
             <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
@@ -171,40 +168,40 @@ export default function ProjectDetailsPage() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-text-muted">
-                  <Link to="/" className="transition-colors hover:text-white">Home</Link>
+                <nav className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[#6B7280]">
+                  <Link to="/" className="transition-colors hover:text-[#111827]">Home</Link>
                   <ChevronRight className="h-3.5 w-3.5" />
-                  <Link to="/portfolio" className="transition-colors hover:text-white">Portfolio</Link>
+                  <Link to="/portfolio" className="transition-colors hover:text-[#111827]">Portfolio</Link>
                   <ChevronRight className="h-3.5 w-3.5" />
-                  <span className="text-white/70">{project.title}</span>
+                  <span className="text-[#111827] font-medium">{project.title}</span>
                 </nav>
 
                 <div className="mb-5 flex flex-wrap items-center gap-2.5">
                   {project.isMainFeatured && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-orange/35 bg-accent-orange/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent-orange">
-                      <Star className="h-3.5 w-3.5 fill-accent-orange" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FDBA74] bg-[#FDECE4] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#EA580C]">
+                      <Star className="h-3.5 w-3.5 fill-[#EA580C]" />
                       Main Featured
                     </span>
                   )}
                   <Badge variant="primary">{project.category}</Badge>
                   {project.role && (
-                    <span className="rounded-full border border-accent-cyan/25 bg-accent-cyan/10 px-3 py-1 text-xs font-medium text-accent-cyan">
+                    <span className="rounded-full border border-[#BBE5D0] bg-[#E3F5EC] px-3 py-1 text-xs font-semibold text-[#15423B]">
                       {project.role}
                     </span>
                   )}
                 </div>
 
-                <h1 className="mb-3 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+                <h1 className="mb-3 text-4xl font-extrabold leading-tight text-[#111827] sm:text-5xl lg:text-6xl">
                   {project.title}
                 </h1>
 
                 {project.tagline && (
-                  <p className="mb-4 text-base font-semibold text-accent-purple sm:text-lg">
+                  <p className="mb-4 text-base font-semibold text-[#15423B] sm:text-lg">
                     {project.tagline}
                   </p>
                 )}
 
-                <p className="mb-7 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
+                <p className="mb-7 max-w-xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
                   {project.shortDescription}
                 </p>
 
@@ -213,9 +210,9 @@ export default function ProjectDetailsPage() {
                     {project.technologies.slice(0, 6).map((tech) => (
                       <div
                         key={tech}
-                        className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-text-secondary"
+                        className="flex items-center gap-1.5 rounded-full border border-[#E4E8E6] bg-[#F6F7F5] px-3.5 py-1.5 text-xs font-semibold text-[#374151]"
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-accent-purple" />
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#15423B]" />
                         {tech}
                       </div>
                     ))}
@@ -249,7 +246,7 @@ export default function ProjectDetailsPage() {
                 transition={{ duration: 0.6, delay: 0.15 }}
                 className="relative"
               >
-                <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-accent-purple/30 bg-[#0a0d1a] shadow-[0_30px_80px_rgba(0,0,0,0.8)]">
+                <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-[#E4E8E6] bg-[#F1F5F3] shadow-[0_24px_60px_rgba(17,24,39,0.12)]">
                   <ProjectPreviewVisual project={project} />
                 </div>
               </motion.div>
@@ -261,12 +258,12 @@ export default function ProjectDetailsPage() {
                 {metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="rounded-[18px] border border-white/[0.07] bg-white/[0.03] px-5 py-4 backdrop-blur-xl"
+                    className="rounded-[18px] border border-[#E4E8E6] bg-[#F6F7F5] px-5 py-4"
                   >
-                    <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
                       {metric.label}
                     </p>
-                    <p className="mt-1 text-base font-bold text-white sm:text-lg">
+                    <p className="mt-1 text-base font-bold text-[#111827] sm:text-lg">
                       {metric.value}
                     </p>
                   </div>
@@ -287,15 +284,15 @@ export default function ProjectDetailsPage() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="rounded-[24px] border border-white/[0.06] bg-white/[0.02] p-8 backdrop-blur-xl md:p-10"
+              className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm md:p-10"
             >
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15">
-                  <Layers strokeWidth={1.75} className="h-5 w-5 text-primary" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E3F5EC]">
+                  <Layers strokeWidth={1.75} className="h-5 w-5 text-[#15423B]" />
                 </div>
-                <h2 className="text-2xl font-bold">Project Overview</h2>
+                <h2 className="text-2xl font-bold text-[#111827]">Project Overview</h2>
               </div>
-              <p className="whitespace-pre-line text-base leading-[180%] text-text-secondary">
+              <p className="whitespace-pre-line text-base leading-[180%] text-[#4B5563]">
                 {project.description}
               </p>
             </motion.div>
@@ -307,18 +304,18 @@ export default function ProjectDetailsPage() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="rounded-[24px] border border-accent-purple/20 bg-white/[0.025] p-8 backdrop-blur-xl md:p-10"
+                className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm md:p-10"
               >
                 <div className="mb-5 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-purple/15">
-                    <Sparkles strokeWidth={1.75} className="h-5 w-5 text-accent-purple" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3ECFE]">
+                    <Sparkles strokeWidth={1.75} className="h-5 w-5 text-[#7C3AED]" />
                   </div>
-                  <h2 className="text-2xl font-bold">Key Highlights &amp; Impact</h2>
+                  <h2 className="text-2xl font-bold text-[#111827]">Key Highlights &amp; Impact</h2>
                 </div>
                 <ul className="space-y-3.5">
                   {highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-base leading-relaxed text-text-secondary">
-                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-accent-purple" />
+                    <li key={item} className="flex items-start gap-3 text-base leading-relaxed text-[#4B5563]">
+                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#15423B]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -335,15 +332,15 @@ export default function ProjectDetailsPage() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="rounded-[24px] border border-white/[0.06] bg-white/[0.02] p-7 backdrop-blur-xl"
+                    className="rounded-[24px] border border-[#E4E8E6] bg-white p-7 shadow-sm"
                   >
                     <div className="mb-4 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-orange/15">
-                        <Target strokeWidth={1.75} className="h-5 w-5 text-accent-orange" />
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FDECE4]">
+                        <Target strokeWidth={1.75} className="h-5 w-5 text-[#EA580C]" />
                       </div>
-                      <h2 className="text-xl font-bold">The Challenge</h2>
+                      <h2 className="text-xl font-bold text-[#111827]">The Challenge</h2>
                     </div>
-                    <p className="text-sm leading-[180%] text-text-secondary sm:text-base">
+                    <p className="text-sm leading-[180%] text-[#4B5563] sm:text-base">
                       {project.challenge}
                     </p>
                   </motion.div>
@@ -355,15 +352,15 @@ export default function ProjectDetailsPage() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="rounded-[24px] border border-white/[0.06] bg-white/[0.02] p-7 backdrop-blur-xl"
+                    className="rounded-[24px] border border-[#E4E8E6] bg-white p-7 shadow-sm"
                   >
                     <div className="mb-4 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-green/15">
-                        <Lightbulb strokeWidth={1.75} className="h-5 w-5 text-accent-green" />
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E3F5EC]">
+                        <Lightbulb strokeWidth={1.75} className="h-5 w-5 text-[#15423B]" />
                       </div>
-                      <h2 className="text-xl font-bold">The Solution</h2>
+                      <h2 className="text-xl font-bold text-[#111827]">The Solution</h2>
                     </div>
-                    <p className="text-sm leading-[180%] text-text-secondary sm:text-base">
+                    <p className="text-sm leading-[180%] text-[#4B5563] sm:text-base">
                       {project.solution}
                     </p>
                   </motion.div>
@@ -380,25 +377,25 @@ export default function ProjectDetailsPage() {
                 viewport={{ once: true }}
               >
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-cyan/15">
-                    <Rocket strokeWidth={1.75} className="h-5 w-5 text-accent-cyan" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F1FE]">
+                    <Rocket strokeWidth={1.75} className="h-5 w-5 text-[#2563EB]" />
                   </div>
-                  <h2 className="text-2xl font-bold">Core Features</h2>
+                  <h2 className="text-2xl font-bold text-[#111827]">Core Features</h2>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {features.map((f) => (
                     <motion.div
                       key={f.title}
                       whileHover={{ y: -4 }}
-                      className="rounded-[18px] border border-white/[0.07] bg-white/[0.025] p-5 transition-colors hover:border-accent-purple/35"
+                      className="rounded-[18px] border border-[#E4E8E6] bg-white p-5 shadow-sm transition-colors hover:border-[#15423B]/40"
                     >
                       {f.category && (
-                        <span className="mb-2.5 inline-block rounded-full border border-accent-purple/25 bg-accent-purple/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-purple">
+                        <span className="mb-2.5 inline-block rounded-full bg-[#E3F5EC] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#15423B]">
                           {f.category}
                         </span>
                       )}
-                      <h3 className="mb-1.5 text-sm font-bold text-white">{f.title}</h3>
-                      <p className="text-xs leading-relaxed text-text-secondary">{f.description}</p>
+                      <h3 className="mb-1.5 text-sm font-bold text-[#111827]">{f.title}</h3>
+                      <p className="text-xs leading-relaxed text-[#6B7280]">{f.description}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -412,17 +409,17 @@ export default function ProjectDetailsPage() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="rounded-[24px] border border-white/[0.06] bg-white/[0.02] p-8 backdrop-blur-xl"
+                className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm"
               >
-                <h2 className="mb-6 text-2xl font-bold">Architecture &amp; Stack Breakdown</h2>
+                <h2 className="mb-6 text-2xl font-bold text-[#111827]">Architecture &amp; Stack Breakdown</h2>
                 <div className="grid gap-6 md:grid-cols-3">
                   {arch.frontend?.length > 0 && (
-                    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-                      <div className="mb-3 flex items-center gap-2 text-sm font-bold text-accent-cyan">
+                    <div className="rounded-2xl border border-[#E4E8E6] bg-[#F6F7F5] p-5">
+                      <div className="mb-3 flex items-center gap-2 text-sm font-bold text-[#2563EB]">
                         <Code2 className="h-4 w-4" />
                         Frontend
                       </div>
-                      <ul className="space-y-1.5 text-xs text-text-secondary">
+                      <ul className="space-y-1.5 text-xs text-[#4B5563]">
                         {arch.frontend.map((item) => (
                           <li key={item}>{item}</li>
                         ))}
@@ -431,12 +428,12 @@ export default function ProjectDetailsPage() {
                   )}
 
                   {arch.backend?.length > 0 && (
-                    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-                      <div className="mb-3 flex items-center gap-2 text-sm font-bold text-accent-purple">
+                    <div className="rounded-2xl border border-[#E4E8E6] bg-[#F6F7F5] p-5">
+                      <div className="mb-3 flex items-center gap-2 text-sm font-bold text-[#15423B]">
                         <Server className="h-4 w-4" />
                         Backend
                       </div>
-                      <ul className="space-y-1.5 text-xs text-text-secondary">
+                      <ul className="space-y-1.5 text-xs text-[#4B5563]">
                         {arch.backend.map((item) => (
                           <li key={item}>{item}</li>
                         ))}
@@ -445,12 +442,12 @@ export default function ProjectDetailsPage() {
                   )}
 
                   {arch.modules?.length > 0 && (
-                    <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5">
-                      <div className="mb-3 flex items-center gap-2 text-sm font-bold text-accent-orange">
+                    <div className="rounded-2xl border border-[#E4E8E6] bg-[#F6F7F5] p-5">
+                      <div className="mb-3 flex items-center gap-2 text-sm font-bold text-[#EA580C]">
                         <Terminal className="h-4 w-4" />
                         Endpoints &amp; Modules
                       </div>
-                      <ul className="space-y-1.5 font-mono text-[11px] text-text-secondary">
+                      <ul className="space-y-1.5 font-mono text-[11px] text-[#4B5563]">
                         {arch.modules.map((item) => (
                           <li key={item}>{item}</li>
                         ))}
@@ -470,17 +467,17 @@ export default function ProjectDetailsPage() {
                 viewport={{ once: true }}
               >
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-blue/15">
-                    <Rocket strokeWidth={1.75} className="h-5 w-5 text-accent-blue" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F1FE]">
+                    <Rocket strokeWidth={1.75} className="h-5 w-5 text-[#2563EB]" />
                   </div>
-                  <h2 className="text-2xl font-bold">Technology Stack</h2>
+                  <h2 className="text-2xl font-bold text-[#111827]">Technology Stack</h2>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   {project.technologies.map((tech) => (
                     <motion.span
                       key={tech}
                       whileHover={{ y: -2 }}
-                      className="cursor-default rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-gray-300 backdrop-blur-xl transition-colors hover:border-accent-purple/30"
+                      className="cursor-default rounded-full border border-[#E4E8E6] bg-white px-5 py-2.5 text-sm font-semibold text-[#374151] shadow-sm transition-colors hover:border-[#15423B]/40"
                     >
                       {tech}
                     </motion.span>
@@ -497,7 +494,7 @@ export default function ProjectDetailsPage() {
                 whileInView="visible"
                 viewport={{ once: true }}
               >
-                <h2 className="mb-6 text-2xl font-bold">Gallery</h2>
+                <h2 className="mb-6 text-2xl font-bold text-[#111827]">Gallery</h2>
                 <div className="relative">
                   <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-2">
                     {galleryImages.map((img, i) => (
@@ -505,7 +502,7 @@ export default function ProjectDetailsPage() {
                         key={i}
                         whileHover={{ scale: 1.02 }}
                         onClick={() => openLightbox(i)}
-                        className="snap-start shrink-0 overflow-hidden rounded-[16px] border border-white/10 transition-colors hover:border-accent-purple/30 focus:outline-none"
+                        className="snap-start shrink-0 overflow-hidden rounded-[16px] border border-[#E4E8E6] transition-colors hover:border-[#15423B] focus:outline-none"
                         style={{ height: 200, width: 320 }}
                       >
                         <img
@@ -519,10 +516,10 @@ export default function ProjectDetailsPage() {
                   </div>
                   {galleryImages.length > 3 && (
                     <>
-                      <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 bg-gradient-to-r from-primary-bg via-primary-bg/80 to-transparent pr-6">
+                      <div className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 bg-gradient-to-r from-[#F6F7F5] via-[#F6F7F5]/80 to-transparent pr-6">
                         <ChevronLeft className="h-6 w-6 text-text-muted" />
                       </div>
-                      <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 bg-gradient-to-l from-primary-bg via-primary-bg/80 to-transparent pl-6">
+                      <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 bg-gradient-to-l from-[#F6F7F5] via-[#F6F7F5]/80 to-transparent pl-6">
                         <ChevronRight className="h-6 w-6 text-text-muted" />
                       </div>
                     </>
@@ -534,37 +531,37 @@ export default function ProjectDetailsPage() {
 
           {/* ===== SIDEBAR ===== */}
           <div className="lg:col-span-1">
-            <div className="sticky top-28 rounded-[24px] border border-accent-purple/20 bg-white/[0.02] p-7 backdrop-blur-xl shadow-[0_10px_30px_rgba(139,92,246,0.1)]">
+            <div className="sticky top-28 rounded-[24px] border border-[#E4E8E6] bg-white p-7 shadow-sm">
               <div>
-                <p className="text-sm text-text-muted">Client / Organization</p>
-                <p className="mt-1 font-semibold">{project.clientName || 'Independent'}</p>
+                <p className="text-sm text-[#6B7280]">Client / Organization</p>
+                <p className="mt-1 font-semibold text-[#111827]">{project.clientName || 'Independent'}</p>
               </div>
               {project.role && (
                 <div className="mt-5">
-                  <p className="text-sm text-text-muted">Role</p>
-                  <p className="mt-1 font-semibold">{project.role}</p>
+                  <p className="text-sm text-[#6B7280]">Role</p>
+                  <p className="mt-1 font-semibold text-[#111827]">{project.role}</p>
                 </div>
               )}
               <div className="mt-5">
-                <p className="text-sm text-text-muted">Category</p>
+                <p className="text-sm text-[#6B7280]">Category</p>
                 <div className="mt-1.5">
                   <Badge variant="primary">{project.category}</Badge>
                 </div>
               </div>
               {project.completionDate && (
                 <div className="mt-5">
-                  <p className="text-sm text-text-muted">Year</p>
-                  <p className="mt-1 font-semibold">{formatYear(project.completionDate)}</p>
+                  <p className="text-sm text-[#6B7280]">Year</p>
+                  <p className="mt-1 font-semibold text-[#111827]">{formatYear(project.completionDate)}</p>
                 </div>
               )}
               {project.liveUrl && (
                 <div className="mt-5">
-                  <p className="text-sm text-text-muted">Live Demo</p>
+                  <p className="text-sm text-[#6B7280]">Live Demo</p>
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1.5 font-semibold text-accent-purple transition-colors hover:text-accent-orange"
+                    className="mt-1 inline-flex items-center gap-1.5 font-semibold text-[#15423B] transition-colors hover:underline"
                   >
                     Visit Live Site
                     <ExternalLink strokeWidth={1.75} className="h-4 w-4" />
@@ -573,26 +570,26 @@ export default function ProjectDetailsPage() {
               )}
               {sourceUrl && (
                 <div className="mt-5">
-                  <p className="text-sm text-text-muted">Repository</p>
+                  <p className="text-sm text-[#6B7280]">Repository</p>
                   <a
                     href={sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1.5 font-semibold text-accent-cyan transition-colors hover:text-white"
+                    className="mt-1 inline-flex items-center gap-1.5 font-semibold text-[#2563EB] transition-colors hover:underline"
                   >
                     View Source
                     <GitBranch strokeWidth={1.75} className="h-4 w-4" />
                   </a>
                 </div>
               )}
-              <hr className="my-5 border-white/8" />
+              <hr className="my-5 border-[#E4E8E6]" />
               <Button variant="primary" className="w-full" onClick={open}>
                 Start Similar Project
                 <ArrowUpRight strokeWidth={1.75} className="h-5 w-5" />
               </Button>
               <Link
                 to="/portfolio"
-                className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-[16px] border border-white/20 bg-white/[0.04] text-sm font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:bg-white/[0.08]"
+                className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#E4E8E6] bg-[#F6F7F5] text-sm font-semibold text-[#111827] transition-all duration-300 hover:bg-[#EAEEEC]"
               >
                 <ArrowLeft strokeWidth={1.75} className="h-4 w-4" />
                 Back to Portfolio
@@ -609,24 +606,20 @@ export default function ProjectDetailsPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: 'easeInOut' }}
-          className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[24px] border border-accent-purple/20 p-8 sm:p-12 lg:p-16 shadow-[0_20px_50px_rgba(99,102,241,0.3)]"
+          className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[24px] bg-[#143D36] p-8 sm:p-12 lg:p-16 text-white shadow-[0_24px_60px_rgba(20,61,54,0.22)]"
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-accent-purple/30 via-primary-bg to-accent-orange/20" />
-          <div className="absolute -top-20 -right-20 h-60 w-60 rounded-full bg-accent-purple/20 blur-[80px]" />
-          <div className="absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-accent-orange/20 blur-[80px]" />
-
           <div className="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-xl">
-              <h2 className="text-2xl font-bold sm:text-[32px] lg:text-[40px]">
+              <h2 className="text-2xl font-bold text-white sm:text-[32px] lg:text-[40px]">
                 Like What You See?
               </h2>
-              <p className="mt-3 text-base leading-[160%] text-white/80 sm:text-lg">
+              <p className="mt-3 text-base leading-[160%] text-[#C5DAD4] sm:text-lg">
                 Ready to build something amazing? Let&apos;s turn your vision into a premium digital experience.
               </p>
             </div>
             <Button
               variant="secondary"
-              className="!bg-white !text-primary !border-white shrink-0 hover:!bg-white/90"
+              className="!bg-white !text-[#143D36] !border-white shrink-0 hover:!bg-[#E3F5EC]"
               onClick={open}
             >
               Start Your Project

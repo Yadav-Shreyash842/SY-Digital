@@ -103,7 +103,7 @@ const columns = [
     label: 'Client',
     render: (row) => (
       <div>
-        <p className="font-medium text-white">{row.clientName}</p>
+        <p className="font-medium text-[#111827]">{row.clientName}</p>
         <p className="text-xs text-text-secondary">{row.clientEmail}</p>
       </div>
     ),
@@ -112,7 +112,7 @@ const columns = [
     key: 'amount',
     label: 'Amount',
     render: (row) => (
-      <span className="font-semibold text-white">
+      <span className="font-semibold text-[#111827]">
         {formatCurrency(row.amount, row.currency)}
       </span>
     ),
@@ -393,10 +393,10 @@ export default function AdminPaymentsPage() {
       />
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <div className="rounded-card border border-border bg-card-bg shadow-md">
+        <div className="rounded-card border border-border bg-card-bg shadow-sm">
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <div>
-              <p className="text-sm font-semibold text-white">Payments by status</p>
+              <p className="text-sm font-semibold text-[#111827]">Payments by status</p>
               <p className="text-xs text-text-muted">Distribution across all transactions</p>
             </div>
             {chartsLoading && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
@@ -413,20 +413,20 @@ export default function AdminPaymentsPage() {
                     ))}
                   </Pie>
                   <Tooltip
-                    contentStyle={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, fontSize: 12 }}
-                    labelStyle={{ color: '#fff' }}
+                    contentStyle={{ background: '#FFFFFF', border: '1px solid #E4E8E6', borderRadius: 12, fontSize: 12, color: '#111827', boxShadow: '0 8px 24px rgba(17,24,39,0.08)' }}
+                    labelStyle={{ color: '#111827', fontWeight: 600 }}
                   />
-                  <Legend wrapperStyle={{ fontSize: 12, color: '#94a3b8' }} />
+                  <Legend wrapperStyle={{ fontSize: 12, color: '#4B5563' }} />
                 </PieChart>
               </ResponsiveContainer>
             )}
           </div>
         </div>
 
-        <div className="rounded-card border border-border bg-card-bg shadow-md">
+        <div className="rounded-card border border-border bg-card-bg shadow-sm">
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <div>
-              <p className="text-sm font-semibold text-white">Monthly revenue</p>
+              <p className="text-sm font-semibold text-[#111827]">Monthly revenue</p>
               <p className="text-xs text-text-muted">Last 12 months</p>
             </div>
             {chartsLoading && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
@@ -437,16 +437,16 @@ export default function AdminPaymentsPage() {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={monthlyData} margin={{ top: 12, right: 12, left: -8, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
-                  <XAxis dataKey="month" tick={{ fill: '#94a3b8', fontSize: 11 }} stroke="rgba(255,255,255,0.08)" />
-                  <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} stroke="rgba(255,255,255,0.08)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E4E8E6" />
+                  <XAxis dataKey="month" tick={{ fill: '#6B7280', fontSize: 11 }} stroke="#E4E8E6" />
+                  <YAxis tick={{ fill: '#6B7280', fontSize: 11 }} stroke="#E4E8E6" />
                   <Tooltip
-                    cursor={{ fill: 'rgba(255,255,255,0.04)' }}
-                    contentStyle={{ background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, fontSize: 12 }}
-                    labelStyle={{ color: '#fff' }}
+                    cursor={{ fill: 'rgba(21,66,59,0.06)' }}
+                    contentStyle={{ background: '#FFFFFF', border: '1px solid #E4E8E6', borderRadius: 12, fontSize: 12, color: '#111827', boxShadow: '0 8px 24px rgba(17,24,39,0.08)' }}
+                    labelStyle={{ color: '#111827', fontWeight: 600 }}
                   />
-                  <Bar dataKey="revenue" name="Revenue" fill="#ef4444" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="payments" name="Payments" fill="#3b82f6" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="revenue" name="Revenue" fill="#15423B" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="payments" name="Payments" fill="#EA580C" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}

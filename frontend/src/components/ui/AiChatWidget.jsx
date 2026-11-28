@@ -58,7 +58,7 @@ export default function AiChatWidget() {
       return (
         <div
           key={i}
-          className="self-end max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-accent-purple to-accent-orange px-4 py-3 text-sm leading-relaxed text-white"
+          className="self-end max-w-[85%] rounded-2xl rounded-br-sm bg-[#15423B] px-4 py-3 text-sm leading-relaxed text-white shadow-sm"
         >
           {msg.content}
         </div>
@@ -72,7 +72,7 @@ export default function AiChatWidget() {
 
     return (
       <div key={i} className="self-start max-w-[85%]">
-        <div className="rounded-2xl rounded-bl-sm bg-[#1E293B] px-4 py-3 text-sm leading-relaxed text-text-secondary">
+        <div className="rounded-2xl rounded-bl-sm bg-[#F1F4F2] px-4 py-3 text-sm leading-relaxed text-[#111827] border border-[#E4E8E6]">
           {msg.content}
         </div>
         {(hasActionableContent || msg.content.includes('pricing') || msg.content.includes('portfolio') || msg.content.includes('project') || msg.content.includes('meeting') || msg.content.includes('book')) && (
@@ -81,7 +81,7 @@ export default function AiChatWidget() {
               <button
                 type="button"
                 onClick={onOpenProjectForm}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-accent-purple to-accent-orange px-4 py-1.5 text-xs font-semibold text-white shadow-[0_4px_12px_rgba(139,92,246,0.3)] transition-all hover:scale-105"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#15423B] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#0F312C]"
               >
                 Start Your Project
               </button>
@@ -89,7 +89,7 @@ export default function AiChatWidget() {
             {msg.content.toLowerCase().includes('meeting') && (
               <Link
                 to="/schedule-meeting"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-xl transition-all hover:bg-white/[0.1] hover:scale-105"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D7DDD9] bg-white px-4 py-1.5 text-xs font-semibold text-[#111827] transition-all hover:bg-[#F3F6F5]"
               >
                 Book a Meeting
               </Link>
@@ -97,7 +97,7 @@ export default function AiChatWidget() {
             {msg.content.toLowerCase().includes('portfolio') && (
               <Link
                 to="/portfolio"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-xl transition-all hover:bg-white/[0.1] hover:scale-105"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D7DDD9] bg-white px-4 py-1.5 text-xs font-semibold text-[#111827] transition-all hover:bg-[#F3F6F5]"
               >
                 View Portfolio
               </Link>
@@ -105,7 +105,7 @@ export default function AiChatWidget() {
             {msg.content.toLowerCase().includes('pricing') && (
               <Link
                 to="/pricing"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-xl transition-all hover:bg-white/[0.1] hover:scale-105"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D7DDD9] bg-white px-4 py-1.5 text-xs font-semibold text-[#111827] transition-all hover:bg-[#F3F6F5]"
               >
                 View Pricing
               </Link>
@@ -121,19 +121,12 @@ export default function AiChatWidget() {
       <motion.button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-8 right-8 z-[1000] flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-accent-purple to-accent-orange p-[3px] text-white shadow-[0_10px_30px_rgba(139,92,246,0.4),0_0_20px_rgba(249,115,22,0.3)] sm:h-16 sm:w-16"
-        whileHover={{ scale: 1.1, rotate: 10 }}
+        className="fixed bottom-24 right-6 z-[1000] flex h-14 w-14 items-center justify-center rounded-full bg-[#15423B] text-white shadow-[0_12px_30px_rgba(21,66,59,0.28)] sm:bottom-24 sm:right-8 sm:h-14 sm:w-14 cursor-pointer"
+        whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        animate={isOpen ? {} : { boxShadow: [
-          '0_10px_30px_rgba(139,92,246,0.4),0_0_20px_rgba(249,115,22,0.3)',
-          '0_10px_40px_rgba(139,92,246,0.6),0_0_30px_rgba(249,115,22,0.5)',
-          '0_10px_30px_rgba(139,92,246,0.4),0_0_20px_rgba(249,115,22,0.3)',
-        ] }}
-        transition={isOpen ? {} : { duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+        aria-label="Open SY Digital AI chat"
       >
-        <span className="flex h-full w-full items-center justify-center rounded-full bg-[#080A14]">
-          {isOpen ? <X strokeWidth={2} className="h-5 w-5 sm:h-6 sm:w-6" /> : <MessageCircle strokeWidth={2} className="h-5 w-5 sm:h-6 sm:w-6" />}
-        </span>
+        {isOpen ? <X strokeWidth={2} className="h-5 w-5" /> : <MessageCircle strokeWidth={2} className="h-5 w-5" />}
       </motion.button>
 
       <AnimatePresence>
@@ -143,36 +136,36 @@ export default function AiChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-28 right-4 z-[1000] flex w-[380px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-[22px] border border-accent-purple/30 bg-[#080A14] shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_32px_rgba(139,92,246,0.3),0_0_24px_rgba(249,115,22,0.15)] backdrop-blur-[20px] sm:right-8"
+            className="fixed bottom-40 right-4 z-[1000] flex w-[380px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-[22px] border border-[#E4E8E6] bg-white shadow-[0_24px_60px_rgba(17,24,39,0.16)] sm:right-8"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.08] bg-[radial-gradient(circle_at_0%_0%,rgba(139,92,246,0.18),transparent_35%),rgba(8,10,20,0.9)] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#15423B] px-5 py-4 text-white">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-r from-accent-purple to-accent-orange">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15">
                   <Bot strokeWidth={2} className="h-5 w-5 text-white" />
                 </div>
                 <div>
                   <p className="text-sm font-bold">SY Digital AI</p>
                   <div className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-success shadow-[0_0_8px_rgba(34,197,94,0.5)]" />
-                    <span className="text-[11px] text-text-muted">Online</span>
+                    <span className="h-2 w-2 rounded-full bg-[#4ADE80]" />
+                    <span className="text-[11px] text-white/80">Online</span>
                   </div>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-text-muted transition-colors hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
                 aria-label="Close chat"
               >
                 <X strokeWidth={1.75} className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex h-[360px] flex-col gap-3.5 overflow-y-auto p-4">
+            <div className="flex h-[360px] flex-col gap-3.5 overflow-y-auto bg-white p-4">
               {messages.map((msg, i) => renderMessage(msg, i))}
 
               {loading && (
-                <div className="self-start max-w-[85%] rounded-2xl rounded-bl-sm bg-[#1E293B] px-4 py-3">
-                  <Loader2 className="h-4 w-4 animate-spin text-accent-purple" />
+                <div className="self-start max-w-[85%] rounded-2xl rounded-bl-sm border border-[#E4E8E6] bg-[#F1F4F2] px-4 py-3">
+                  <Loader2 className="h-4 w-4 animate-spin text-[#15423B]" />
                 </div>
               )}
 
@@ -180,13 +173,13 @@ export default function AiChatWidget() {
 
               {messages.length === 1 && !loading && (
                 <div className="mt-2 flex flex-col gap-2">
-                  <p className="text-[11px] text-text-muted">Suggested Questions</p>
+                  <p className="text-[11px] font-medium text-text-muted">Suggested Questions</p>
                   {suggestedQuestions.map((q) => (
                     <button
                       key={q}
                       type="button"
                       onClick={() => handleSend(q)}
-                      className="flex items-center gap-3 rounded-lg border border-white/[0.06] bg-white/[0.045] px-3.5 py-2.5 text-left text-[13px] text-text-secondary transition-all duration-200 hover:border-accent-purple/40 hover:bg-accent-purple/10 hover:text-white"
+                      className="flex items-center gap-3 rounded-xl border border-[#E4E8E6] bg-[#F8FAF9] px-3.5 py-2.5 text-left text-[13px] font-medium text-[#111827] transition-all duration-200 hover:border-[#15423B]/40 hover:bg-[#E3F5EC]/60 cursor-pointer"
                     >
                       {q}
                     </button>
@@ -195,7 +188,7 @@ export default function AiChatWidget() {
               )}
             </div>
 
-            <div className="flex items-center gap-2.5 border-t border-white/[0.08] bg-[#070914] px-4 py-3.5">
+            <div className="flex items-center gap-2.5 border-t border-[#E4E8E6] bg-[#F8FAF9] px-4 py-3.5">
               <input
                 type="text"
                 value={input}
@@ -203,13 +196,13 @@ export default function AiChatWidget() {
                 onKeyDown={handleKeyDown}
                 placeholder="Type your message..."
                 disabled={loading}
-                className="flex-1 bg-transparent text-sm text-white outline-none placeholder:text-text-muted disabled:opacity-50"
+                className="flex-1 bg-transparent text-sm text-[#111827] outline-none placeholder:text-[#9CA3AF] disabled:opacity-50"
               />
               <button
                 type="button"
                 onClick={() => handleSend()}
                 disabled={loading || !input.trim()}
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-r from-accent-purple to-accent-orange text-white transition-all duration-200 hover:shadow-[0_4px_14px_rgba(139,92,246,0.35)] disabled:opacity-50"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#15423B] text-white transition-all duration-200 hover:bg-[#0F312C] disabled:opacity-50 cursor-pointer"
               >
                 <Send strokeWidth={1.75} className="h-4 w-4" />
               </button>

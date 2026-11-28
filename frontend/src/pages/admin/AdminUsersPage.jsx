@@ -229,7 +229,7 @@ export default function AdminUsersPage() {
         className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
       >
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Users</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">Users</h1>
           <p className="mt-1 text-sm text-text-muted">
             Manage platform users and access
           </p>
@@ -318,15 +318,15 @@ export default function AdminUsersPage() {
             <div className="flex items-center gap-4">
               <Avatar name={`${selected.firstName} ${selected.lastName}`} size="lg" />
               <div>
-                <h3 className="text-lg font-semibold text-white">{selected.firstName} {selected.lastName}</h3>
+                <h3 className="text-lg font-semibold text-[#111827]">{selected.firstName} {selected.lastName}</h3>
                 <p className="text-sm text-text-secondary">{selected.email}</p>
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div><span className="text-text-secondary">Role:</span> <Badge variant={selected.role === 'admin' ? 'primary' : 'blue'}>{selected.role}</Badge></div>
               <div><span className="text-text-secondary">Status:</span> <Badge variant={selected.isVerified ? 'success' : 'warning'}>{selected.isVerified ? 'Verified' : 'Unverified'}</Badge></div>
-              <div><span className="text-text-secondary">Phone:</span> <span className="text-white">{selected.phone || 'N/A'}</span></div>
-              <div><span className="text-text-secondary">Joined:</span> <span className="text-white">{new Date(selected.createdAt).toLocaleDateString()}</span></div>
+              <div><span className="text-text-secondary">Phone:</span> <span className="text-[#111827]">{selected.phone || 'N/A'}</span></div>
+              <div><span className="text-text-secondary">Joined:</span> <span className="text-[#111827]">{new Date(selected.createdAt).toLocaleDateString()}</span></div>
             </div>
             <div className="flex justify-end pt-2">
               <Button variant="outline" onClick={() => setShowView(false)}>Close</Button>
@@ -339,7 +339,7 @@ export default function AdminUsersPage() {
       <Modal isOpen={!!selected && !showCreate && !showEdit && !showView} onClose={() => setSelected(null)} title="Delete User" size="md">
         <div className="space-y-4">
           <p className="text-sm text-text-secondary">
-            Are you sure you want to delete <span className="font-semibold text-white">{selected?.firstName} {selected?.lastName}</span>? This action cannot be undone.
+            Are you sure you want to delete <span className="font-semibold text-[#111827]">{selected?.firstName} {selected?.lastName}</span>? This action cannot be undone.
           </p>
           <div className="flex justify-end gap-3 pt-2">
             <Button variant="outline" onClick={() => setSelected(null)}>Cancel</Button>

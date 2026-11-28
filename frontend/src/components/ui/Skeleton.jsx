@@ -3,16 +3,16 @@ import { cn } from '../../utils/cn'
 export default function Skeleton({ className = '', ...props }) {
   return (
     <div
-      className={cn('animate-pulse rounded-xl bg-white/10', className)}
+      className={cn('animate-pulse rounded-xl bg-[#E5EAE7]', className)}
       aria-hidden="true"
       {...props}
     />
   )
 }
 
-export function SkeletonCard({ theme = 'dark' }) {
+export function SkeletonCard({ theme = 'light' }) {
   return (
-    <div className={cn('rounded-card border p-6', theme === 'dark' ? 'border-border bg-card-bg' : 'border-gray-200 bg-white')}>
+    <div className={cn('rounded-card border p-6', theme === 'dark' ? 'border-border bg-card-bg' : 'border-border bg-white')}>
       <Skeleton className="mb-4 h-10 w-10" />
       <Skeleton className="mb-2 h-5 w-3/4" />
       <Skeleton className="h-4 w-full" />

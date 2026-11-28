@@ -11,14 +11,14 @@ const sizeClasses = {
 }
 
 const variants = {
-  primary: 'bg-gradient-to-r from-accent-purple to-accent-orange text-white shadow-[0_4px_24px_rgba(139,92,246,0.3)] hover:shadow-[0_8px_32px_rgba(139,92,246,0.45)]',
-  secondary: 'border border-white/20 bg-white/[0.04] text-white hover:bg-white/[0.08] backdrop-blur-xl',
-  ghost: 'text-text-secondary hover:text-white',
-  outline: 'border border-white/20 bg-transparent text-white hover:bg-white/5 backdrop-blur-xl',
+  primary: 'bg-[#111827] text-white shadow-[0_8px_22px_rgba(17,24,39,0.16)] hover:bg-[#15423B]',
+  secondary: 'border border-[#D7DDD9] bg-white text-[#111827] hover:border-[#15423B]/40 hover:bg-[#F3F6F5]',
+  ghost: 'text-text-secondary hover:bg-black/5 hover:text-[#111827]',
+  outline: 'border border-[#D7DDD9] bg-transparent text-[#111827] hover:bg-black/5',
   danger: 'bg-danger text-white hover:opacity-90',
-  nav: 'bg-gradient-to-r from-accent-purple to-accent-orange text-white shadow-[0_4px_24px_rgba(139,92,246,0.3)] hover:shadow-[0_8px_32px_rgba(139,92,246,0.45)]',
-  light: 'bg-gradient-to-r from-accent-purple to-accent-orange text-white shadow-[0_4px_24px_rgba(139,92,246,0.3)] hover:shadow-[0_8px_32px_rgba(139,92,246,0.45)]',
-  lightOutline: 'border border-white/20 bg-white/[0.04] text-white hover:bg-white/[0.08] backdrop-blur-xl',
+  nav: 'bg-[#111827] text-white shadow-[0_6px_18px_rgba(17,24,39,0.15)] hover:bg-[#15423B]',
+  light: 'bg-[#15423B] text-white shadow-[0_6px_18px_rgba(21,66,59,0.2)] hover:bg-[#0F312C]',
+  lightOutline: 'border border-[#D7DDD9] bg-white text-[#111827] hover:bg-[#F3F6F5]',
 }
 
 export default function Button({
@@ -36,7 +36,7 @@ export default function Button({
   const classes = cn(
     variants[variant] || variants.primary,
     sizeClasses[size] || sizeClasses.md,
-    'inline-flex items-center justify-center font-semibold rounded-[16px] transition-all duration-300',
+    'inline-flex items-center justify-center font-semibold rounded-full transition-all duration-300 cursor-pointer',
     isDisabled && 'pointer-events-none opacity-60',
     className,
   )

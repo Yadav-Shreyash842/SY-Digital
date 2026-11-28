@@ -34,7 +34,7 @@ export default function ReviewActionsDropdown({ review, onView, onEdit, onApprov
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); setOpen(!open) }}
-          className="flex h-8 w-8 items-center justify-center rounded-btn border border-border text-text-muted transition-all hover:border-white/20 hover:bg-white/5 hover:text-white"
+          className="flex h-8 w-8 items-center justify-center rounded-btn border border-border text-text-muted transition-all hover:bg-[#F6F7F5] hover:text-[#111827]"
         >
           <MoreHorizontal strokeWidth={1.75} className="h-4 w-4" />
         </button>

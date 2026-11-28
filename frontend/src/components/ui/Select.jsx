@@ -6,7 +6,7 @@ export default function Select({
   error,
   options = [],
   className = '',
-  theme = 'dark',
+  theme = 'light',
   id,
   placeholder = 'Select an option',
   ...props
@@ -16,7 +16,7 @@ export default function Select({
   return (
     <div className={cn('space-y-2', className)}>
       {label && (
-        <label htmlFor={inputId} className={cn('block text-sm font-medium', theme === 'dark' ? 'text-text-secondary' : 'text-gray-700')}>
+        <label htmlFor={inputId} className={cn('block text-sm font-medium', theme === 'dark' ? 'text-text-primary' : 'text-gray-700')}>
           {label}
         </label>
       )}
@@ -24,10 +24,8 @@ export default function Select({
         <select
           id={inputId}
           className={cn(
-            'h-12 w-full appearance-none rounded-input border px-4 pr-10 text-base transition-all duration-300 focus:outline-none focus:ring-2',
-            theme === 'dark'
-              ? 'border-border bg-white/5 text-white focus:border-primary focus:ring-primary/20'
-              : 'border-gray-200 bg-white text-gray-900 focus:border-primary focus:ring-primary/20',
+            'h-12 w-full appearance-none rounded-input border px-4 pr-10 text-sm transition-all duration-300 focus:outline-none focus:ring-2',
+            'border-border bg-white text-text-primary focus:border-primary focus:ring-primary/15',
             error && 'border-danger',
           )}
           aria-invalid={!!error}

@@ -54,7 +54,7 @@ export default function BlogListingPage() {
         {loading ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="overflow-hidden rounded-[20px] border border-white/8 bg-card-bg">
+              <div key={i} className="overflow-hidden rounded-[20px] border border-[#E4E8E6] bg-white shadow-sm">
                 <Skeleton className="aspect-video rounded-none" />
                 <div className="p-6">
                   <Skeleton className="mb-3 h-5 w-20 rounded-full" />
@@ -90,7 +90,7 @@ export default function BlogListingPage() {
             </div>
             {totalPages > 1 && (
               <div className="mt-12">
-                <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} theme="dark" />
+                <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} theme="light" />
               </div>
             )}
           </>

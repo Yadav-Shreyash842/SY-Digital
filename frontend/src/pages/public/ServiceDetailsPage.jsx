@@ -112,10 +112,8 @@ export default function ServiceDetailsPage() {
   return (
     <>
       {/* SECTION 1: HERO */}
-      <section className="relative overflow-hidden border-b border-border pt-28 pb-16 md:pt-32 md:pb-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-accent-blue/5 to-transparent opacity-80" />
-        <div className="absolute inset-0 grid-pattern opacity-30" />
-        <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-primary/15 blur-[100px]" />
+      <section className="relative overflow-hidden border-b border-[#E4E8E6] bg-white pt-28 pb-16 md:pt-32 md:pb-20">
+        <div className="absolute inset-0 grid-pattern opacity-35" />
 
         <div className="relative mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-[1200px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
@@ -125,21 +123,21 @@ export default function ServiceDetailsPage() {
               transition={{ duration: 0.6, ease: 'easeInOut' }}
             >
               <div className="mb-6">
-                <Link to="/services" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-text-muted transition-colors hover:text-white">
+                <Link to="/services" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#6B7280] transition-colors hover:text-[#111827]">
                   ← Back to Services
                 </Link>
               </div>
-              <h1 className="mb-5 text-[36px] font-extrabold leading-[1.15] tracking-tight sm:text-[44px] lg:text-[52px]">
+              <h1 className="mb-5 text-[36px] font-extrabold leading-[1.15] tracking-tight text-[#111827] sm:text-[44px] lg:text-[52px]">
                 {title.split(' ').map((word, i) => {
                   const highlightWords = ['Web', 'UI/UX', 'Digital', 'Development', 'Design', 'Marketing']
                   return highlightWords.includes(word) ? (
-                    <span key={i} className="text-primary">{word} </span>
+                    <span key={i} className="text-[#15423B]">{word} </span>
                   ) : (
                     <span key={i}>{word} </span>
                   )
                 })}
               </h1>
-              <p className="mb-8 max-w-xl text-base leading-[160%] text-text-secondary sm:text-lg">{description}</p>
+              <p className="mb-8 max-w-xl text-base leading-[160%] text-[#4B5563] sm:text-lg">{description}</p>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                 <Button variant="primary" className="w-full sm:w-auto" onClick={open}>
                   Start Your Project
@@ -159,40 +157,37 @@ export default function ServiceDetailsPage() {
               transition={{ duration: 0.7, delay: 0.2, ease: 'easeInOut' }}
               className="hidden lg:block"
             >
-              <div
-                className="flex h-[380px] items-center justify-center rounded-[24px] border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
-                style={{ background: 'linear-gradient(135deg, rgba(239,68,68,0.1) 0%, rgba(23,31,46,0.8) 100%)' }}
-              >
-                <div className="w-[80%] rounded-2xl border border-white/10 bg-[#0f1117] p-5 font-mono text-sm leading-relaxed text-primary shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-                  <span className="text-text-muted">&lt;</span>
-                  <span className="text-accent-cyan">SYDigital</span>
-                  <span className="text-text-muted">&gt;</span>
+              <div className="flex h-[380px] items-center justify-center rounded-[24px] border border-[#E4E8E6] bg-[#E3F5EC]/60 shadow-sm">
+                <div className="w-[80%] rounded-2xl border border-[#143D36] bg-[#143D36] p-5 font-mono text-sm leading-relaxed text-[#E3F5EC] shadow-[0_20px_40px_rgba(20,61,54,0.2)]">
+                  <span className="text-[#9BC4B7]">&lt;</span>
+                  <span className="text-white font-semibold">SYDigital</span>
+                  <span className="text-[#9BC4B7]">&gt;</span>
                   <br />
-                  <span className="text-text-muted">&nbsp;&nbsp;&lt;</span>
-                  <span className="text-accent-cyan">Service</span>
-                  <span className="text-text-muted"> name=</span>
-                  <span className="text-accent-green">&quot;{slug}&quot;</span>
-                  <span className="text-text-muted">&gt;</span>
+                  <span className="text-[#9BC4B7]">&nbsp;&nbsp;&lt;</span>
+                  <span className="text-white font-semibold">Service</span>
+                  <span className="text-[#9BC4B7]"> name=</span>
+                  <span className="text-[#86EFAC]">&quot;{slug}&quot;</span>
+                  <span className="text-[#9BC4B7]">&gt;</span>
                   <br />
-                  <span className="text-text-muted">&nbsp;&nbsp;&nbsp;&nbsp;&lt;</span>
-                  <span className="text-accent-cyan">Performance</span>
-                  <span className="text-text-muted"> level=</span>
-                  <span className="text-accent-green">&quot;100%&quot;</span>
-                  <span className="text-text-muted"> /&gt;</span>
+                  <span className="text-[#9BC4B7]">&nbsp;&nbsp;&nbsp;&nbsp;&lt;</span>
+                  <span className="text-white font-semibold">Performance</span>
+                  <span className="text-[#9BC4B7]"> level=</span>
+                  <span className="text-[#86EFAC]">&quot;100%&quot;</span>
+                  <span className="text-[#9BC4B7]"> /&gt;</span>
                   <br />
-                  <span className="text-text-muted">&nbsp;&nbsp;&nbsp;&nbsp;&lt;</span>
-                  <span className="text-accent-cyan">Scale</span>
-                  <span className="text-text-muted"> enterprise=</span>
-                  <span className="text-primary">{'{true}'}</span>
-                  <span className="text-text-muted"> /&gt;</span>
+                  <span className="text-[#9BC4B7]">&nbsp;&nbsp;&nbsp;&nbsp;&lt;</span>
+                  <span className="text-white font-semibold">Scale</span>
+                  <span className="text-[#9BC4B7]"> enterprise=</span>
+                  <span className="text-[#FDE68A]">{'{true}'}</span>
+                  <span className="text-[#9BC4B7]"> /&gt;</span>
                   <br />
-                  <span className="text-text-muted">&nbsp;&nbsp;&lt;/</span>
-                  <span className="text-accent-cyan">Service</span>
-                  <span className="text-text-muted">&gt;</span>
+                  <span className="text-[#9BC4B7]">&nbsp;&nbsp;&lt;/</span>
+                  <span className="text-white font-semibold">Service</span>
+                  <span className="text-[#9BC4B7]">&gt;</span>
                   <br />
-                  <span className="text-text-muted">&lt;/</span>
-                  <span className="text-accent-cyan">SYDigital</span>
-                  <span className="text-text-muted">&gt;</span>
+                  <span className="text-[#9BC4B7]">&lt;/</span>
+                  <span className="text-white font-semibold">SYDigital</span>
+                  <span className="text-[#9BC4B7]">&gt;</span>
                 </div>
               </div>
             </motion.div>
@@ -208,9 +203,9 @@ export default function ServiceDetailsPage() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="mx-auto max-w-[1200px] rounded-[24px] border border-white/8 bg-card-bg/75 p-8 backdrop-blur-xl sm:p-12"
+          className="mx-auto max-w-[1200px] rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm sm:p-12"
         >
-          <p className="text-base leading-[180%] text-gray-300 sm:text-lg">{overview}</p>
+          <p className="text-base leading-[180%] text-[#4B5563] sm:text-lg">{overview}</p>
         </motion.div>
       </SectionContainer>
 
@@ -227,13 +222,13 @@ export default function ServiceDetailsPage() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="group rounded-[24px] border border-white/8 bg-card-bg/75 p-8 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40"
+                className="group rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#15423B]/40"
               >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/12 transition-all duration-300 group-hover:shadow-[0_0_24px_rgba(239,68,68,0.25)]">
-                  <item.icon strokeWidth={1.75} className="h-6 w-6 text-primary" />
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E3F5EC]">
+                  <item.icon strokeWidth={1.75} className="h-6 w-6 text-[#15423B]" />
                 </div>
-                <h3 className="mb-3 text-xl font-bold">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-text-muted">{item.description}</p>
+                <h3 className="mb-3 text-xl font-bold text-[#111827]">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-[#6B7280]">{item.description}</p>
               </motion.div>
             ))}
           </div>
@@ -252,7 +247,7 @@ export default function ServiceDetailsPage() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="flex items-center justify-center rounded-[18px] border border-white/8 bg-card-bg/75 p-5 text-center text-sm font-bold backdrop-blur-xl transition-all duration-200 hover:border-primary hover:scale-105"
+                className="flex items-center justify-center rounded-[18px] border border-[#E4E8E6] bg-white p-5 text-center text-sm font-bold text-[#111827] shadow-sm transition-all duration-200 hover:border-[#15423B] hover:scale-105"
               >
                 {tech}
               </motion.div>
@@ -273,11 +268,11 @@ export default function ServiceDetailsPage() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="rounded-[24px] border border-white/8 bg-card-bg/75 p-7 backdrop-blur-xl"
+                className="rounded-[24px] border border-[#E4E8E6] bg-white p-7 shadow-sm"
               >
-                <div className="mb-3 text-[36px] font-black text-primary/25">{step.number}</div>
-                <h3 className="mb-2 text-lg font-bold">{step.title}</h3>
-                <p className="text-[13px] leading-relaxed text-text-muted">{step.description}</p>
+                <div className="mb-3 text-[36px] font-black text-[#15423B]/25">{step.number}</div>
+                <h3 className="mb-2 text-lg font-bold text-[#111827]">{step.title}</h3>
+                <p className="text-[13px] leading-relaxed text-[#6B7280]">{step.description}</p>
               </motion.div>
             ))}
           </div>
@@ -296,12 +291,12 @@ export default function ServiceDetailsPage() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="rounded-[24px] border border-white/8 bg-card-bg/75 p-8 backdrop-blur-xl"
+                className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm"
               >
-                <p className="mb-5 text-sm leading-relaxed text-gray-300 italic">&ldquo;{t.quote}&rdquo;</p>
+                <p className="mb-5 text-sm leading-relaxed text-[#4B5563] italic">&ldquo;{t.quote}&rdquo;</p>
                 <div>
-                  <p className="font-bold">{t.client}</p>
-                  <p className="text-xs text-text-muted">{t.role}</p>
+                  <p className="font-bold text-[#111827]">{t.client}</p>
+                  <p className="text-xs text-[#6B7280]">{t.role}</p>
                 </div>
               </motion.div>
             ))}
@@ -328,21 +323,20 @@ export default function ServiceDetailsPage() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="mx-auto max-w-[1200px] overflow-hidden rounded-[32px] border border-white/10 p-8 sm:p-12 lg:p-16"
-          style={{ background: 'linear-gradient(135deg, rgba(239,68,68,0.15) 0%, rgba(23,31,46,0.9) 100%)' }}
+          className="mx-auto max-w-[1200px] overflow-hidden rounded-[28px] bg-[#143D36] p-8 text-white shadow-[0_24px_60px_rgba(20,61,54,0.22)] sm:p-12 lg:p-16"
         >
           <div className="flex flex-col items-center gap-6 text-center">
-            <h2 className="text-[26px] font-extrabold sm:text-[32px] lg:text-[36px]">Ready to Build?</h2>
-            <p className="max-w-lg text-base leading-relaxed text-text-muted">
+            <h2 className="text-[26px] font-extrabold text-white sm:text-[32px] lg:text-[36px]">Ready to Build?</h2>
+            <p className="max-w-lg text-base leading-relaxed text-[#C5DAD4]">
               Let&apos;s discuss your project requirements and build something extraordinary together.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row">
-              <Button variant="primary" className="w-full sm:w-auto" onClick={open}>
+              <Button variant="secondary" className="w-full sm:w-auto !bg-white !text-[#143D36] !border-white hover:!bg-[#E3F5EC]" onClick={open}>
                 Start Your Project
                 <ArrowUpRight strokeWidth={1.75} className="h-5 w-5" />
               </Button>
               <Link to="/contact">
-                <Button variant="secondary" className="w-full sm:w-auto">
+                <Button variant="outline" className="w-full sm:w-auto !border-white/30 !bg-transparent !text-white hover:!bg-white/10">
                   <MessageSquare strokeWidth={1.75} className="h-4 w-4" />
                   Talk to an Expert
                 </Button>

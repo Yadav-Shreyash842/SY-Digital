@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '../../utils/cn'
 
-export default function Pagination({ currentPage = 1, totalPages = 1, onPageChange, theme = 'light', className = '' }) {
+export default function Pagination({ currentPage = 1, totalPages = 1, onPageChange, theme: _theme = 'light', className = '' }) {
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
 
   return (
@@ -11,8 +11,7 @@ export default function Pagination({ currentPage = 1, totalPages = 1, onPageChan
         onClick={() => onPageChange?.(currentPage - 1)}
         disabled={currentPage <= 1}
         className={cn(
-          'flex h-10 w-10 items-center justify-center rounded-xl border transition-colors disabled:opacity-40',
-          theme === 'dark' ? 'border-white/10 hover:bg-white/5' : 'border-gray-200 hover:bg-gray-50',
+          'flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-text-secondary transition-colors hover:bg-secondary-card disabled:opacity-40',
         )}
         aria-label="Previous page"
       >
@@ -28,9 +27,7 @@ export default function Pagination({ currentPage = 1, totalPages = 1, onPageChan
             'flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold transition-colors',
             page === currentPage
               ? 'bg-primary text-white shadow-sm'
-              : theme === 'dark'
-                ? 'text-text-secondary hover:bg-white/5'
-                : 'text-gray-600 hover:bg-gray-100',
+              : 'text-text-secondary hover:bg-secondary-card',
           )}
         >
           {page}
@@ -41,8 +38,7 @@ export default function Pagination({ currentPage = 1, totalPages = 1, onPageChan
         onClick={() => onPageChange?.(currentPage + 1)}
         disabled={currentPage >= totalPages}
         className={cn(
-          'flex h-10 w-10 items-center justify-center rounded-xl border transition-colors disabled:opacity-40',
-          theme === 'dark' ? 'border-white/10 hover:bg-white/5' : 'border-gray-200 hover:bg-gray-50',
+          'flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-text-secondary transition-colors hover:bg-secondary-card disabled:opacity-40',
         )}
         aria-label="Next page"
       >

@@ -74,39 +74,39 @@ export default function ScheduleMeetingPage() {
       <SectionContainer>
         <div className="grid gap-12 lg:grid-cols-5">
           <div className="lg:col-span-2 space-y-6">
-            <div className="flex items-start gap-4 rounded-[24px] border border-white/8 bg-card-bg p-6">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/20">
-                <Calendar strokeWidth={1.75} className="h-6 w-6 text-primary" />
+            <div className="flex items-start gap-4 rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E3F5EC]">
+                <Calendar strokeWidth={1.75} className="h-6 w-6 text-[#15423B]" />
               </div>
               <div>
-                <p className="text-sm text-text-muted">How it works</p>
-                <p className="font-semibold">Pick a date & time</p>
-                <p className="mt-1 text-sm text-text-muted">Choose a convenient slot and tell us about your project requirements.</p>
+                <p className="text-sm text-[#6B7280]">How it works</p>
+                <p className="font-bold text-[#111827]">Pick a date & time</p>
+                <p className="mt-1 text-sm text-[#6B7280]">Choose a convenient slot and tell us about your project requirements.</p>
               </div>
             </div>
-            <div className="flex items-start gap-4 rounded-[24px] border border-white/8 bg-card-bg p-6">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-blue/20">
-                <Clock strokeWidth={1.75} className="h-6 w-6 text-accent-blue" />
+            <div className="flex items-start gap-4 rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FDECE4]">
+                <Clock strokeWidth={1.75} className="h-6 w-6 text-[#EA580C]" />
               </div>
               <div>
-                <p className="text-sm text-text-muted">Response time</p>
-                <p className="font-semibold">Within 24 hours</p>
-                <p className="mt-1 text-sm text-text-muted">We'll confirm your meeting slot and send a calendar invite.</p>
+                <p className="text-sm text-[#6B7280]">Response time</p>
+                <p className="font-bold text-[#111827]">Within 24 hours</p>
+                <p className="mt-1 text-sm text-[#6B7280]">We'll confirm your meeting slot and send a calendar invite.</p>
               </div>
             </div>
-            <div className="flex items-start gap-4 rounded-[24px] border border-white/8 bg-card-bg p-6">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-cyan/20">
-                <Video strokeWidth={1.75} className="h-6 w-6 text-accent-cyan" />
+            <div className="flex items-start gap-4 rounded-[24px] border border-[#E4E8E6] bg-white p-6 shadow-sm">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6F1FE]">
+                <Video strokeWidth={1.75} className="h-6 w-6 text-[#2563EB]" />
               </div>
               <div>
-                <p className="text-sm text-text-muted">Meeting types</p>
-                <p className="font-semibold">Online or In-Person</p>
-                <p className="mt-1 text-sm text-text-muted">Choose between a video call or a visit to our office.</p>
+                <p className="text-sm text-[#6B7280]">Meeting types</p>
+                <p className="font-bold text-[#111827]">Online or In-Person</p>
+                <p className="mt-1 text-sm text-[#6B7280]">Choose between a video call or a visit to our office.</p>
               </div>
             </div>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="lg:col-span-3 space-y-5 rounded-[24px] border border-white/8 bg-card-bg p-8">
+          <form onSubmit={handleSubmit(onSubmit)} className="lg:col-span-3 space-y-5 rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm">
             <div className="grid gap-5 sm:grid-cols-2">
               <Input label="Full Name" placeholder="John Doe" error={errors.name?.message} {...register('name', { required: 'Required' })} />
               <Input label="Email" type="email" placeholder="you@company.com" error={errors.email?.message} {...register('email', { required: 'Required', pattern: { value: /^\S+@\S+$/i, message: 'Invalid email' } })} />
@@ -126,7 +126,7 @@ export default function ScheduleMeetingPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-text-secondary">Meeting Type</label>
+              <label className="block text-sm font-medium text-[#374151]">Meeting Type</label>
               <div className="grid grid-cols-2 gap-3">
                 {meetingTypeInfo.map(({ icon: Icon, label, value, desc }) => (
                   <button
@@ -135,14 +135,14 @@ export default function ScheduleMeetingPage() {
                     onClick={() => { setMeetingType(value); setValue('meetingType', value) }}
                     className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition-all ${
                       meetingType === value
-                        ? 'border-primary bg-primary/10'
-                        : 'border-white/10 bg-white/5 hover:border-white/20'
+                        ? 'border-[#15423B] bg-[#E3F5EC]/60'
+                        : 'border-[#E4E8E6] bg-[#F6F7F5] hover:border-[#D1D5DB]'
                     }`}
                   >
-                    <Icon strokeWidth={1.75} className={`mt-0.5 h-5 w-5 shrink-0 ${meetingType === value ? 'text-primary' : 'text-text-muted'}`} />
+                    <Icon strokeWidth={1.75} className={`mt-0.5 h-5 w-5 shrink-0 ${meetingType === value ? 'text-[#15423B]' : 'text-[#6B7280]'}`} />
                     <div>
-                      <p className="font-semibold">{label}</p>
-                      <p className="text-xs text-text-muted">{desc}</p>
+                      <p className="font-semibold text-[#111827]">{label}</p>
+                      <p className="text-xs text-[#6B7280]">{desc}</p>
                     </div>
                   </button>
                 ))}

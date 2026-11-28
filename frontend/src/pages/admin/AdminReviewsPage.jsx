@@ -303,7 +303,7 @@ export default function AdminReviewsPage() {
         className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
       >
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Reviews</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">Reviews</h1>
           <p className="mt-1 text-sm text-text-muted">
             Manage client testimonials, ratings, and social proof content.
           </p>
@@ -391,7 +391,7 @@ export default function AdminReviewsPage() {
                 </div>
               )}
               <div className="min-w-0">
-                <h3 className="text-lg font-bold text-white">{viewTarget.clientName}</h3>
+                <h3 className="text-lg font-bold text-[#111827]">{viewTarget.clientName}</h3>
                 <p className="text-sm text-text-muted">{viewTarget.clientEmail}</p>
                 {viewTarget.company && <p className="text-sm text-text-muted">{viewTarget.company}</p>}
               </div>
@@ -400,13 +400,13 @@ export default function AdminReviewsPage() {
             <StarRating value={viewTarget.rating} />
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl bg-white/[0.03] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
                 <p className="text-xs text-text-muted">Service</p>
-                <p className="mt-0.5 text-sm font-medium text-white">
+                <p className="mt-0.5 text-sm font-medium text-[#111827]">
                   <Badge variant="blue">{viewTarget.service?.title || 'N/A'}</Badge>
                 </p>
               </div>
-              <div className="rounded-xl bg-white/[0.03] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
                 <p className="text-xs text-text-muted">Status</p>
                 <div className="mt-0.5">
                   <Badge variant={statusBadgeVariant[viewTarget.status] || 'gray'}>
@@ -414,24 +414,24 @@ export default function AdminReviewsPage() {
                   </Badge>
                 </div>
               </div>
-              <div className="rounded-xl bg-white/[0.03] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
                 <p className="text-xs text-text-muted">Featured</p>
-                <p className="mt-0.5 text-sm font-medium text-white">{viewTarget.featured ? 'Yes' : 'No'}</p>
+                <p className="mt-0.5 text-sm font-medium text-[#111827]">{viewTarget.featured ? 'Yes' : 'No'}</p>
               </div>
-              <div className="rounded-xl bg-white/[0.03] px-4 py-3">
+              <div className="rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">
                 <p className="text-xs text-text-muted">Created</p>
-                <p className="mt-0.5 text-sm font-medium text-white">{formatDate(viewTarget.createdAt)}</p>
+                <p className="mt-0.5 text-sm font-medium text-[#111827]">{formatDate(viewTarget.createdAt)}</p>
               </div>
             </div>
 
             <div>
               <p className="mb-2 text-xs text-text-muted">Review</p>
-              <p className="whitespace-pre-wrap rounded-xl bg-white/[0.03] p-4 text-sm leading-relaxed text-text-secondary">
+              <p className="whitespace-pre-wrap rounded-xl border border-border bg-[#F6F7F5] p-4 text-sm leading-relaxed text-text-secondary">
                 {viewTarget.review}
               </p>
             </div>
 
-            <div className="flex justify-end border-t border-white/10 pt-4">
+            <div className="flex justify-end border-t border-border pt-4">
               <Button variant="outline" onClick={() => { setShowView(false); setViewTarget(null) }}>
                 Close
               </Button>

@@ -12,7 +12,7 @@ export default function PublicLayout() {
 
   return (
     <ProjectFormProvider value={open}>
-      <div className="min-h-screen bg-primary-bg">
+      <div className="min-h-screen bg-primary-bg text-text-primary">
         <Navbar onOpenProjectForm={open} />
         <main>
           <Outlet />

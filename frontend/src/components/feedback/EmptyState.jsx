@@ -17,21 +17,17 @@ export default function EmptyState({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4, ease: 'easeInOut' }}
       className={cn(
-        'flex flex-col items-center justify-center rounded-card border px-6 py-16 text-center',
-        theme === 'dark' ? 'border-border bg-card-bg' : 'border-gray-200 bg-white',
+        'flex flex-col items-center justify-center rounded-card border border-border bg-white px-6 py-16 text-center shadow-sm',
         className,
       )}
     >
       {Icon && (
-        <div className={cn(
-          'mb-6 flex h-16 w-16 items-center justify-center rounded-btn',
-          theme === 'dark' ? 'bg-white/5' : 'bg-gray-100',
-        )}>
-          <Icon strokeWidth={1.75} className={cn('h-8 w-8', theme === 'dark' ? 'text-text-muted' : 'text-gray-400')} />
+        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E3F5EC]">
+          <Icon strokeWidth={1.75} className="h-8 w-8 text-[#15423B]" />
         </div>
       )}
-      <h3 className={cn('mb-2 text-lg font-bold', theme === 'dark' ? 'text-white' : 'text-gray-900')}>{title}</h3>
-      <p className={cn('mb-6 max-w-sm text-sm leading-[160%]', theme === 'dark' ? 'text-text-secondary' : 'text-gray-500')}>
+      <h3 className="mb-2 text-lg font-bold text-text-primary">{title}</h3>
+      <p className="mb-6 max-w-sm text-sm leading-[160%] text-text-secondary">
         {description}
       </p>
       {actionLabel && onAction && (
