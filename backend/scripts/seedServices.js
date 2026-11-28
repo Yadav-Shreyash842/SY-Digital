@@ -147,6 +147,113 @@ async function seed() {
         createdBy: admin._id,
       },
       {
+        title: "TheUnitySafar",
+        tagline: "Statue of Unity Online Ticket Booking, Tour Packages & Ekta Nagar Travel Platform",
+        slug: "theunitysafar",
+        shortDescription:
+          "Full-stack Next.js travel and ticket booking platform for Ekta Nagar & Statue of Unity featuring 1-day/multi-day passes, 20+ attractions, tour packages, cart checkout, and booking lookup.",
+        description:
+          "TheUnitySafar (theunitysafar.com) is a full-stack online travel and attraction ticket booking platform designed for visitors exploring Ekta Nagar and the Statue of Unity in Gujarat. Built with Next.js, React.js, Tailwind CSS, Node.js, Next.js API Routes, Supabase, PostgreSQL, and an online payment gateway, the platform streamlines trip planning from attraction discovery to reservation checkout.\n\nTravellers can browse 20+ venues and attractions, compare 1-day and multi-day tour packages, select visit dates and ticket holders, manage passes in a shopping cart, complete online payments, and retrieve reservations anytime via the self-service Find Booking portal.",
+        challenge:
+          "Simplifying multi-attraction discovery, 1-day vs. multi-day pass configuration, visit-date scheduling, and reliable online checkout for thousands of Statue of Unity and Ekta Nagar visitors.",
+        solution:
+          "Engineered a fast, SEO-optimized Next.js and Tailwind CSS web platform powered by Next.js API Routes, Supabase/PostgreSQL storage, an interactive cart and booking widget, and integrated online payment processing.",
+        category: "Web App",
+        clientName: "Rishi",
+        role: "Full-Stack Developer",
+        technologies: [
+          "Next.js",
+          "React.js",
+          "JavaScript",
+          "HTML5",
+          "CSS3",
+          "Tailwind CSS",
+          "Responsive Design",
+          "Node.js",
+          "Next.js API Routes",
+          "Supabase",
+          "PostgreSQL",
+          "Online Payment Gateway",
+        ],
+        highlights: [
+          "Built a production Next.js & PostgreSQL travel booking platform live at theunitysafar.com for Ekta Nagar & Statue of Unity visitors",
+          "Implemented 1-Day and Multi-Day ticket booking flows with visit-date selection, ticket-holder configuration, and cart checkout (/tickets, /cart)",
+          "Engineered attraction discovery (/attractions), tour packages (/packages), trip planning (/plan-your-visit), and booking lookup (/find-booking)",
+          "Integrated Supabase/PostgreSQL persistence with Next.js API Routes and an online payment gateway for end-to-end bookings",
+        ],
+        features: [
+          {
+            title: "1-Day & Multi-Day Ticketing",
+            description: "Interactive visit date, ticket-holder count, and pass category booking flow",
+            category: "Booking",
+          },
+          {
+            title: "20+ Attractions Explorer",
+            description: "Detailed guides and ticket options for Statue of Unity and Ekta Nagar venues",
+            category: "Discovery",
+          },
+          {
+            title: "Curated Tour Packages",
+            description: "Bundled sightseeing itineraries and stay options for families and groups",
+            category: "Packages",
+          },
+          {
+            title: "Cart & Online Payments",
+            description: "Multi-ticket shopping cart integrated with a secure online payment gateway",
+            category: "Checkout",
+          },
+          {
+            title: "Find Booking Lookup",
+            description: "Instant reservation status and booking confirmation retrieval (/find-booking)",
+            category: "Self-Service",
+          },
+          {
+            title: "Plan Your Visit & FAQs",
+            description: "Categorized visiting timings, rules, cancellation policy, and travel guidance",
+            category: "Guidance",
+          },
+        ],
+        metrics: [
+          { label: "Status", value: "Live Production" },
+          { label: "Coverage", value: "20+ Attractions" },
+          { label: "Backend", value: "Next.js + Supabase" },
+          { label: "Domain", value: "theunitysafar.com" },
+        ],
+        architecture: {
+          frontend: [
+            "Next.js",
+            "React.js",
+            "JavaScript",
+            "Tailwind CSS",
+            "HTML5 & CSS3",
+            "Responsive Design",
+          ],
+          backend: [
+            "Node.js",
+            "Next.js API Routes",
+            "Supabase",
+            "PostgreSQL",
+            "Online Payment Gateway",
+          ],
+          modules: [
+            "/ (Quick Booking Widget)",
+            "/attractions",
+            "/packages",
+            "/tickets",
+            "/plan-your-visit",
+            "/find-booking",
+            "/cart",
+            "/faq",
+          ],
+        },
+        liveUrl: "https://theunitysafar.com/",
+        isFeatured: true,
+        isMainFeatured: false,
+        featuredOrder: 2,
+        status: "published",
+        createdBy: admin._id,
+      },
+      {
         title: "Quick Chat App",
         tagline: "Real-Time Messaging & WebRTC Audio/Video Calling Platform",
         slug: "quick-chat-app",
@@ -264,7 +371,7 @@ async function seed() {
         liveUrl: "https://quick-chat-client-lilac.vercel.app",
         isFeatured: true,
         isMainFeatured: false,
-        featuredOrder: 2,
+        featuredOrder: 3,
         status: "published",
         createdBy: admin._id,
       },
@@ -380,17 +487,23 @@ async function seed() {
         liveUrl: "https://visitor-pass-client.vercel.app/dashboard",
         isFeatured: true,
         isMainFeatured: false,
-        featuredOrder: 3,
+        featuredOrder: 4,
         status: "published",
         createdBy: admin._id,
       },
     ];
 
     for (const p of featuredProjects) {
-      const { slug, ...rest } = p;
+      const { slug, images, ...rest } = p;
+      const updateDoc = { $set: { ...rest, slug, createdBy: admin._id } };
+      if (Array.isArray(images) && images.length > 0) {
+        updateDoc.$set.images = images;
+      } else {
+        updateDoc.$setOnInsert = { images: [] };
+      }
       const resProj = await Project.findOneAndUpdate(
         { slug },
-        { ...rest, slug, createdBy: admin._id },
+        updateDoc,
         { upsert: true, returnDocument: "after", runValidators: true }
       );
       console.log(`Seeded Project: ${resProj.title} (${slug})`);
