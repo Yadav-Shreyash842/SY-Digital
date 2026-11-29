@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, MessageSquare } from 'lucide-react'
+import { ArrowUpRight, MessageSquare, CheckCircle2, Clock, IndianRupee, Layers } from 'lucide-react'
 import SectionContainer from '../../components/ui/SectionContainer'
 import Button from '../../components/ui/Button'
 import Accordion from '../../components/ui/Accordion'
@@ -120,11 +120,15 @@ export default function ServiceDetailsPage() {
   const title = content?.heroTitle || service?.title || slug
   const description = content?.heroDescription || service?.shortDescription || ''
   const overview = content?.overview || service?.description || ''
+  const deliverables = content?.deliverables || []
+  const proofLinks = content?.proofLinks || []
   const offerings = content?.offerings || []
   const techStack = content?.techStack || service?.technologies || []
   const process = content?.process || []
-  const testimonials = content?.testimonials || []
   const faqs = content?.faqs || []
+  const startingPrice = content?.startingPrice || (service?.price ? `₹${service.price}` : 'Custom Quote')
+  const typicalTimeline = content?.typicalTimeline || service?.duration || '2–4 Weeks'
+  const bestFor = content?.bestFor || 'Growing Businesses & Startups'
 
   return (
     <>
@@ -174,37 +178,35 @@ export default function ServiceDetailsPage() {
               transition={{ duration: 0.7, delay: 0.2, ease: 'easeInOut' }}
               className="hidden lg:block"
             >
-              <div className="flex h-[380px] items-center justify-center rounded-[24px] border border-[#E4E8E6] bg-[#E3F5EC]/60 shadow-sm">
-                <div className="w-[80%] rounded-2xl border border-[#143D36] bg-[#143D36] p-5 font-mono text-sm leading-relaxed text-[#E3F5EC] shadow-[0_20px_40px_rgba(20,61,54,0.2)]">
-                  <span className="text-[#9BC4B7]">&lt;</span>
-                  <span className="text-white font-semibold">SYDigital</span>
-                  <span className="text-[#9BC4B7]">&gt;</span>
-                  <br />
-                  <span className="text-[#9BC4B7]">&nbsp;&nbsp;&lt;</span>
-                  <span className="text-white font-semibold">Service</span>
-                  <span className="text-[#9BC4B7]"> name=</span>
-                  <span className="text-[#86EFAC]">&quot;{slug}&quot;</span>
-                  <span className="text-[#9BC4B7]">&gt;</span>
-                  <br />
-                  <span className="text-[#9BC4B7]">&nbsp;&nbsp;&nbsp;&nbsp;&lt;</span>
-                  <span className="text-white font-semibold">Performance</span>
-                  <span className="text-[#9BC4B7]"> level=</span>
-                  <span className="text-[#86EFAC]">&quot;100%&quot;</span>
-                  <span className="text-[#9BC4B7]"> /&gt;</span>
-                  <br />
-                  <span className="text-[#9BC4B7]">&nbsp;&nbsp;&nbsp;&nbsp;&lt;</span>
-                  <span className="text-white font-semibold">Scale</span>
-                  <span className="text-[#9BC4B7]"> enterprise=</span>
-                  <span className="text-[#FDE68A]">{'{true}'}</span>
-                  <span className="text-[#9BC4B7]"> /&gt;</span>
-                  <br />
-                  <span className="text-[#9BC4B7]">&nbsp;&nbsp;&lt;/</span>
-                  <span className="text-white font-semibold">Service</span>
-                  <span className="text-[#9BC4B7]">&gt;</span>
-                  <br />
-                  <span className="text-[#9BC4B7]">&lt;/</span>
-                  <span className="text-white font-semibold">SYDigital</span>
-                  <span className="text-[#9BC4B7]">&gt;</span>
+              <div className="rounded-[24px] border border-[#DCE5DF] bg-gradient-to-br from-[#E7F5EE] via-[#F3F8F5] to-[#FFFFFF] p-7 shadow-sm">
+                <div className="rounded-2xl border border-[#143D36] bg-[#143D36] p-6 text-white shadow-[0_20px_40px_rgba(20,61,54,0.18)]">
+                  <div className="mb-5 flex items-center justify-between border-b border-white/15 pb-4">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#86EFAC]">Service Snapshot</span>
+                    <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-[#E3F5EC]">Client Portal Included</span>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <IndianRupee className="mt-0.5 h-4 w-4 shrink-0 text-[#86EFAC]" />
+                      <div>
+                        <p className="text-xs text-[#9BC4B7]">Starting Investment</p>
+                        <p className="text-base font-bold text-white">{startingPrice}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#86EFAC]" />
+                      <div>
+                        <p className="text-xs text-[#9BC4B7]">Typical Delivery Timeline</p>
+                        <p className="text-base font-bold text-white">{typicalTimeline}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[#86EFAC]" />
+                      <div>
+                        <p className="text-xs text-[#9BC4B7]">Best Suited For</p>
+                        <p className="text-sm font-semibold text-white">{bestFor}</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -214,15 +216,53 @@ export default function ServiceDetailsPage() {
 
       {/* SECTION 2: OVERVIEW */}
       <SectionContainer>
-        <SectionHeader tag="Overview" title="Built for Performance and Scale" />
+        <SectionHeader tag="Overview" title="How We Deliver This End-to-End" />
         <motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="mx-auto max-w-[1200px] rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm sm:p-12"
+          className="mx-auto max-w-[1200px] rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm sm:p-10 lg:p-12"
         >
-          <p className="text-base leading-[180%] text-[#4B5563] sm:text-lg">{overview}</p>
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-12">
+            <div>
+              <p className="text-base leading-[180%] text-[#4B5563] sm:text-lg">{overview}</p>
+              {proofLinks.length > 0 && (
+                <div className="mt-6 border-t border-[#E4E8E6] pt-6">
+                  <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#0F766E]">Live Client Proof</p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {proofLinks.map((proof) => (
+                      <Link
+                        key={proof.title}
+                        to={proof.href}
+                        className="group flex items-center justify-between rounded-xl border border-[#E4E8E6] bg-[#F8FAF9] px-4 py-3 transition-colors hover:border-[#0F766E]"
+                      >
+                        <div>
+                          <p className="text-sm font-bold text-[#111827] group-hover:text-[#0F766E]">{proof.title}</p>
+                          <p className="text-xs text-[#6B7280]">{proof.subtitle}</p>
+                        </div>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[#0F766E]" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {deliverables.length > 0 && (
+              <div className="rounded-2xl border border-[#DCE5DF] bg-[#F6F9F7] p-6">
+                <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-[#15423B]">Key Deliverables</h3>
+                <ul className="space-y-3">
+                  {deliverables.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#374151]">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0F766E]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </motion.div>
       </SectionContainer>
 
@@ -296,32 +336,7 @@ export default function ServiceDetailsPage() {
         </SectionContainer>
       )}
 
-      {/* SECTION 6: TESTIMONIALS */}
-      {testimonials.length > 0 && (
-        <SectionContainer className="!pt-0">
-          <SectionHeader tag="Testimonials" title="What Our Clients Say" />
-          <div className="mx-auto grid max-w-[900px] gap-6 sm:grid-cols-2">
-            {testimonials.map((t) => (
-              <motion.div
-                key={t.client}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="rounded-[24px] border border-[#E4E8E6] bg-white p-8 shadow-sm"
-              >
-                <p className="mb-5 text-sm leading-relaxed text-[#4B5563] italic">&ldquo;{t.quote}&rdquo;</p>
-                <div>
-                  <p className="font-bold text-[#111827]">{t.client}</p>
-                  <p className="text-xs text-[#6B7280]">{t.role}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </SectionContainer>
-      )}
-
-      {/* SECTION 7: FAQS */}
+      {/* SECTION 6: FAQS */}
       {faqs.length > 0 && (
         <SectionContainer className="!pt-0">
           <SectionHeader tag="FAQs" title="Frequently Asked Questions" />

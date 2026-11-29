@@ -6,14 +6,15 @@ import SectionContainer from '../ui/SectionContainer'
 function Counter({ value, suffix = '' }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true })
+  const numericValue = parseInt(String(value).replace(/\D/g, ''), 10)
+  const isNumeric = Number.isFinite(numericValue) && numericValue > 0
   const [count, setCount] = useState(0)
-  const numericValue = parseInt(value.replace(/\D/g, ''), 10)
 
   useEffect(() => {
-    if (!isInView) return
+    if (!isInView || !isNumeric) return
     let start = 0
-    const duration = 2000
-    const step = numericValue / (duration / 16)
+    const duration = 1200
+    const step = Math.max(1, numericValue / (duration / 16))
     const timer = setInterval(() => {
       start += step
       if (start >= numericValue) {
@@ -24,7 +25,11 @@ function Counter({ value, suffix = '' }) {
       }
     }, 16)
     return () => clearInterval(timer)
-  }, [isInView, numericValue])
+  }, [isInView, isNumeric, numericValue])
+
+  if (!isNumeric) {
+    return <span ref={ref}>{value}</span>
+  }
 
   return (
     <span ref={ref}>
@@ -35,10 +40,10 @@ function Counter({ value, suffix = '' }) {
 }
 
 const stats = [
-  { icon: Award, value: '250', suffix: '+', label: 'Projects Completed' },
-  { icon: Rocket, value: '98', suffix: '%', label: 'Success Rate' },
-  { icon: Globe2, value: '40', suffix: '+', label: 'Countries Served' },
-  { icon: HeartHandshake, value: '500', suffix: '+', label: 'Happy Clients' },
+  { icon: Award, value: '2', suffix: '+', label: 'Live Projects Completed' },
+  { icon: HeartHandshake, value: '100', suffix: '%', label: 'Client Satisfaction' },
+  { icon: Globe2, value: 'India', suffix: '', label: 'Primary Base (+ Global Remote)' },
+  { icon: Rocket, value: '1', suffix: '+ Yr', label: 'Hands-On Experience' },
 ]
 
 export default function Statistics() {

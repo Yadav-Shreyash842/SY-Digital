@@ -49,16 +49,51 @@ export const faqItems = [
 ]
 
 export const pricingPlans = [
-  { name: 'Starter', price: '₹9,999', period: ' One-time project', description: 'Perfect for startups launching their digital presence.', features: ['5 Page Website', 'Basic SEO Setup', 'Mobile Responsive', 'Email Support', 'Monthly Reports'], highlighted: false },
-  { name: 'Professional', price: '₹19,999', period: ' One-time project', description: 'For growing businesses ready to scale aggressively.', features: ['Custom Web Application', 'Advanced SEO & Analytics', 'UI/UX Design System', 'Priority Support', 'Weekly Strategy Calls', 'Client Dashboard Access'], highlighted: true },
-  { name: 'Enterprise', price: 'Custom', period: '', description: 'Tailored solutions for enterprise-level requirements.', features: ['Full-Stack Development', 'Dedicated Team', '24/7 Support', 'Custom Integrations', 'SLA Guarantee', 'White-Label Options'], highlighted: false },
+  {
+    name: 'Starter',
+    price: '₹9,999',
+    period: ' One-time (1–2 Weeks)',
+    description: 'For small businesses, local brands & portfolios launching cleanly online.',
+    features: [
+      'Up to 5 Responsive Pages',
+      'Mobile-First Clean UI Design',
+      'Contact & WhatsApp/Email Lead Form',
+      'Basic On-Page SEO & Google Indexing',
+      'Domain, SSL & Live Deployment',
+      '15 Days Post-Launch Bug Support',
+    ],
+    highlighted: false,
+  },
+  {
+    name: 'Professional',
+    price: '₹19,999',
+    period: ' One-time (2–4 Weeks)',
+    description: 'For growing businesses needing custom UI/UX, dynamic CMS & stronger SEO.',
+    features: [
+      'Custom UI/UX & Multi-Page Website',
+      'Admin Panel (Blogs, Projects & Services)',
+      'Cloudinary Media & Speed Optimization',
+      'Technical SEO, Schema & 90+ Speed Score',
+      'Client Portal & Milestone Tracking',
+      '30 Days Priority Support & Revisions',
+    ],
+    highlighted: true,
+  },
+  {
+    name: 'Enterprise',
+    price: 'Custom',
+    period: '',
+    description: 'For startups & companies needing full-stack web applications & portals.',
+    features: [
+      'Full-Stack React / Next.js + Node.js App',
+      'Custom Admin, Client & Team Dashboards',
+      'Auth, Invoices / Billing & Real-Time Chat',
+      'Third-Party API & Database Integrations',
+      'Production Security & Edge Caching Setup',
+      'Ongoing Maintenance & Feature Scaling',
+    ],
+    highlighted: false,
+  },
 ]
 
-export const testimonials = [
-  { name: 'Sarah Chen', role: 'CEO, TechVentures', content: 'SY Digital transformed our entire digital presence. Their attention to detail and strategic approach exceeded every expectation.', rating: 5 },
-  { name: 'Marcus Williams', role: 'Founder, Elevate Labs', content: 'Working with SY Digital felt like having an elite in-house team. Premium quality, seamless communication, outstanding results.', rating: 5 },
-  { name: 'Elena Rodriguez', role: 'CMO, Nova Brands', content: 'The dashboard they built for us is world-class. Our client satisfaction scores jumped 40% within the first quarter.', rating: 5 },
-  { name: 'James Park', role: 'CTO, FinFlow', content: 'Technical excellence meets beautiful design. SY Digital delivered a platform that our users love and our team can maintain.', rating: 5 },
-  { name: 'Amira Hassan', role: 'Director, Luxe Brands', content: 'From strategy to execution, every touchpoint reflected premium quality. Our e-commerce revenue doubled within six months.', rating: 5 },
-  { name: 'David Kim', role: 'VP Marketing, Vertex', content: 'The campaign SY Digital ran for us was the highest-performing in our company history. Data-driven and creatively brilliant.', rating: 5 },
-]
+export const testimonials = []

@@ -106,7 +106,11 @@ export default function Portfolio() {
         </div>
       ) : (
         <>
-          <div className="no-scrollbar -mx-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-3 pt-1 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 lg:grid-cols-3">
+          <div
+            className={`no-scrollbar -mx-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-3 pt-1 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 ${
+              projects.length <= 2 ? 'lg:mx-auto lg:max-w-[920px] lg:grid-cols-2' : 'lg:grid-cols-3'
+            }`}
+          >
             {projects.map((project) => {
               const isMain = Boolean(project.isMainFeatured)
               return (

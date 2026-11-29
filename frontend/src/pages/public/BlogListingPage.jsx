@@ -81,7 +81,7 @@ export default function BlogListingPage() {
           </div>
         ) : (
           <>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {posts.map((post, i) => (
                 <BlogCard
                   key={post.slug}

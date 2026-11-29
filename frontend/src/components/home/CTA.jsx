@@ -21,7 +21,7 @@ export default function CTA() {
             Let&apos;s Build Something <span className="text-[#0F766E]">Amazing</span> Together
           </h2>
           <p className="mx-auto mb-6 max-w-xl text-sm leading-[160%] text-[#4B5563] sm:mb-8 sm:text-lg">
-            Have a project in mind? Join 500+ brands that trust SY Digital to turn ideas into reality.
+            Have a project in mind? Partner directly with SY Digital to turn your business idea into a fast, trustworthy digital product.
           </p>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
             <Link to="/schedule-meeting">

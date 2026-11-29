@@ -5,9 +5,9 @@ import HeroWebIllustration from './HeroWebIllustration'
 import { useOpenProjectForm } from '../../context/ProjectFormContext'
 
 const stats = [
-  { value: '250+', label: 'Projects Delivered' },
-  { value: '98%', label: 'Client Satisfaction' },
-  { value: '15+', label: 'Years Experience' },
+  { value: '2+', label: 'Projects Delivered' },
+  { value: '100%', label: 'Client Satisfaction' },
+  { value: '1+ Year', label: 'Experience' },
 ]
 
 export default function Hero() {
@@ -26,7 +26,7 @@ export default function Hero() {
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E4E8E6] bg-white px-4 py-2 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-[#16A34A] animate-pulse" />
               <span className="text-xs font-semibold uppercase tracking-wider text-[#15423B]">
-                Creative Digital Agency • Trusted by 500+ Brands
+                Creative Digital Studio • India & Global Remote
               </span>
             </div>
 

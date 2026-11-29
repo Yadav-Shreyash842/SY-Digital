@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion'
 
 const stats = [
-  { value: '250+', label: 'Projects Delivered' },
-  { value: '120+', label: 'Happy Clients' },
-  { value: '15+', label: 'Industries Served' },
-  { value: '98%', label: 'Satisfaction' },
+  { value: '2+', label: 'Projects Delivered' },
+  { value: '1+ Year', label: 'Experience' },
+  { value: 'India', label: 'Serving India & Remote' },
+  { value: '100%', label: 'Client Satisfaction' },
 ]
 
 export default function PortfolioHero() {

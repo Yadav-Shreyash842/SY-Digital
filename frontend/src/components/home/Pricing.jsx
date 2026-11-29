@@ -1,36 +1,13 @@
 import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import SectionContainer from '../ui/SectionContainer'
 import Button from '../ui/Button'
-
-const plans = [
-  {
-    name: 'Starter',
-    price: '₹9,999',
-    period: ' One-time project',
-    description: 'Perfect for startups launching their digital presence.',
-    features: ['5 Page Website', 'Basic SEO Setup', 'Mobile Responsive', 'Email Support', 'Monthly Reports'],
-    highlighted: false,
-  },
-  {
-    name: 'Professional',
-    price: '₹19,999',
-    period: ' One-time project',
-    description: 'For growing businesses ready to scale aggressively.',
-    features: ['Custom Web Application', 'Advanced SEO & Analytics', 'UI/UX Design System', 'Priority Support', 'Weekly Strategy Calls', 'Client Dashboard Access'],
-    highlighted: true,
-  },
-  {
-    name: 'Enterprise',
-    price: 'Custom',
-    period: '',
-    description: 'Tailored solutions for enterprise-level requirements.',
-    features: ['Full-Stack Development', 'Dedicated Team', '24/7 Support', 'Custom Integrations', 'SLA Guarantee', 'White-Label Options'],
-    highlighted: false,
-  },
-]
+import { pricingPlans } from '../../constants/content'
+import { useOpenProjectForm } from '../../context/ProjectFormContext'
 
 export default function Pricing() {
+  const onOpenProjectForm = useOpenProjectForm()
   return (
     <SectionContainer id="pricing" className="bg-section-bg/30">
       <motion.div
@@ -53,7 +30,7 @@ export default function Pricing() {
       </motion.div>
 
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-3 lg:gap-8">
-        {plans.map((plan, i) => (
+        {pricingPlans.map((plan, i) => (
           <motion.div
             key={plan.name}
             initial={{ opacity: 0, y: 30 }}
@@ -87,12 +64,17 @@ export default function Pricing() {
                 </li>
               ))}
             </ul>
-            <Button
-              variant="primary"
-              className="w-full"
-            >
-              {plan.price === 'Custom' ? 'Contact Sales' : 'Get Started'}
-            </Button>
+            {plan.price === 'Custom' ? (
+              <Link to="/contact" className="block">
+                <Button variant="primary" className="w-full">
+                  Contact Us
+                </Button>
+              </Link>
+            ) : (
+              <Button variant="primary" className="w-full" onClick={onOpenProjectForm}>
+                Get Started
+              </Button>
+            )}
           </motion.div>
         ))}
       </div>

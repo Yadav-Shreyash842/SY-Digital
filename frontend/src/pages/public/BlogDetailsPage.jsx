@@ -117,10 +117,10 @@ export default function BlogDetailsPage() {
           <img
             src={post.featuredImage.url}
             alt={post.title}
-            className="mx-auto mb-8 aspect-[16/9] max-h-[460px] w-full max-w-4xl rounded-2xl border border-[#E4E8E6] object-cover shadow-sm"
+            className="mx-auto mb-8 aspect-[16/9] w-full rounded-2xl border border-[#E4E8E6] object-cover shadow-sm md:max-h-[340px] md:max-w-2xl"
           />
         ) : (
-          <LazyImage gradient="from-primary/80 to-primary/80" alt={post.title} aspectRatio="16/9" className="mx-auto mb-8 max-w-4xl" />
+          <LazyImage gradient="from-primary/80 to-primary/80" alt={post.title} aspectRatio="16/9" className="mx-auto mb-8 md:max-w-2xl" />
         )}
         <div className="mx-auto max-w-3xl">
           <div className="mb-8 flex flex-wrap items-center gap-3">

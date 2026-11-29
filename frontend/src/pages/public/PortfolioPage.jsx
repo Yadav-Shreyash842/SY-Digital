@@ -134,7 +134,13 @@ export default function PortfolioPage() {
             </div>
           ) : (
             <>
-              <div className="mt-6 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+              <div
+                className={`mt-6 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-8 ${
+                  visibleProjects.length <= 2
+                    ? 'lg:mx-auto lg:max-w-[920px] lg:grid-cols-2'
+                    : 'lg:grid-cols-3'
+                }`}
+              >
                 {visibleProjects.map((project, i) => (
                   <PortfolioCard key={project.slug} project={project} index={i} />
                 ))}

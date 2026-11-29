@@ -1,9 +1,12 @@
 import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Button from '../ui/Button'
 import { cn } from '../../utils/cn'
+import { useOpenProjectForm } from '../../context/ProjectFormContext'
 
 export default function PricingCard({ name, price, period, description, features = [], highlighted = false, index = 0 }) {
+  const onOpenProjectForm = useOpenProjectForm()
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -38,9 +41,17 @@ export default function PricingCard({ name, price, period, description, features
           </li>
         ))}
       </ul>
-      <Button variant={highlighted ? 'primary' : 'outline'} className="w-full">
-        {price === 'Custom' ? 'Contact Sales' : 'Get Started'}
-      </Button>
+      {price === 'Custom' ? (
+        <Link to="/contact" className="block">
+          <Button variant={highlighted ? 'primary' : 'outline'} className="w-full">
+            Contact Us
+          </Button>
+        </Link>
+      ) : (
+        <Button variant={highlighted ? 'primary' : 'outline'} className="w-full" onClick={onOpenProjectForm}>
+          Get Started
+        </Button>
+      )}
     </motion.div>
   )
 }
