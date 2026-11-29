@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Code2, Palette, Megaphone, ArrowUpRight } from 'lucide-react'
 import SectionContainer from '../ui/SectionContainer'
@@ -70,13 +69,7 @@ export default function Services() {
 
   return (
     <SectionContainer id="services">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: 'easeInOut' }}
-        className="mb-8 text-center sm:mb-16"
-      >
+      <div className="mb-8 text-center sm:mb-16">
         <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-wider text-[#15423B] sm:mb-4 sm:text-sm">
           Our Services
         </span>
@@ -87,7 +80,7 @@ export default function Services() {
         <p className="mx-auto max-w-2xl text-sm leading-[160%] text-text-secondary sm:text-lg">
           End-to-end digital solutions crafted with precision, delivered with excellence.
         </p>
-      </motion.div>
+      </div>
 
       <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
         {services.map((service, i) => {
@@ -98,12 +91,8 @@ export default function Services() {
             'bg-[#E6F1FE] text-[#2563EB]',
           ]
           return (
-            <motion.div
+            <div
               key={service._id || service.slug || `${service.title}-${i}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.1, ease: 'easeInOut' }}
               className="group cursor-pointer rounded-2xl border border-[#E4E8E6] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#15423B]/35 hover:shadow-[0_18px_40px_rgba(21,66,59,0.08)] sm:rounded-[24px] sm:p-8"
             >
               <Link to={`/services/${service.slug}`} className="block">
@@ -129,7 +118,7 @@ export default function Services() {
                   <ArrowUpRight strokeWidth={1.75} className="h-4 w-4" />
                 </span>
               </Link>
-            </motion.div>
+            </div>
           )
         })}
       </div>

@@ -31,8 +31,9 @@ export default function AiChatWidget({ open: controlledOpen, onOpenChange }) {
   const messagesEndRef = useRef(null)
 
   useEffect(() => {
+    if (!isOpen) return
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, loading])
+  }, [isOpen, messages, loading])
 
   const handleSend = async (text) => {
     const msg = text || input.trim()

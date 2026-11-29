@@ -16,8 +16,8 @@ export default function Hero() {
     <section className="relative flex items-center overflow-hidden bg-white pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-24">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-[#E3F5EC]/45 via-transparent to-[#F6F7F5]" />
-        <div className="absolute top-12 left-1/4 h-96 w-96 rounded-full bg-[#E3F5EC]/60 blur-[110px]" />
-        <div className="absolute bottom-12 right-1/4 h-80 w-80 rounded-full bg-[#FDECE4]/60 blur-[100px]" />
+        <div className="absolute top-12 left-1/4 hidden h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(227,245,236,0.85),transparent_70%)] sm:block" />
+        <div className="absolute bottom-12 right-1/4 hidden h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(253,236,228,0.85),transparent_70%)] sm:block" />
       </div>
 
       <div className="relative mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">

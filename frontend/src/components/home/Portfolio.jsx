@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
 import { ArrowUpRight, ExternalLink, Sparkles, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SectionContainer from '../ui/SectionContainer'
@@ -71,13 +70,7 @@ export default function Portfolio() {
 
   return (
     <SectionContainer id="portfolio" className="bg-section-bg">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: 'easeInOut' }}
-        className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-14 sm:gap-6 md:flex-row md:items-end"
-      >
+      <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-14 sm:gap-6 md:flex-row md:items-end">
         <div className="max-w-2xl">
           <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#BBE5D0] bg-[#E3F5EC] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
             <Sparkles className="h-3.5 w-3.5" />
@@ -99,7 +92,7 @@ export default function Portfolio() {
           View All Projects
           <ArrowUpRight strokeWidth={1.75} className="h-4 w-4 text-[#0F766E]" />
         </Link>
-      </motion.div>
+      </div>
 
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
@@ -114,15 +107,11 @@ export default function Portfolio() {
       ) : (
         <>
           <div className="no-scrollbar -mx-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-3 pt-1 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 lg:grid-cols-3">
-            {projects.map((project, i) => {
+            {projects.map((project) => {
               const isMain = Boolean(project.isMainFeatured)
               return (
-                <motion.article
+                <article
                   key={project._id || project.slug}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.55, delay: i * 0.08, ease: 'easeInOut' }}
                   className={`group flex w-[85vw] max-w-[350px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] border bg-white transition-all duration-300 hover:-translate-y-1.5 sm:h-full sm:w-auto sm:max-w-none sm:shrink ${
                     isMain
                       ? 'border-[#A7DFC6] shadow-[0_14px_34px_rgba(15,118,110,0.09)] hover:border-[#0F766E]'
@@ -206,7 +195,7 @@ export default function Portfolio() {
                       )}
                     </div>
                   </div>
-                </motion.article>
+                </article>
               )
             })}
           </div>

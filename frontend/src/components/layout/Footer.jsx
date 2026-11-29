@@ -59,9 +59,9 @@ export default function Footer() {
           </div>
 
           <div className="col-span-1">
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[#111827] sm:mb-5">
+            <h3 className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[#111827] sm:mb-5">
               Company
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-sm sm:space-y-3.5 sm:text-[15px]">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
@@ -77,9 +77,9 @@ export default function Footer() {
           </div>
 
           <div className="col-span-1">
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[#111827] sm:mb-5">
+            <h3 className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[#111827] sm:mb-5">
               Services
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-sm sm:space-y-3.5 sm:text-[15px]">
               {footerLinks.services.map((link) => (
                 <li key={link.label}>
@@ -95,9 +95,9 @@ export default function Footer() {
           </div>
 
           <div className="col-span-2 lg:col-span-1">
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[#111827] sm:mb-5">
+            <h3 className="mb-3.5 text-xs font-bold uppercase tracking-widest text-[#111827] sm:mb-5">
               Contact
-            </h4>
+            </h3>
             <ul className="space-y-3 text-sm sm:space-y-4 sm:text-[15px]">
               <li className="flex items-center gap-3 text-[#4B5563]">
                 <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#BBE5D0] bg-[#E3F5EC] sm:h-9 sm:w-9">

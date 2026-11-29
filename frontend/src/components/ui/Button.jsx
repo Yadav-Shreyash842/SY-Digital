@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import Spinner from './Spinner'
 import { cn } from '../../utils/cn'
 
@@ -30,13 +29,14 @@ export default function Button({
   href,
   loading = false,
   disabled = false,
+  onClick,
   ...props
 }) {
   const isDisabled = disabled || loading
   const classes = cn(
     variants[variant] || variants.primary,
     sizeClasses[size] || sizeClasses.md,
-    'inline-flex items-center justify-center font-semibold rounded-full transition-all duration-300 cursor-pointer',
+    'inline-flex items-center justify-center font-semibold rounded-full transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98]',
     isDisabled && 'pointer-events-none opacity-60',
     className,
   )
@@ -51,38 +51,34 @@ export default function Button({
   const handleClick = (e) => {
     if (isDisabled) {
       e?.preventDefault()
+      return
     }
+    onClick?.(e)
   }
 
   if (as === 'a' || href) {
     return (
-      <motion.a
+      <a
         href={href}
         className={classes}
-        whileHover={isDisabled ? undefined : { scale: 1.03 }}
-        whileTap={isDisabled ? undefined : { scale: 0.98 }}
-        transition={{ type: 'spring', stiffness: 400, damping: 17 }}
         aria-disabled={isDisabled}
         onClick={handleClick}
         {...props}
       >
         {content}
-      </motion.a>
+      </a>
     )
   }
 
   return (
-    <motion.button
+    <button
       type="button"
       className={classes}
       disabled={isDisabled}
-      whileHover={isDisabled ? undefined : { scale: 1.03 }}
-      whileTap={isDisabled ? undefined : { scale: 0.98 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 17 }}
       onClick={handleClick}
       {...props}
     >
       {content}
-    </motion.button>
+    </button>
   )
 }

@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion'
-
 const companies = [
   'Stripe', 'Vercel', 'Linear', 'Notion', 'Framer', 'Raycast',
 ]
@@ -12,17 +10,13 @@ export default function TrustedCompanies() {
           Trusted by innovative companies
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-14 gap-y-6">
-          {companies.map((company, i) => (
-            <motion.span
+          {companies.map((company) => (
+            <span
               key={company}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
               className="text-xl font-bold tracking-tight text-[#6B7280] transition-colors duration-300 hover:text-[#111827]"
             >
               {company}
-            </motion.span>
+            </span>
           ))}
         </div>
       </div>

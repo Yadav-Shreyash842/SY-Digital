@@ -13,7 +13,7 @@ function getHostLabel(liveUrl = '') {
 
 export default function ProjectPreviewVisual({ project, compact = false, className = '' }) {
   const rawImageUrl = project?.images?.[0]?.url
-  const imageUrl = optimizeCloudinaryUrl(rawImageUrl, compact ? 800 : 1200)
+  const imageUrl = optimizeCloudinaryUrl(rawImageUrl, compact ? 640 : 1000)
   const host = getHostLabel(project?.liveUrl)
   const techs = Array.isArray(project?.technologies) ? project.technologies : []
   const metrics = Array.isArray(project?.metrics) ? project.metrics : []
@@ -83,9 +83,9 @@ export default function ProjectPreviewVisual({ project, compact = false, classNa
             </div>
 
             <div>
-              <h4 className="font-extrabold tracking-tight text-[#111827] text-xl sm:text-2xl">
+              <div className="font-extrabold tracking-tight text-[#111827] text-xl sm:text-2xl">
                 {project?.title}
-              </h4>
+              </div>
               {project?.tagline && (
                 <p className="mt-1 line-clamp-2 text-xs sm:text-sm text-[#4B5563]">
                   {project.tagline}

@@ -4,15 +4,21 @@ import { Briefcase, FolderKanban, Home, Mail, MessageCircle } from 'lucide-react
 import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
 import BackToTop from '../components/ui/BackToTop'
-import AiChatWidget from '../components/ui/AiChatWidget'
 import { ProjectFormProvider } from '../context/ProjectFormContext'
 import { useDisclosure } from '../hooks/useDisclosure'
 
 const ProjectRequestOverlay = lazy(() => import('../components/forms/ProjectRequestOverlay'))
+const AiChatWidget = lazy(() => import('../components/ui/AiChatWidget'))
 
 export default function PublicLayout() {
   const { isOpen, open, close } = useDisclosure()
   const [chatOpen, setChatOpen] = useState(false)
+  const [chatLoaded, setChatLoaded] = useState(false)
+
+  const handleToggleChat = (next) => {
+    setChatLoaded(true)
+    setChatOpen((prev) => (typeof next === 'boolean' ? next : !prev))
+  }
 
   return (
     <ProjectFormProvider value={open}>
@@ -22,7 +28,20 @@ export default function PublicLayout() {
           <Outlet />
         </main>
         <Footer />
-        <AiChatWidget open={chatOpen} onOpenChange={setChatOpen} />
+        {chatLoaded ? (
+          <Suspense fallback={null}>
+            <AiChatWidget open={chatOpen} onOpenChange={handleToggleChat} />
+          </Suspense>
+        ) : (
+          <button
+            type="button"
+            onClick={() => handleToggleChat(true)}
+            className="fixed bottom-24 right-6 z-[1000] hidden h-14 w-14 items-center justify-center rounded-full bg-[#15423B] text-white shadow-[0_12px_30px_rgba(21,66,59,0.28)] transition-transform duration-200 hover:scale-105 active:scale-95 sm:bottom-24 sm:right-8 lg:flex cursor-pointer"
+            aria-label="Open SY Digital AI chat"
+          >
+            <MessageCircle strokeWidth={2} className="h-5 w-5" />
+          </button>
+        )}
         <BackToTop />
         {isOpen && (
           <Suspense fallback={null}>
@@ -87,7 +106,7 @@ export default function PublicLayout() {
 
             <button
               type="button"
-              onClick={() => setChatOpen((prev) => !prev)}
+              onClick={() => handleToggleChat()}
               aria-label="Toggle AI Chat"
               className={`flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium transition active:scale-95 ${
                 chatOpen ? 'font-semibold text-[#0F766E]' : 'text-[#6B7280]'

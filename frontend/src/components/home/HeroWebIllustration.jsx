@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
 
 const laptopCodeLines = [
   { y: 219, segments: [{ x: 229, w: 16, fill: '#FB923C' }, { x: 248, w: 28, fill: '#5EEAD4' }] },
@@ -82,12 +81,21 @@ function GearShape({ cx, cy, outerR, innerR, teeth, fill, stroke }) {
 
 export default function HeroWebIllustration() {
   const [sceneIdx, setSceneIdx] = useState(0)
-  const [phase, setPhase] = useState('searching') // 'searching' | 'loading' | 'loaded'
-  const [typedLength, setTypedLength] = useState(4)
+  const [phase, setPhase] = useState('loaded') // 'searching' | 'loading' | 'loaded'
+  const [typedLength, setTypedLength] = useState(1)
+  const [cycleReady, setCycleReady] = useState(false)
 
   const activeScene = browserScenes[sceneIdx]
 
   useEffect(() => {
+    const startTimer = setTimeout(() => {
+      setCycleReady(true)
+    }, 2200)
+    return () => clearTimeout(startTimer)
+  }, [])
+
+  useEffect(() => {
+    if (!cycleReady) return undefined
     let timerId
 
     if (phase === 'searching') {
@@ -113,7 +121,7 @@ export default function HeroWebIllustration() {
     }
 
     return () => clearTimeout(timerId)
-  }, [phase, typedLength, activeScene.searchQuery.length])
+  }, [cycleReady, phase, typedLength, activeScene.searchQuery.length])
 
   const displayAddress =
     phase === 'searching'
@@ -123,25 +131,21 @@ export default function HeroWebIllustration() {
   return (
     <div className="relative mx-auto w-full max-w-[460px] pt-5 pb-4 sm:max-w-[560px] sm:pt-4 sm:pb-3 lg:max-w-[620px] select-none">
       {/* Subtle floating Web-Dev status pills */}
-      <motion.div
-        animate={{ y: [0, -6, 0] }}
-        transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-0 left-0 sm:top-1 sm:left-1 z-10 inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#E4E8E6] bg-white/95 px-2.5 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_10px_24px_rgba(21,66,59,0.10)] backdrop-blur-sm"
+      <div
+        className="absolute top-0 left-0 sm:top-1 sm:left-1 z-10 inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#E4E8E6] bg-white/95 px-2.5 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_10px_24px_rgba(21,66,59,0.10)]"
       >
         <span className="flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full bg-[#E3F5EC] text-[9px] sm:text-[10px] font-bold text-[#15423B]">
           {'</>'}
         </span>
         <span className="text-[11px] sm:text-xs font-semibold text-[#111827]">Live Web Build</span>
-      </motion.div>
+      </div>
 
-      <motion.div
-        animate={{ y: [0, 6, 0] }}
-        transition={{ duration: 4.8, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-0 right-1 sm:bottom-1 sm:right-2 z-10 inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#E4E8E6] bg-white/95 px-2.5 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_10px_24px_rgba(21,66,59,0.10)] backdrop-blur-sm"
+      <div
+        className="absolute bottom-0 right-1 sm:bottom-1 sm:right-2 z-10 inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#E4E8E6] bg-white/95 px-2.5 py-1 sm:px-3.5 sm:py-1.5 shadow-[0_10px_24px_rgba(21,66,59,0.10)]"
       >
         <span className="h-2 w-2 rounded-full bg-[#16A34A] animate-pulse" />
         <span className="text-[11px] sm:text-xs font-semibold text-[#15423B]">Responsive UI • 60fps</span>
-      </motion.div>
+      </div>
 
       <svg
         viewBox="68 34 498 402"
@@ -170,18 +174,14 @@ export default function HeroWebIllustration() {
         </defs>
 
         {/* Soft organic backdrop blob */}
-        <motion.path
+        <path
           d="M156 244C146 146 226 76 328 78C438 80 512 142 508 240C504 334 432 414 324 414C220 414 164 328 156 244Z"
           fill="url(#syBlobGrad)"
-          animate={{ scale: [1, 1.025, 1] }}
-          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '330px 246px' }}
         />
 
         {/* Rotating gears (top center) */}
-        <motion.g
-          animate={{ rotate: 360 }}
-          transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+        <g
+          className="animate-[spin_24s_linear_infinite]"
           style={{ transformOrigin: '296px 90px' }}
         >
           <GearShape
@@ -193,11 +193,10 @@ export default function HeroWebIllustration() {
             fill="#2C7A6B"
             stroke="#15423B"
           />
-        </motion.g>
+        </g>
 
-        <motion.g
-          animate={{ rotate: -360 }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+        <g
+          className="animate-[spin_18s_linear_infinite_reverse]"
           style={{ transformOrigin: '368px 66px' }}
         >
           <GearShape
@@ -209,60 +208,27 @@ export default function HeroWebIllustration() {
             fill="#15423B"
             stroke="#0F312C"
           />
-        </motion.g>
+        </g>
 
-        {/* Floating decorative shapes */}
-        <motion.polygon
-          points="538,142 552,136 546,152"
-          fill="#EA580C"
-          animate={{ y: [0, -6, 0], rotate: [0, -12, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '545px 144px' }}
-        />
-        <motion.circle
-          cx="434"
-          cy="66"
-          r="5"
-          fill="#15423B"
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 3.8, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.path
+        {/* Decorative shapes */}
+        <polygon points="538,142 552,136 546,152" fill="#EA580C" />
+        <circle cx="434" cy="66" r="5" fill="#15423B" />
+        <path
           d="M214 96 A11 11 0 1 1 203 107"
           stroke="#15423B"
           strokeWidth="5"
           strokeLinecap="round"
-          animate={{ rotate: [0, 25, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '214px 107px' }}
         />
-        <motion.polygon
-          points="86,304 100,298 96,314"
-          fill="#2C7A6B"
-          animate={{ y: [0, 6, 0], rotate: [0, 14, 0] }}
-          transition={{ duration: 4.2, delay: 0.6, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '94px 306px' }}
-        />
-        <motion.circle
-          cx="332"
-          cy="394"
-          r="4.5"
-          fill="#15423B"
-          animate={{ scale: [1, 1.35, 1] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: '332px 394px' }}
-        />
+        <polygon points="86,304 100,298 96,314" fill="#2C7A6B" />
+        <circle cx="332" cy="394" r="4.5" fill="#15423B" />
 
-        {/* Animated Pie / UI Analytics ring positioned on top-left */}
+        {/* Pie / UI Analytics ring positioned on top-left */}
         <g>
           <path
             d="M142 184 L142 134 A50 50 0 1 1 96 204 Z"
             fill="#15423B"
           />
-          <motion.g
-            animate={{ x: [0, -6, 0], y: [0, -6, 0] }}
-            transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
-          >
+          <g transform="translate(-3, -3)">
             <path
               d="M134 176 L134 128 A48 48 0 0 0 94 150 Z"
               fill="#2C7A6B"
@@ -271,7 +237,7 @@ export default function HeroWebIllustration() {
               d="M132 180 L90 156 A48 48 0 0 0 88 200 Z"
               fill="#EA580C"
             />
-          </motion.g>
+          </g>
         </g>
 
         {/* Ground baseline */}
@@ -279,10 +245,7 @@ export default function HeroWebIllustration() {
 
         {/* Developer character positioned cleanly on the RIGHT side facing/pointing left */}
         <g transform="translate(646, 0) scale(-1, 1)">
-          <motion.g
-            animate={{ y: [0, -3, 0] }}
-            transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
-          >
+          <g>
             {/* Legs */}
             <path d="M120 390 L168 390 L166 424 L118 424 Z" fill="#0F172A" />
             <path d="M174 390 L240 390 L242 424 L172 424 Z" fill="#1E293B" />
@@ -306,11 +269,7 @@ export default function HeroWebIllustration() {
             <path d="M160 228 L160 264" stroke="#E3F5EC" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.55" />
 
             {/* Pointing arm toward the Website UI window */}
-            <motion.g
-              animate={{ rotate: [0, 1.8, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              style={{ transformOrigin: '132px 266px' }}
-            >
+            <g>
               <path
                 d="M126 244 C106 270 112 296 138 300 C166 304 204 274 236 248 L224 234 C194 252 162 268 142 260 Z"
                 fill="#F4A58E"
@@ -319,7 +278,7 @@ export default function HeroWebIllustration() {
                 d="M224 236 L258 228 C263 227 265 233 259 236 L236 248 Z"
                 fill="#F4A58E"
               />
-            </motion.g>
+            </g>
 
             {/* Character Head */}
             <circle cx="159" cy="144" r="5" fill="#F4A58E" />
@@ -341,7 +300,7 @@ export default function HeroWebIllustration() {
             <circle cx="171" cy="140" r="2.2" fill="#111827" />
             <circle cx="187" cy="140" r="2.2" fill="#111827" />
             <path d="M173 150 Q179 156 185 150" stroke="#111827" strokeWidth="2.2" strokeLinecap="round" fill="none" />
-          </motion.g>
+          </g>
         </g>
 
         {/* Main Browser / Live Website Builder Card (positioned left/center for right-side character) */}
@@ -436,14 +395,13 @@ export default function HeroWebIllustration() {
 
             {/* Loading progress bar sweep along bottom of address chrome */}
             {phase === 'loading' && (
-              <motion.rect
+              <rect
                 x="200"
                 y="182.5"
+                width="292"
                 height="2"
                 fill="#16A34A"
-                initial={{ width: 0 }}
-                animate={{ width: 292 }}
-                transition={{ duration: 0.6, ease: 'easeInOut' }}
+                className="animate-pulse"
               />
             )}
 
@@ -466,49 +424,34 @@ export default function HeroWebIllustration() {
             >
               {'</> Hero.jsx'}
             </text>
-            <motion.circle
-              cx="299"
-              cy="210"
-              r="2"
-              fill="#16A34A"
-              animate={{ opacity: [1, 0.35, 1] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            />
+            <circle cx="299" cy="210" r="2" fill="#16A34A" className="animate-pulse" />
 
-            {/* Animated Syntax Code Typing on Laptop Screen */}
+            {/* Syntax Code Lines on Laptop Screen */}
             {laptopCodeLines.map((line, i) => (
               <g key={line.y}>
                 {line.segments.map((seg, j) => (
-                  <motion.rect
+                  <rect
                     key={`${i}-${j}`}
                     x={seg.x}
                     y={line.y}
+                    width={seg.w}
                     height="3.8"
                     rx="1.9"
                     fill={seg.fill}
-                    animate={{ width: [seg.w * 0.45, seg.w, seg.w], opacity: [0.65, 1, 1] }}
-                    transition={{
-                      duration: 3.2,
-                      delay: i * 0.16 + j * 0.08,
-                      repeat: Infinity,
-                      repeatDelay: 0.7,
-                      ease: 'easeInOut',
-                    }}
                   />
                 ))}
               </g>
             ))}
 
             {/* Blinking Cursor inside Laptop Screen */}
-            <motion.rect
+            <rect
               x="276"
               y="252"
               width="1.8"
               height="6.5"
               rx="0.9"
               fill="#5EEAD4"
-              animate={{ opacity: [1, 0, 1] }}
-              transition={{ duration: 0.85, repeat: Infinity }}
+              className="animate-pulse"
             />
 
             {/* Laptop Angled Keyboard Deck & Base */}
@@ -530,14 +473,13 @@ export default function HeroWebIllustration() {
             >
               dev build ✓
             </text>
-            <motion.rect
+            <rect
               x="225"
               y="305"
+              width="76"
               height="3.5"
               rx="1.75"
               fill="#16A34A"
-              animate={{ width: [24, 76, 76] }}
-              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
             />
 
             {/* Right Column: Project & Website Showcase Results */}
@@ -580,11 +522,7 @@ export default function HeroWebIllustration() {
               {activeScene.projectTitle}
             </text>
             <rect x="341" y="232" width="46" height="3.2" rx="1.6" fill="#2C7A6B" fillOpacity="0.7" />
-            <motion.g
-              animate={{ scale: [1, 1.05, 1] }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-              style={{ transformOrigin: '361px 251px' }}
-            >
+            <g>
               <rect x="341" y="244" width="40" height="13" rx="6.5" fill="#15423B" />
               <text
                 x="361"
@@ -597,7 +535,7 @@ export default function HeroWebIllustration() {
               >
                 Visit Site
               </text>
-            </motion.g>
+            </g>
 
             {/* Miniature Responsive Desktop + Mobile Website Result Mockup */}
             <g>
@@ -611,23 +549,17 @@ export default function HeroWebIllustration() {
               <rect x="417" y="248" width="14" height="3" rx="1.5" fill="#2C7A6B" />
 
               {/* Overlapping Mobile Responsive Preview Frame */}
-              <motion.g
-                animate={{ y: [0, -2.5, 0] }}
-                transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-              >
+              <g>
                 <rect x="444" y="231" width="20" height="32" rx="4" fill="#102A25" stroke="#FFFFFF" strokeWidth="1.5" />
                 <rect x="447" y="235" width="14" height="7" rx="2" fill="#5EEAD4" fillOpacity="0.85" />
                 <rect x="447" y="245" width="14" height="3" rx="1.5" fill="#E2E8F0" />
                 <rect x="447" y="250" width="10" height="3" rx="1.5" fill="#94A3B8" />
                 <rect x="447" y="256" width="14" height="4" rx="2" fill="#16A34A" />
-              </motion.g>
+              </g>
             </g>
 
             {/* Bottom 2 Website Project Result Cards inside preview */}
-            <motion.g
-              animate={{ y: [0, -2, 0] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-            >
+            <g>
               <rect x="334" y="276" width="64" height="36" rx="7" fill="#F8FAF9" stroke="#E4E8E6" />
               <rect x="338" y="280" width="56" height="12" rx="4" fill="#E3F5EC" />
               <circle cx="344" cy="286" r="2.2" fill="#15423B" />
@@ -643,12 +575,9 @@ export default function HeroWebIllustration() {
                 {activeScene.card1}
               </text>
               <rect x="339" y="305.5" width="34" height="2.6" rx="1.3" fill="#94A3B8" />
-            </motion.g>
+            </g>
 
-            <motion.g
-              animate={{ y: [0, -2, 0] }}
-              transition={{ duration: 3.5, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
-            >
+            <g>
               <rect x="406" y="276" width="64" height="36" rx="7" fill="#F8FAF9" stroke="#E4E8E6" />
               <rect x="410" y="280" width="56" height="12" rx="4" fill="#FDECE4" />
               <circle cx="416" cy="286" r="2.2" fill="#EA580C" />
@@ -664,16 +593,10 @@ export default function HeroWebIllustration() {
                 {activeScene.card2}
               </text>
               <rect x="411" y="305.5" width="36" height="2.6" rx="1.3" fill="#94A3B8" />
-            </motion.g>
+            </g>
 
-            {/* Animated Interactive Pointer moving from URL search bar to code and preview */}
-            <motion.g
-              animate={{
-                x: [62, 108, 128, 34, 62],
-                y: [-72, -12, 24, 8, -72],
-              }}
-              transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
-            >
+            {/* Interactive Pointer */}
+            <g transform="translate(82, -18)">
               <path
                 d="M286 248 L286 263 L290.5 259 L295 266 L297.5 264.5 L293 257.5 L298 257 Z"
                 fill="#111827"
@@ -681,35 +604,25 @@ export default function HeroWebIllustration() {
                 strokeWidth="1.2"
                 strokeLinejoin="round"
               />
-            </motion.g>
+            </g>
 
             {/* Bottom wireframe rows inside browser */}
             {wireframeBars.map((bar, idx) => (
-              <motion.rect
+              <rect
                 key={idx}
                 x={bar.x}
                 y={bar.y}
+                width={bar.w}
                 height={bar.h}
                 rx="3"
                 fill={bar.fill}
-                animate={{ width: [bar.w * 0.5, bar.w, bar.w] }}
-                transition={{
-                  duration: 3.2,
-                  delay: bar.delay,
-                  repeat: Infinity,
-                  repeatDelay: 1.4,
-                  ease: 'easeOut',
-                }}
               />
             ))}
           </g>
         </g>
 
         {/* Bottom-left floating Live Code / JSX Component Card */}
-        <motion.g
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 3.8, delay: 0.3, repeat: Infinity, ease: 'easeInOut' }}
-        >
+        <g>
           <rect
             x="104"
             y="336"
@@ -733,14 +646,7 @@ export default function HeroWebIllustration() {
             {'</> JSX'}
           </text>
 
-          <motion.circle
-            cx="224"
-            cy="351"
-            r="3"
-            fill="#16A34A"
-            animate={{ opacity: [1, 0.35, 1] }}
-            transition={{ duration: 1.6, repeat: Infinity }}
-          />
+          <circle cx="224" cy="351" r="3" fill="#16A34A" className="animate-pulse" />
 
           {/* Syntax code snippet lines inside floating card */}
           <text
@@ -765,26 +671,24 @@ export default function HeroWebIllustration() {
             {'  speed: '}
             <tspan fill="#4ADE80">{'"99/100"'}</tspan>
           </text>
-          <motion.rect
+          <rect
             x="115"
             y="397"
+            width="96"
             height="5"
             rx="2.5"
             fill="#2C7A6B"
-            animate={{ width: [38, 96, 96] }}
-            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
           />
-          <motion.rect
+          <rect
             x="216"
             y="394"
             width="2"
             height="9"
             rx="1"
             fill="#5EEAD4"
-            animate={{ opacity: [1, 0, 1] }}
-            transition={{ duration: 0.85, repeat: Infinity }}
+            className="animate-pulse"
           />
-        </motion.g>
+        </g>
       </svg>
     </div>
   )

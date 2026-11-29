@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
 import Logo from '../ui/Logo'
 import Button from '../ui/Button'
 
@@ -107,74 +106,65 @@ export default function Navbar({ onOpenProjectForm }) {
         </div>
       </header>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm lg:hidden"
-              onClick={() => setMobileOpen(false)}
-            />
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ duration: 0.35, ease: 'easeInOut' }}
-              className="fixed right-0 top-0 z-50 flex h-full w-[min(320px,85vw)] flex-col border-l border-[#E4E8E6] bg-white p-6 text-[#111827] shadow-2xl lg:hidden"
-            >
-              <div className="mb-8 flex items-center justify-between">
-                <Logo />
-                <button
-                  type="button"
+      {mobileOpen && (
+        <>
+          <div
+            className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm lg:hidden"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div
+            className="fixed right-0 top-0 z-50 flex h-full w-[min(320px,85vw)] flex-col border-l border-[#E4E8E6] bg-white p-6 text-[#111827] shadow-2xl lg:hidden"
+          >
+            <div className="mb-8 flex items-center justify-between">
+              <Logo />
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E4E8E6] bg-[#F6F7F5] text-[#111827]"
+                aria-label="Close menu"
+              >
+                <X strokeWidth={1.75} className="h-5 w-5" />
+              </button>
+            </div>
+            <nav className="flex flex-col gap-5">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.label}
+                  to={link.to}
+                  end={link.to === '/'}
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E4E8E6] bg-[#F6F7F5] text-[#111827]"
-                  aria-label="Close menu"
+                  className={({ isActive }) =>
+                    `text-lg font-medium transition-colors hover:text-[#15423B] ${
+                      isActive ? 'text-[#15423B] font-semibold' : 'text-[#4B5563]'
+                    }`
+                  }
                 >
-                  <X strokeWidth={1.75} className="h-5 w-5" />
-                </button>
-              </div>
-              <nav className="flex flex-col gap-5">
-                {navLinks.map((link) => (
-                  <NavLink
-                    key={link.label}
-                    to={link.to}
-                    end={link.to === '/'}
-                    onClick={() => setMobileOpen(false)}
-                    className={({ isActive }) =>
-                      `text-lg font-medium transition-colors hover:text-[#15423B] ${
-                        isActive ? 'text-[#15423B] font-semibold' : 'text-[#4B5563]'
-                      }`
-                    }
-                  >
-                    {link.label}
-                  </NavLink>
-                ))}
-                <Link
-                  to="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="text-lg font-medium text-[#4B5563] transition-colors hover:text-[#15423B]"
-                >
-                  Login
-                </Link>
-                <Link
-                  to="/client"
-                  onClick={() => setMobileOpen(false)}
-                  className="text-lg font-medium text-[#4B5563] transition-colors hover:text-[#15423B]"
-                >
-                  Client Portal
-                </Link>
-              </nav>
-              <div className="mt-auto pt-8">
-                <Button variant="primary" className="w-full" onClick={() => { onOpenProjectForm(); setMobileOpen(false) }}>
-                  Get Started
-                </Button>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+                  {link.label}
+                </NavLink>
+              ))}
+              <Link
+                to="/login"
+                onClick={() => setMobileOpen(false)}
+                className="text-lg font-medium text-[#4B5563] transition-colors hover:text-[#15423B]"
+              >
+                Login
+              </Link>
+              <Link
+                to="/client"
+                onClick={() => setMobileOpen(false)}
+                className="text-lg font-medium text-[#4B5563] transition-colors hover:text-[#15423B]"
+              >
+                Client Portal
+              </Link>
+            </nav>
+            <div className="mt-auto pt-8">
+              <Button variant="primary" className="w-full" onClick={() => { onOpenProjectForm(); setMobileOpen(false) }}>
+                Get Started
+              </Button>
+            </div>
+          </div>
+        </>
+      )}
     </>
   )
 }

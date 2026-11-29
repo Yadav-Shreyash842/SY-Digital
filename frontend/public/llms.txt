@@ -1,0 +1,13 @@
+# SY Digital
+
+> SY Digital is a full-stack web development, UI/UX design, and digital solutions agency building scalable web applications, enterprise portals, and high-converting digital products.
+
+## Core Pages
+
+- [Home](https://sy-digital.dev/): Overview of SY Digital services, featured case studies, pricing plans, and client testimonials.
+- [Services](https://sy-digital.dev/services): Custom web development, UI/UX design, SaaS platforms, and digital marketing offerings.
+- [Portfolio](https://sy-digital.dev/portfolio): Featured production case studies including Gujaratmitra and TheUnitySafar.
+- [Pricing](https://sy-digital.dev/pricing): Transparent project and retainer pricing tiers.
+- [About](https://sy-digital.dev/about): Agency mission, engineering standards, and delivery workflow.
+- [Contact](https://sy-digital.dev/contact): Direct inquiry form, email, and office contact information.
+- [Schedule a Meeting](https://sy-digital.dev/schedule-meeting): Book an online or in-person consultation.
