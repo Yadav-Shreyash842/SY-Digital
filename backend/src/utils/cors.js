@@ -4,6 +4,9 @@ const getAllowedOrigins = () => {
         .map((origin) => origin.trim())
         .filter(Boolean);
 
+    // Always allow the primary custom domain
+    allowedOrigins.push("https://sy-digital.dev", "https://www.sy-digital.dev");
+
     if (process.env.NODE_ENV !== "production") {
         allowedOrigins.push(
             "http://localhost:5173",
