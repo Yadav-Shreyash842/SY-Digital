@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import useSEO from '../../hooks/useSEO'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
 import ReviewCard from '../../components/cards/ReviewCard'
@@ -7,6 +8,12 @@ import CTA from '../../components/home/CTA'
 import { reviewService } from '../../services/review.service'
 
 export default function TestimonialsPage() {
+  useSEO({
+    title: 'Client Testimonials',
+    description: 'Verified reviews and client feedback from businesses that built their web platforms with SY Digital.',
+    path: '/testimonials',
+  })
+
   const [reviews, setReviews] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)

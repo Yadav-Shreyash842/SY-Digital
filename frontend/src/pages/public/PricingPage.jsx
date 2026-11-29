@@ -1,3 +1,4 @@
+import useSEO from '../../hooks/useSEO'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
 import PricingCard from '../../components/cards/PricingCard'
@@ -5,6 +6,12 @@ import CTA from '../../components/home/CTA'
 import { pricingPlans } from '../../constants/content'
 
 export default function PricingPage() {
+  useSEO({
+    title: 'Pricing Plans',
+    description: 'Transparent pricing plans for custom websites, full-stack web apps, and enterprise digital platforms by SY Digital.',
+    path: '/pricing',
+  })
+
   return (
     <>
       <PageHero

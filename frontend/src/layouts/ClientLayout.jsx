@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard,
   FolderKanban,
@@ -18,6 +18,7 @@ import Logo from '../components/ui/Logo'
 import Avatar from '../components/ui/Avatar'
 import { clientNavLinks } from '../constants/navigation'
 import useAuth from '../hooks/useAuth'
+import useSEO from '../hooks/useSEO'
 import ClientNotificationBell from '../components/client/ClientNotificationBell'
 
 const sections = [
@@ -140,7 +141,14 @@ export default function ClientLayout() {
     }
   })
   const { user, logout } = useAuth()
+  const { pathname } = useLocation()
   const navigate = useNavigate()
+
+  useSEO({
+    title: 'Client Portal',
+    path: pathname,
+    noindex: true,
+  })
 
   const toggleDarkMode = () => {
     setDarkMode((prev) => {

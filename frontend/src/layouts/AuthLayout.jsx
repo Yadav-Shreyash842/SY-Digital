@@ -1,8 +1,15 @@
-import { Outlet } from 'react-router-dom'
-import { Link } from 'react-router-dom'
+import { Outlet, Link, useLocation } from 'react-router-dom'
+import useSEO from '../hooks/useSEO'
 import Logo from '../components/ui/Logo'
 
 export default function AuthLayout() {
+  const { pathname } = useLocation()
+  useSEO({
+    title: 'Account Access',
+    path: pathname,
+    noindex: true,
+  })
+
   return (
     <div className="relative flex min-h-screen bg-primary-bg text-text-primary">
       <div className="hidden w-1/2 bg-[#143D36] text-white lg:block">

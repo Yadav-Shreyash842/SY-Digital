@@ -1,7 +1,14 @@
 import { Home } from 'lucide-react'
+import useSEO from '../../hooks/useSEO'
 import Button from '../../components/ui/Button'
 
 export default function NotFoundPage() {
+  useSEO({
+    title: 'Page Not Found',
+    description: 'The requested page could not be found on SY Digital.',
+    noindex: true,
+  })
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-primary-bg px-4">
       <div className="text-center">

@@ -29,6 +29,7 @@ import NotFoundPage from './NotFoundPage'
 import ProjectPreviewVisual from '../../components/portfolio/ProjectPreviewVisual'
 import ProjectRequestOverlay from '../../components/forms/ProjectRequestOverlay'
 import { useDisclosure } from '../../hooks/useDisclosure'
+import useSEO from '../../hooks/useSEO'
 import { projectService } from '../../services/project.service'
 
 function formatYear(dateStr) {
@@ -49,6 +50,24 @@ export default function ProjectDetailsPage() {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(0)
   const { isOpen, open, close } = useDisclosure()
+
+  useSEO({
+    title: project?.title || 'Project Case Study',
+    description: project?.shortDescription || project?.tagline || project?.description?.slice(0, 155) || 'Case study and technical architecture by SY Digital.',
+    path: `/portfolio/${slug}`,
+    image: project?.images?.[0]?.url,
+    jsonLd: project
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.title,
+          description: project.shortDescription || project.tagline,
+          url: `https://sy-digital.dev/portfolio/${slug}`,
+          creator: { '@type': 'Organization', name: 'SY Digital' },
+          ...(project.images?.[0]?.url ? { image: project.images[0].url } : {}),
+        }
+      : null,
+  })
 
   useEffect(() => {
     const fetchProject = async () => {

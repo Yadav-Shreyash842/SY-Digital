@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import DOMPurify from 'dompurify'
+import useSEO from '../../hooks/useSEO'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
 import Badge from '../../components/ui/Badge'
@@ -20,6 +21,28 @@ export default function BlogDetailsPage() {
   const [post, setPost] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+
+  useSEO({
+    title: post?.seoTitle || post?.title || 'Blog Article',
+    description: post?.seoDescription || post?.shortDescription || 'Technical insights and agency guides from SY Digital.',
+    path: `/blog/${slug}`,
+    type: 'article',
+    image: post?.featuredImage,
+    jsonLd: post
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.seoTitle || post.title,
+          description: post.seoDescription || post.shortDescription,
+          datePublished: post.createdAt,
+          dateModified: post.updatedAt || post.createdAt,
+          author: { '@type': 'Person', name: post.author || 'SY Digital' },
+          publisher: { '@type': 'Organization', name: 'SY Digital', url: 'https://sy-digital.dev' },
+          url: `https://sy-digital.dev/blog/${slug}`,
+          ...(post.featuredImage ? { image: post.featuredImage } : {}),
+        }
+      : null,
+  })
 
   useEffect(() => {
     const fetchBlog = async () => {

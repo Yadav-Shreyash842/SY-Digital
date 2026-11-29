@@ -1,3 +1,4 @@
+import useSEO from '../../hooks/useSEO'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
 import FeatureCard from '../../components/cards/FeatureCard'
@@ -21,6 +22,12 @@ const timeline = [
 ]
 
 export default function AboutPage() {
+  useSEO({
+    title: 'About Us',
+    description: 'Learn about SY Digital — our engineering team, design values, delivery workflow, and track record across modern web platforms.',
+    path: '/about',
+  })
+
   return (
     <>
       <PageHero

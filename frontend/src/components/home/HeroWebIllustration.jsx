@@ -21,7 +21,7 @@ const wireframeBars = [
 const browserScenes = [
   {
     searchQuery: 'sy digital web agency',
-    resolvedUrl: 'https://sy-digital.vercel.app/',
+    resolvedUrl: 'https://sy-digital.dev/',
     badgeText: 'LIVE SITE',
     projectTitle: 'Agency Web Studio',
     card1: 'SaaS Store',
@@ -29,8 +29,8 @@ const browserScenes = [
     accent: '#15423B',
   },
   {
-    searchQuery: 'https://sy-digital.vercel.app/',
-    resolvedUrl: 'https://sy-digital.vercel.app/projects',
+    searchQuery: 'https://sy-digital.dev/',
+    resolvedUrl: 'https://sy-digital.dev/portfolio',
     badgeText: 'PROJECTS',
     projectTitle: 'Client Web Builds',
     card1: 'FinTech App',
@@ -39,7 +39,7 @@ const browserScenes = [
   },
   {
     searchQuery: 'sy-digital portfolio',
-    resolvedUrl: 'https://sy-digital.vercel.app/services',
+    resolvedUrl: 'https://sy-digital.dev/services',
     badgeText: 'WEB APPS',
     projectTitle: 'Custom Full-Stack',
     card1: 'E-Commerce',
@@ -149,7 +149,7 @@ export default function HeroWebIllustration() {
         xmlns="http://www.w3.org/2000/svg"
         className="h-auto w-full drop-shadow-[0_18px_42px_rgba(21,66,59,0.08)]"
         role="img"
-        aria-label="Animated illustration of searching sy-digital.vercel.app and coding modern websites"
+        aria-label="Animated illustration of searching sy-digital.dev and coding modern websites"
       >
         <defs>
           <linearGradient id="syBlobGrad" x1="140" y1="60" x2="520" y2="420" gradientUnits="userSpaceOnUse">
@@ -383,7 +383,7 @@ export default function HeroWebIllustration() {
             <circle cx="226" cy="170" r="3.2" fill="#D97706" />
             <circle cx="237" cy="170" r="3.2" fill="#16A34A" />
 
-            {/* Animated Interactive Search & sy-digital.vercel.app URL Address Bar */}
+            {/* Animated Interactive Search & sy-digital.dev URL Address Bar */}
             <rect
               x="245"
               y="161.5"

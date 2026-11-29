@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sy-digital.dev/</loc><priority>1.0</priority></url>
-  <url><loc>https://sy-digital.dev/services</loc><priority>0.9</priority></url>
-  <url><loc>https://sy-digital.dev/portfolio</loc><priority>0.9</priority></url>
-  <url><loc>https://sy-digital.dev/blog</loc><priority>0.9</priority></url>
-  <url><loc>https://sy-digital.dev/pricing</loc><priority>0.8</priority></url>
-  <url><loc>https://sy-digital.dev/about</loc><priority>0.8</priority></url>
-  <url><loc>https://sy-digital.dev/contact</loc><priority>0.8</priority></url>
-  <url><loc>https://sy-digital.dev/faq</loc><priority>0.7</priority></url>
-  <url><loc>https://sy-digital.dev/privacy</loc><priority>0.5</priority></url>
-  <url><loc>https://sy-digital.dev/terms</loc><priority>0.5</priority></url>
+  <url><loc>https://sy-digital.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://sy-digital.dev/services</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sy-digital.dev/services/web-development</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sy-digital.dev/services/ui-ux-design</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sy-digital.dev/services/digital-marketing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sy-digital.dev/portfolio</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sy-digital.dev/portfolio/gujaratmitra</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sy-digital.dev/portfolio/theunitysafar</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sy-digital.dev/blog</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sy-digital.dev/pricing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sy-digital.dev/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sy-digital.dev/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sy-digital.dev/schedule-meeting</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sy-digital.dev/testimonials</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sy-digital.dev/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sy-digital.dev/privacy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://sy-digital.dev/terms</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

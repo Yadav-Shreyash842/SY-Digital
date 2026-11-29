@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import { Calendar, Clock, Video, Building2 } from 'lucide-react'
+import useSEO from '../../hooks/useSEO'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
 import Input from '../../components/ui/Input'
@@ -17,6 +18,12 @@ const meetingTypeInfo = [
 ]
 
 export default function ScheduleMeetingPage() {
+  useSEO({
+    title: 'Schedule a Meeting',
+    description: 'Book an online or in-person discovery call with SY Digital to plan your website, SaaS product, or UI/UX redesign.',
+    path: '/schedule-meeting',
+  })
+
   const [loading, setLoading] = useState(false)
   const [services, setServices] = useState([])
   const [meetingType, setMeetingType] = useState('online')

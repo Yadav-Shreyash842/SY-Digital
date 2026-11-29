@@ -103,8 +103,10 @@ app.get("/", (req, res) => {
     });
 });
 
-// Swagger Docs
-app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+// Swagger Docs (only expose in non-production environments)
+if (process.env.NODE_ENV !== "production") {
+    app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+}
 
 app.use("/api/track", trackRoutes);
 app.use("/api/auth", authRoutes);

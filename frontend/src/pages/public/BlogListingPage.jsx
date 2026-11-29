@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import useSEO from '../../hooks/useSEO'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
 import BlogCard from '../../components/cards/BlogCard'
@@ -20,6 +21,12 @@ function formatDate(dateStr) {
 }
 
 export default function BlogListingPage() {
+  useSEO({
+    title: 'Blog',
+    description: 'Engineering insights, UI/UX best practices, full-stack architecture notes, and digital growth guides from SY Digital.',
+    path: '/blog',
+  })
+
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)

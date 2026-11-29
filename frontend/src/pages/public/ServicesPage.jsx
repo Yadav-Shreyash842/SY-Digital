@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import useSEO from '../../hooks/useSEO'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
 import ServiceCard from '../../components/cards/ServiceCard'
@@ -14,6 +15,12 @@ const categoryIconMap = {
 }
 
 export default function ServicesPage() {
+  useSEO({
+    title: 'Services',
+    description: 'End-to-end web development, UI/UX design, SaaS engineering, and digital growth services crafted by SY Digital.',
+    path: '/services',
+  })
+
   const [services, setServices] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)

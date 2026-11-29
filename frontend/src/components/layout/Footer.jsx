@@ -25,7 +25,7 @@ const socialLinks = [
     href: 'https://www.instagram.com/sy_digital.in?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
     label: 'Instagram',
   },
-  { icon: Globe, href: 'https://sy-digital.vercel.app/', label: 'Website' },
+  { icon: Globe, href: 'https://sy-digital.dev/', label: 'Website' },
   { icon: Code2, href: 'https://github.com/Yadav-Shreyash842', label: 'GitHub' },
   { icon: Mail, href: 'mailto:yadavshreyash842@gmail.com', label: 'Email' },
 ]

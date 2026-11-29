@@ -1,3 +1,4 @@
+import useSEO from '../../hooks/useSEO'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
 
@@ -15,6 +16,12 @@ export default function LegalPage({ title, lastUpdated = 'July 1, 2026', childre
 }
 
 export function PrivacyPage() {
+  useSEO({
+    title: 'Privacy Policy',
+    description: 'Read how SY Digital collects, uses, stores, and safeguards personal information across our website and client portal.',
+    path: '/privacy',
+  })
+
   return (
     <LegalPage title="Privacy Policy" lastUpdated="July 28, 2026">
       <h2 className="text-xl font-bold text-[#111827]">1. Introduction</h2>
@@ -179,12 +186,18 @@ export function PrivacyPage() {
       <p>If you have any questions regarding this Privacy Policy, please contact us.</p>
       <p className="font-semibold text-[#111827]">SY Digital</p>
       <p>Email: yadavshreyash842@gmail.com</p>
-      <p>Website: <a href="https://sy-digital.vercel.app" className="text-[#15423B] font-medium hover:underline" target="_blank" rel="noopener noreferrer">https://sy-digital.vercel.app</a></p>
+      <p>Website: <a href="https://sy-digital.dev/" className="text-[#15423B] font-medium hover:underline" target="_blank" rel="noopener noreferrer">https://sy-digital.dev</a></p>
     </LegalPage>
   )
 }
 
 export function TermsPage() {
+  useSEO({
+    title: 'Terms & Conditions',
+    description: 'Terms and conditions governing the use of SY Digital websites, engineering services, deliverables, and client agreements.',
+    path: '/terms',
+  })
+
   return (
     <LegalPage title="Terms & Conditions">
       <p>By accessing and using SY Digital&apos;s website and services, you agree to be bound by these Terms and Conditions.</p>

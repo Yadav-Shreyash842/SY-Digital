@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import { Mail, Phone, MapPin } from 'lucide-react'
+import useSEO from '../../hooks/useSEO'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
 import Input from '../../components/ui/Input'
@@ -17,6 +18,12 @@ const contactInfo = [
 ]
 
 export default function ContactPage() {
+  useSEO({
+    title: 'Contact Us',
+    description: 'Start a project or get a technical consultation. Contact SY Digital for web development, UI/UX design, and full-stack platforms.',
+    path: '/contact',
+  })
+
   const [loading, setLoading] = useState(false)
   const { register, handleSubmit, formState: { errors }, reset } = useForm()
 

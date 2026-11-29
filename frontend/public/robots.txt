@@ -4,5 +4,9 @@ Disallow: /admin
 Disallow: /client
 Disallow: /login
 Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /unauthorized
 
 Sitemap: https://sy-digital.dev/sitemap.xml

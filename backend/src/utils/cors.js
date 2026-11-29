@@ -26,15 +26,6 @@ const isOriginAllowed = (origin, allowedOrigins = getAllowedOrigins()) => {
     if (!origin) return true;
     if (allowedOrigins.includes(origin)) return true;
 
-    // Allow project-specific Vercel, Cloudflare Pages, and Cloudflare Workers deployments
-    if (
-        /^https:\/\/([a-z0-9-]+\.)?sy-digital[a-z0-9-]*\.vercel\.app$/.test(origin) ||
-        /^https:\/\/([a-z0-9-]+\.)?sy-digital[a-z0-9-]*\.pages\.dev$/.test(origin) ||
-        /^https:\/\/([a-z0-9-]+-)?sy-digital[a-z0-9-]*\.[a-z0-9-]+\.workers\.dev$/.test(origin)
-    ) {
-        return true;
-    }
-
     // Allow local loopback and LAN IPs only in non-production mode
     if (process.env.NODE_ENV !== "production") {
         if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {

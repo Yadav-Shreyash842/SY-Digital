@@ -8,6 +8,7 @@ import Accordion from '../../components/ui/Accordion'
 import Skeleton from '../../components/ui/Skeleton'
 import ProjectRequestOverlay from '../../components/forms/ProjectRequestOverlay'
 import { useDisclosure } from '../../hooks/useDisclosure'
+import useSEO from '../../hooks/useSEO'
 import { serviceService } from '../../services/service.service'
 import serviceDetails from '../../data/serviceDetails'
 import NotFoundPage from './NotFoundPage'
@@ -40,6 +41,22 @@ export default function ServiceDetailsPage() {
   const { isOpen, open, close } = useDisclosure()
 
   const content = serviceDetails[slug]
+
+  useSEO({
+    title: service?.title || content?.title || 'Service Details',
+    description: service?.shortDescription || content?.tagline || 'Custom digital engineering and design service by SY Digital.',
+    path: `/services/${slug}`,
+    jsonLd: (service || content)
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: service?.title || content?.title,
+          description: service?.shortDescription || content?.tagline,
+          provider: { '@type': 'Organization', name: 'SY Digital', url: 'https://sy-digital.dev' },
+          url: `https://sy-digital.dev/services/${slug}`,
+        }
+      : null,
+  })
 
   useEffect(() => {
     const fetchService = async () => {

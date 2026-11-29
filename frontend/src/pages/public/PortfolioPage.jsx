@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Search } from 'lucide-react'
+import useSEO from '../../hooks/useSEO'
 import PortfolioHero from '../../components/portfolio/PortfolioHero'
 import PortfolioFilters from '../../components/portfolio/PortfolioFilters'
 import PortfolioCard from '../../components/portfolio/PortfolioCard'
@@ -10,6 +11,12 @@ import { projectService } from '../../services/project.service'
 const ITEMS_PER_PAGE = 6
 
 export default function PortfolioPage() {
+  useSEO({
+    title: 'Portfolio',
+    description: 'Explore full-stack web platforms, custom business portals, SaaS apps, and UI/UX case studies built by SY Digital.',
+    path: '/portfolio',
+  })
+
   const [projects, setProjects] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)

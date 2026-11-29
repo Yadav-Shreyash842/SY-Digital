@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard,
   Users,
@@ -29,6 +29,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion'
 import Logo from '../components/ui/Logo'
 import useAuth from '../hooks/useAuth'
+import useSEO from '../hooks/useSEO'
 import NotificationBell from '../components/admin/notifications/NotificationBell'
 import LiveToasts from '../components/admin/notifications/LiveToasts'
 
@@ -196,7 +197,14 @@ export default function AdminLayout() {
     }
   })
   const { user, logout } = useAuth()
+  const { pathname } = useLocation()
   const navigate = useNavigate()
+
+  useSEO({
+    title: 'Admin Console',
+    path: pathname,
+    noindex: true,
+  })
 
   const toggleDarkMode = () => {
     setDarkMode((prev) => {
