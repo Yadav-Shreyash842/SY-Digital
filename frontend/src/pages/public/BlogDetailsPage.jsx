@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import DOMPurify from 'dompurify'
 import useSEO from '../../hooks/useSEO'
 import PageHero from '../../components/layout/PageHero'
 import SectionContainer from '../../components/ui/SectionContainer'
@@ -9,6 +8,7 @@ import LazyImage from '../../components/ui/LazyImage'
 import Skeleton from '../../components/ui/Skeleton'
 import NotFoundPage from './NotFoundPage'
 import { blogService } from '../../services/blog.service'
+import { formatBlogContent } from '../../utils/formatBlogContent'
 
 function formatDate(dateStr) {
   if (!dateStr) return ''
@@ -27,7 +27,7 @@ export default function BlogDetailsPage() {
     description: post?.seoDescription || post?.shortDescription || 'Technical insights and agency guides from SY Digital.',
     path: `/blog/${slug}`,
     type: 'article',
-    image: post?.featuredImage,
+    image: post?.featuredImage?.url,
     jsonLd: post
       ? {
           '@context': 'https://schema.org',
@@ -39,7 +39,7 @@ export default function BlogDetailsPage() {
           author: { '@type': 'Person', name: post.author || 'SY Digital' },
           publisher: { '@type': 'Organization', name: 'SY Digital', url: 'https://sy-digital.dev' },
           url: `https://sy-digital.dev/blog/${slug}`,
-          ...(post.featuredImage ? { image: post.featuredImage } : {}),
+          ...(post.featuredImage?.url ? { image: post.featuredImage.url } : {}),
         }
       : null,
   })
@@ -114,18 +114,24 @@ export default function BlogDetailsPage() {
       />
       <SectionContainer className="pt-4 sm:pt-6">
         {post.featuredImage?.url ? (
-          <img src={post.featuredImage.url} alt={post.title} className="mb-8 w-full rounded-2xl object-cover" style={{ aspectRatio: '21/9' }} />
+          <img
+            src={post.featuredImage.url}
+            alt={post.title}
+            className="mx-auto mb-8 aspect-[16/9] max-h-[460px] w-full max-w-4xl rounded-2xl border border-[#E4E8E6] object-cover shadow-sm"
+          />
         ) : (
-          <LazyImage gradient="from-primary/80 to-primary/80" alt={post.title} aspectRatio="21/9" className="mb-8" />
+          <LazyImage gradient="from-primary/80 to-primary/80" alt={post.title} aspectRatio="16/9" className="mx-auto mb-8 max-w-4xl" />
         )}
         <div className="mx-auto max-w-3xl">
-          <div className="mb-8 flex items-center gap-4">
+          <div className="mb-8 flex flex-wrap items-center gap-3">
             <Badge variant="purple">{post.category}</Badge>
             <span className="text-sm text-text-muted">{formatDate(post.publishedAt)}</span>
+            {post.author && <span className="text-sm text-text-muted">• {post.author}</span>}
+            {post.readTime && <span className="text-sm text-text-muted">• {post.readTime} min read</span>}
           </div>
           {post.content ? (
-            <div className="prose max-w-none space-y-6 text-base leading-[160%] text-[#374151] [&>*]:mb-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#111827] [&_li]:ml-6 [&_li]:list-disc [&_p]:mb-6 [&_ul]:space-y-2">
-              <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }} />
+            <div className="prose max-w-none space-y-6 text-base leading-[165%] text-[#374151] [&>*]:mb-5 [&_a]:font-medium [&_a]:text-[#15423B] [&_a]:underline [&_h2]:pt-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#111827] [&_li]:ml-6 [&_li]:list-disc [&_p]:mb-5 [&_strong]:text-[#111827] [&_ul]:space-y-2.5">
+              <div dangerouslySetInnerHTML={{ __html: formatBlogContent(post.content) }} />
             </div>
           ) : (
             <div className="prose max-w-none space-y-6 text-base leading-[160%] text-[#374151]">

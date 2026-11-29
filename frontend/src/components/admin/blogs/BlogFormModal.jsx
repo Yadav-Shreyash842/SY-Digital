@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Modal from '../../ui/Modal'
 import Input from '../../ui/Input'
 import Textarea from '../../ui/Textarea'
@@ -37,6 +37,24 @@ const emptyForm = {
   featuredImage: null,
 }
 
+const toFormState = (initialData) =>
+  initialData
+    ? {
+        title: initialData.title || '',
+        shortDescription: initialData.shortDescription || '',
+        content: initialData.content || '',
+        category: initialData.category || 'general',
+        tags: Array.isArray(initialData.tags) ? initialData.tags.join(', ') : initialData.tags || '',
+        author: initialData.author || '',
+        readTime: initialData.readTime ?? '',
+        seoTitle: initialData.seoTitle || '',
+        seoDescription: initialData.seoDescription || '',
+        status: initialData.status || 'draft',
+        isFeatured: initialData.isFeatured || false,
+        featuredImage: initialData.featuredImage || null,
+      }
+    : { ...emptyForm }
+
 export default function BlogFormModal({
   isOpen,
   onClose,
@@ -45,29 +63,19 @@ export default function BlogFormModal({
 }) {
   const isEdit = !!initialData?._id
 
-  const [formData, setFormData] = useState(
-    initialData
-      ? {
-          title: initialData.title || '',
-          shortDescription: initialData.shortDescription || '',
-          content: initialData.content || '',
-          category: initialData.category || 'general',
-          tags: Array.isArray(initialData.tags) ? initialData.tags.join(', ') : initialData.tags || '',
-          author: initialData.author || '',
-          readTime: initialData.readTime ?? '',
-          seoTitle: initialData.seoTitle || '',
-          seoDescription: initialData.seoDescription || '',
-          status: initialData.status || 'draft',
-          isFeatured: initialData.isFeatured || false,
-          featuredImage: initialData.featuredImage || null,
-        }
-      : { ...emptyForm }
-  )
-
+  const [formData, setFormData] = useState(() => toFormState(initialData))
   const [imageFile, setImageFile] = useState(null)
   const [imagePreview, setImagePreview] = useState(initialData?.featuredImage?.url || null)
   const [loading, setLoading] = useState(false)
   const [errors, setErrors] = useState({})
+
+  useEffect(() => {
+    if (!isOpen) return
+    setFormData(toFormState(initialData))
+    setImageFile(null)
+    setImagePreview(initialData?.featuredImage?.url || null)
+    setErrors({})
+  }, [initialData, isOpen])
 
   const validate = () => {
     const e = {}
@@ -121,11 +129,18 @@ export default function BlogFormModal({
     }
   }
 
-  const handleDrop = (files) => {
-    if (files?.[0]) {
-      setImageFile(files[0])
-      setImagePreview(URL.createObjectURL(files[0]))
+  const handleImageSelect = (fileOrFiles) => {
+    const file = Array.isArray(fileOrFiles) ? fileOrFiles[0] : fileOrFiles
+    if (file) {
+      setImageFile(file)
+      setImagePreview(URL.createObjectURL(file))
     }
+  }
+
+  const handleImageRemove = () => {
+    setImageFile(null)
+    setImagePreview(null)
+    setFormData((prev) => ({ ...prev, featuredImage: null }))
   }
 
   const set = (field) => (e) => setFormData({ ...formData, [field]: e?.target?.value ?? e })
@@ -162,13 +177,13 @@ export default function BlogFormModal({
           <Textarea label="SEO Description" value={formData.seoDescription} onChange={set('seoDescription')} rows={2} />
         </div>
 
-        <div>
-          <label className="mb-2 block text-sm font-medium text-text-secondary">Featured Image</label>
-          <FileDropZone onDrop={handleDrop} accept={{ 'image/*': ['.jpeg', '.jpg', '.png', '.webp'] }} />
-          {imagePreview && (
-            <img src={imagePreview} alt="Preview" className="mt-3 h-24 w-24 rounded-xl object-cover" />
-          )}
-        </div>
+        <FileDropZone
+          label="Featured Image"
+          accept="image/*"
+          preview={imagePreview}
+          onFile={handleImageSelect}
+          onRemove={handleImageRemove}
+        />
 
         <label className="flex cursor-pointer items-center gap-3">
           <button

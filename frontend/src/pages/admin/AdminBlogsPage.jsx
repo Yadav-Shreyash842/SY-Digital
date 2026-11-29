@@ -8,6 +8,7 @@ import Modal from '../../components/ui/Modal'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import Badge from '../../components/ui/Badge'
 import blogService from '../../services/blog.service'
+import { formatBlogContent } from '../../utils/formatBlogContent'
 import BlogStatsCards from '../../components/admin/blogs/BlogStatsCards'
 import BlogFilterBar from '../../components/admin/blogs/BlogFilterBar'
 import BlogDataTable from '../../components/admin/blogs/BlogDataTable'
@@ -297,7 +298,10 @@ export default function AdminBlogsPage() {
               <p className="text-sm text-text-secondary">{viewTarget.shortDescription}</p>
             )}
             {viewTarget.content && (
-              <p className="text-sm leading-relaxed text-text-secondary whitespace-pre-wrap">{viewTarget.content}</p>
+              <div
+                className="max-h-72 overflow-y-auto rounded-xl border border-border bg-[#F8FAF9] p-4 text-sm leading-relaxed text-text-secondary [&>*]:mb-3 [&_a]:text-[#15423B] [&_a]:underline [&_h2]:text-base [&_h2]:font-bold [&_h2]:text-[#111827] [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-[#111827] [&_ul]:space-y-1.5"
+                dangerouslySetInnerHTML={{ __html: formatBlogContent(viewTarget.content) }}
+              />
             )}
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-border bg-[#F6F7F5] px-4 py-3">

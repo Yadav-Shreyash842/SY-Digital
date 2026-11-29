@@ -90,6 +90,7 @@ export default function BlogListingPage() {
                   category={post.category}
                   date={formatDate(post.publishedAt)}
                   slug={post.slug}
+                  image={post.featuredImage?.url}
                   imageGradient={defaultGradients[i % defaultGradients.length]}
                   index={i}
                 />

@@ -5,7 +5,7 @@ import LazyImage from '../ui/LazyImage'
 import Badge from '../ui/Badge'
 import { cn } from '../../utils/cn'
 
-export default function BlogCard({ title, excerpt, category, date, slug, imageGradient, index = 0, className = '' }) {
+export default function BlogCard({ title, excerpt, category, date, slug, image, imageGradient, index = 0, className = '' }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 30 }}
@@ -15,7 +15,7 @@ export default function BlogCard({ title, excerpt, category, date, slug, imageGr
       className={cn('group overflow-hidden rounded-2xl border border-[#E4E8E6] bg-white shadow-sm transition-all duration-300 hover:border-[#BBE5D0] hover:shadow-md sm:rounded-[24px]', className)}
     >
       <Link to={`/blog/${slug}`}>
-        <LazyImage gradient={imageGradient} alt={title} aspectRatio="16/9" className="rounded-none border-0" />
+        <LazyImage src={image} gradient={imageGradient} alt={title} aspectRatio="16/9" className="rounded-none border-0" />
         <div className="p-4 sm:p-6">
           <div className="mb-2.5 flex items-center justify-between sm:mb-3">
             <Badge variant="purple">{category}</Badge>

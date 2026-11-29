@@ -54,6 +54,21 @@ function StarInput({ value, onChange }) {
   )
 }
 
+const toFormState = (initialData) =>
+  initialData
+    ? {
+        clientName: initialData.clientName || '',
+        clientEmail: initialData.clientEmail || '',
+        company: initialData.company || '',
+        service: initialData.service?._id || initialData.service || '',
+        rating: initialData.rating || 5,
+        review: initialData.review || '',
+        status: initialData.status || 'pending',
+        isFeatured: initialData.featured || false,
+        profileImage: initialData.profileImage || null,
+      }
+    : { ...emptyForm }
+
 export default function ReviewFormModal({
   isOpen,
   onClose,
@@ -62,27 +77,20 @@ export default function ReviewFormModal({
 }) {
   const isEdit = !!initialData?._id
 
-  const [formData, setFormData] = useState(
-    initialData
-      ? {
-          clientName: initialData.clientName || '',
-          clientEmail: initialData.clientEmail || '',
-          company: initialData.company || '',
-          service: initialData.service?._id || initialData.service || '',
-          rating: initialData.rating || 5,
-          review: initialData.review || '',
-          status: initialData.status || 'pending',
-          isFeatured: initialData.featured || false,
-          profileImage: initialData.profileImage || null,
-        }
-      : { ...emptyForm }
-  )
-
+  const [formData, setFormData] = useState(() => toFormState(initialData))
   const [imageFile, setImageFile] = useState(null)
   const [imagePreview, setImagePreview] = useState(initialData?.profileImage?.url || null)
   const [services, setServices] = useState([])
   const [loading, setLoading] = useState(false)
   const [errors, setErrors] = useState({})
+
+  useEffect(() => {
+    if (!isOpen) return
+    setFormData(toFormState(initialData))
+    setImageFile(null)
+    setImagePreview(initialData?.profileImage?.url || null)
+    setErrors({})
+  }, [initialData, isOpen])
 
   useEffect(() => {
     if (isOpen) {
@@ -138,11 +146,18 @@ export default function ReviewFormModal({
     }
   }
 
-  const handleDrop = (files) => {
-    if (files?.[0]) {
-      setImageFile(files[0])
-      setImagePreview(URL.createObjectURL(files[0]))
+  const handleImageSelect = (fileOrFiles) => {
+    const file = Array.isArray(fileOrFiles) ? fileOrFiles[0] : fileOrFiles
+    if (file) {
+      setImageFile(file)
+      setImagePreview(URL.createObjectURL(file))
     }
+  }
+
+  const handleImageRemove = () => {
+    setImageFile(null)
+    setImagePreview(null)
+    setFormData((prev) => ({ ...prev, profileImage: null }))
   }
 
   const set = (field) => (e) => setFormData({ ...formData, [field]: e?.target?.value ?? e })
@@ -177,13 +192,13 @@ export default function ReviewFormModal({
           <Select label="Status" options={statusOptions} value={formData.status} onChange={set('status')} />
         </div>
 
-        <div>
-          <label className="mb-2 block text-sm font-medium text-text-secondary">Profile Image</label>
-          <FileDropZone onDrop={handleDrop} accept={{ 'image/*': ['.jpeg', '.jpg', '.png', '.webp'] }} />
-          {imagePreview && (
-            <img src={imagePreview} alt="Preview" className="mt-3 h-16 w-16 rounded-full object-cover" />
-          )}
-        </div>
+        <FileDropZone
+          label="Profile Image"
+          accept="image/*"
+          preview={imagePreview}
+          onFile={handleImageSelect}
+          onRemove={handleImageRemove}
+        />
 
         <label className="flex cursor-pointer items-center gap-3">
           <button
