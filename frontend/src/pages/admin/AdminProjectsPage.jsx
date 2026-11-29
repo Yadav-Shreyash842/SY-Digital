@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react'
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Plus, Download, FileText, FileSpreadsheet } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -32,6 +32,7 @@ export default function AdminProjectsPage() {
   const [statsLoading, setStatsLoading] = useState(true)
 
   const [search, setSearch] = useState('')
+  const [debouncedSearch, setDebouncedSearch] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
   const [sort, setSort] = useState('newest')
@@ -52,25 +53,48 @@ export default function AdminProjectsPage() {
   const [formLoading, setFormLoading] = useState(false)
 
   const [selectedIds, setSelectedIds] = useState(new Set())
+  const requestIdRef = useRef(0)
+
+  useEffect(() => {
+    const trimmed = search.trim()
+    if (!trimmed) {
+      setDebouncedSearch('')
+      setPage(1)
+      return
+    }
+    const timer = setTimeout(() => {
+      setDebouncedSearch(trimmed)
+      setPage(1)
+    }, 250)
+    return () => clearTimeout(timer)
+  }, [search])
 
   const fetchData = useCallback(async () => {
+    const requestId = ++requestIdRef.current
     setLoading(true)
     try {
       const params = { page, limit: 10, sort }
-      if (search) params.search = search
+      if (debouncedSearch) params.search = debouncedSearch
       if (categoryFilter) params.category = categoryFilter
       if (statusFilter) params.status = statusFilter
       const res = await projectService.list(params)
+      if (requestId !== requestIdRef.current) return
       const payload = res?.data
-      setData(payload?.projects || [])
+      const nextProjects = payload?.projects || []
+      setData(nextProjects)
       setTotalPages(payload?.pagination?.totalPages || payload?.totalPages || 1)
       setTotal(payload?.pagination?.totalItems ?? payload?.total ?? 0)
+      setSelectedProject((prev) => (prev ? (nextProjects.find((p) => p._id === prev._id) || prev) : null))
     } catch {
-      toast.error('Failed to load projects')
+      if (requestId === requestIdRef.current) {
+        toast.error('Failed to load projects')
+      }
     } finally {
-      setLoading(false)
+      if (requestId === requestIdRef.current) {
+        setLoading(false)
+      }
     }
-  }, [page, search, categoryFilter, statusFilter, sort])
+  }, [page, debouncedSearch, categoryFilter, statusFilter, sort])
 
   const fetchStats = useCallback(async () => {
     setStatsLoading(true)
@@ -86,7 +110,6 @@ export default function AdminProjectsPage() {
 
   useEffect(() => { fetchData() }, [fetchData])
   useEffect(() => { fetchStats() }, [fetchStats])
-  useEffect(() => { setPage(1) }, [search, categoryFilter, statusFilter, sort])
 
   const categoryDistribution = useMemo(() => {
     const map = {}
@@ -184,7 +207,7 @@ export default function AdminProjectsPage() {
     let exportData = data
 
     if (data.length < totalPages * 10) {
-      projectService.list({ limit: 1000, search, status: statusFilter, category: categoryFilter, sort })
+      projectService.list({ limit: 1000, search: debouncedSearch, status: statusFilter, category: categoryFilter, sort })
         .then((res) => {
           exportData = res.data.projects
           runExport(type, exportData)
@@ -298,11 +321,11 @@ export default function AdminProjectsPage() {
         search={search}
         onSearchChange={setSearch}
         category={categoryFilter}
-        onCategoryChange={setCategoryFilter}
+        onCategoryChange={(v) => { setCategoryFilter(v); setPage(1) }}
         status={statusFilter}
-        onStatusChange={setStatusFilter}
+        onStatusChange={(v) => { setStatusFilter(v); setPage(1) }}
         sort={sort}
-        onSortChange={setSort}
+        onSortChange={(v) => { setSort(v); setPage(1) }}
       />
 
       {selectedIds.size > 0 && (

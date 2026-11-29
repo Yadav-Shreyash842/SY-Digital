@@ -36,7 +36,7 @@ export default function ProjectFilterBar({
   status, onStatusChange,
   sort, onSortChange,
 }) {
-  const hasFilters = search || category || status
+  const hasFilters = Boolean(search || category || status || (sort && sort !== 'newest'))
 
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-card border border-border bg-white p-4 shadow-sm">
@@ -47,14 +47,14 @@ export default function ProjectFilterBar({
           placeholder="Search projects..."
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="h-11 w-full rounded-input border border-border bg-[#F6F7F5] pl-10 pr-4 text-sm text-[#111827] placeholder:text-text-muted focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="h-12 w-full rounded-input border border-border bg-[#F6F7F5] pl-10 pr-4 text-sm text-[#111827] placeholder:text-text-muted focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
         />
       </div>
 
       <Select
         options={categoryOptions}
         value={category}
-        onChange={onCategoryChange}
+        onChange={(e) => onCategoryChange(e.target.value)}
         className="!mb-0 min-w-[150px]"
         placeholder="Category"
         theme="light"
@@ -63,7 +63,7 @@ export default function ProjectFilterBar({
       <Select
         options={statusOptions}
         value={status}
-        onChange={onStatusChange}
+        onChange={(e) => onStatusChange(e.target.value)}
         className="!mb-0 min-w-[130px]"
         placeholder="Status"
         theme="light"
@@ -72,7 +72,7 @@ export default function ProjectFilterBar({
       <Select
         options={sortOptions}
         value={sort}
-        onChange={onSortChange}
+        onChange={(e) => onSortChange(e.target.value)}
         className="!mb-0 min-w-[150px]"
         placeholder="Sort"
         theme="light"
