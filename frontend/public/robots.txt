@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /client
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://sy-digital.pages.dev/sitemap.xml

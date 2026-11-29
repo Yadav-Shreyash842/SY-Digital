@@ -23,8 +23,11 @@ const isOriginAllowed = (origin, allowedOrigins = getAllowedOrigins()) => {
     if (!origin) return true;
     if (allowedOrigins.includes(origin)) return true;
 
-    // Allow project-specific Vercel preview & production deployments
-    if (/^https:\/\/([a-z0-9-]+\.)?sy-digital[a-z0-9-]*\.vercel\.app$/.test(origin)) {
+    // Allow project-specific Vercel and Cloudflare Pages preview & production deployments
+    if (
+        /^https:\/\/([a-z0-9-]+\.)?sy-digital[a-z0-9-]*\.vercel\.app$/.test(origin) ||
+        /^https:\/\/([a-z0-9-]+\.)?sy-digital[a-z0-9-]*\.pages\.dev$/.test(origin)
+    ) {
         return true;
     }
 

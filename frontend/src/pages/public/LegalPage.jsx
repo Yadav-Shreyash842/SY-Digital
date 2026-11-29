@@ -91,6 +91,7 @@ export function PrivacyPage() {
         <li>Enhance user experience</li>
       </ul>
       <p>You can disable cookies through your browser settings, though some features may not function correctly.</p>
+      <p>Third-party vendors, including Google, may use cookies (such as the DoubleClick/AdSense cookie) to serve ads based on your prior visits to this website or other websites. You may opt out of personalized advertising by visiting Google Ads Settings.</p>
 
       <h2 className="text-xl font-bold text-[#111827]">6. File Uploads</h2>
       <p>If you upload documents, images, logos, or project files:</p>

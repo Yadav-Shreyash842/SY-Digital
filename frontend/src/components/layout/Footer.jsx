@@ -7,6 +7,7 @@ const footerLinks = {
     { label: 'About Us', to: '/about' },
     { label: 'Services', to: '/services' },
     { label: 'Projects', to: '/portfolio' },
+    { label: 'Blog', to: '/blog' },
     { label: 'Pricing', to: '/pricing' },
     { label: 'FAQ', to: '/faq' },
   ],
