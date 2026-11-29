@@ -1,13 +1,14 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { Briefcase, FolderKanban, Home, Mail, MessageCircle } from 'lucide-react'
 import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
-import ProjectRequestOverlay from '../components/forms/ProjectRequestOverlay'
 import BackToTop from '../components/ui/BackToTop'
 import AiChatWidget from '../components/ui/AiChatWidget'
 import { ProjectFormProvider } from '../context/ProjectFormContext'
 import { useDisclosure } from '../hooks/useDisclosure'
+
+const ProjectRequestOverlay = lazy(() => import('../components/forms/ProjectRequestOverlay'))
 
 export default function PublicLayout() {
   const { isOpen, open, close } = useDisclosure()
@@ -23,7 +24,11 @@ export default function PublicLayout() {
         <Footer />
         <AiChatWidget open={chatOpen} onOpenChange={setChatOpen} />
         <BackToTop />
-        <ProjectRequestOverlay isOpen={isOpen} onClose={close} />
+        {isOpen && (
+          <Suspense fallback={null}>
+            <ProjectRequestOverlay isOpen={isOpen} onClose={close} />
+          </Suspense>
+        )}
 
         {/* Mobile Bottom Navigation Bar (Services | Projects | Home | Chat | Contact) */}
         <nav

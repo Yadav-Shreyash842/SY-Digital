@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, BarChart3 } from 'lucide-react'
 import Button from '../ui/Button'
@@ -23,12 +22,7 @@ export default function Hero() {
 
       <div className="relative mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeInOut' }}
-            className="space-y-8"
-          >
+          <div className="space-y-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E4E8E6] bg-white px-4 py-2 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-[#16A34A] animate-pulse" />
               <span className="text-xs font-semibold uppercase tracking-wider text-[#15423B]">
@@ -59,12 +53,9 @@ export default function Hero() {
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              {stats.map((stat, i) => (
-                <motion.div
+              {stats.map((stat) => (
+                <div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.4 + i * 0.1, ease: 'easeInOut' }}
                   className="inline-flex items-center gap-3 rounded-full border border-[#E4E8E6] bg-white px-4 py-2.5 shadow-sm"
                 >
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E3F5EC]">
@@ -74,19 +65,14 @@ export default function Hero() {
                     <span className="text-base font-bold text-[#111827]">{stat.value}</span>
                     <span className="ml-1.5 text-xs text-[#6B7280]">{stat.label}</span>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: 'easeInOut' }}
-            className="relative mt-4 lg:mt-0"
-          >
+          <div className="relative mt-4 lg:mt-0">
             <HeroWebIllustration />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

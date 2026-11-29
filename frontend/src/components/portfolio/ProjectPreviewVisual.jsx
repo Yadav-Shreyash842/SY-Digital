@@ -1,5 +1,6 @@
 import { Globe, Layers, Sparkles, Terminal } from 'lucide-react'
 import { cn } from '../../utils/cn'
+import { optimizeCloudinaryUrl } from '../../utils/cloudinary'
 
 function getHostLabel(liveUrl = '') {
   if (!liveUrl) return 'production.app'
@@ -8,16 +9,6 @@ function getHostLabel(liveUrl = '') {
   } catch {
     return liveUrl.replace(/^https?:\/\//, '').split('/')[0]
   }
-}
-
-function optimizeCloudinaryUrl(url = '', width = 800) {
-  if (!url || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
-    return url
-  }
-  if (url.includes('/image/upload/f_auto') || url.includes('/image/upload/q_auto')) {
-    return url
-  }
-  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${width},c_limit/`)
 }
 
 export default function ProjectPreviewVisual({ project, compact = false, className = '' }) {

@@ -1,14 +1,16 @@
+import { lazy, Suspense } from 'react'
 import useSEO, { buildOrganizationSchema, buildWebsiteSchema } from '../hooks/useSEO'
 import Hero from '../components/home/Hero'
 import TrustedCompanies from '../components/home/TrustedCompanies'
 import Services from '../components/home/Services'
 import Portfolio from '../components/home/Portfolio'
-import DeliveryProcess from '../components/home/DeliveryProcess'
-import Statistics from '../components/home/Statistics'
-import Testimonials from '../components/home/Testimonials'
-import Pricing from '../components/home/Pricing'
-import HomeFAQ from '../components/home/HomeFAQ'
-import CTA from '../components/home/CTA'
+
+const DeliveryProcess = lazy(() => import('../components/home/DeliveryProcess'))
+const Statistics = lazy(() => import('../components/home/Statistics'))
+const Testimonials = lazy(() => import('../components/home/Testimonials'))
+const Pricing = lazy(() => import('../components/home/Pricing'))
+const HomeFAQ = lazy(() => import('../components/home/HomeFAQ'))
+const CTA = lazy(() => import('../components/home/CTA'))
 
 const homeSchemas = [buildOrganizationSchema(), buildWebsiteSchema()]
 
@@ -24,12 +26,14 @@ export default function HomePage() {
       <TrustedCompanies />
       <Services />
       <Portfolio />
-      <DeliveryProcess />
-      <Statistics />
-      <Testimonials />
-      <Pricing />
-      <HomeFAQ />
-      <CTA />
+      <Suspense fallback={null}>
+        <DeliveryProcess />
+        <Statistics />
+        <Testimonials />
+        <Pricing />
+        <HomeFAQ />
+        <CTA />
+      </Suspense>
     </>
   )
 }
